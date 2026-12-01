@@ -1,0 +1,23 @@
+Independent GMM estimator check
+Package: 0.3.0 
+      design target attempted usable failed warnings rejections rejection_rate
+ categorical   0.00        50     50      0        0          2           0.04
+      linear   0.00        50     50      0        0          2           0.04
+ categorical   0.06        50     50      0        0         35           0.70
+      linear   0.30        50     50      0        0         46           0.92
+ wilson_lower wilson_upper mean_estimate         bias empirical_sd    mean_se
+   0.01103888    0.1346009  -0.004566350 -0.004566350   0.02252322 0.02117126
+   0.01103888    0.1346009   0.005328587  0.005328587   0.07985851 0.07924772
+   0.56249650    0.8089645   0.056299337 -0.003700663   0.02440042 0.02107147
+   0.81161753    0.9684505   0.307688264  0.007688264   0.08150056 0.08042172
+ coverage
+     0.96
+     0.96
+     0.94
+     0.96
+All attempts: 200 
+Failed: 0 
+Maximum independent estimate, SE, score and weight differences:
+estimate_error       se_error    score_error   weight_error 
+  1.665335e-15   3.469447e-16   1.335820e-12   9.103829e-15 
+Elapsed seconds: 4.351 

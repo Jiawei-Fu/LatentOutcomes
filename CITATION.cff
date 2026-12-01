@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite Fu and Green (2026) when using this package."
+type: software
+title: "LatentOutcomes: Nonparametric Scaled Index for Latent Outcome Effects"
+version: 0.6.1
+license: MIT
+authors:
+  - family-names: Fu
+    given-names: Jiawei
+preferred-citation:
+  type: article
+  title: "Nonparametric Identification and Estimation of Causal Effects on Latent Outcomes"
+  authors:
+    - family-names: Fu
+      given-names: Jiawei
+    - family-names: Green
+      given-names: Donald P.
+  year: 2026
+  doi: 10.48550/arXiv.2604.08681
+  url: https://arxiv.org/abs/2604.08681

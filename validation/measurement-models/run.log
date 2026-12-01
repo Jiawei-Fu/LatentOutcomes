@@ -1,0 +1,23 @@
+Independent measurement-model GMM audit
+Package: 0.5.0 
+  branch target attempted usable failed warnings rejections rejection_rate
+ formula    0.0        50     50      0        0          8           0.16
+     sem    0.0        50     50      0        0          8           0.16
+ formula    0.3        50     50      0        0         44           0.88
+     sem    0.3        50     50      0        0         44           0.88
+ wilson_lower wilson_upper mean_estimate         bias empirical_sd    mean_se
+   0.08337421    0.2851422  -0.005033628 -0.005033628    0.1004633 0.08299966
+   0.08337421    0.2851422  -0.005109086 -0.005109086    0.0996454 0.08333961
+   0.76195183    0.9438240   0.298730116 -0.001269884    0.1025423 0.08383880
+   0.76195183    0.9438240   0.297059917 -0.002940083    0.1018685 0.08410420
+ coverage
+     0.84
+     0.84
+     0.84
+     0.84
+All attempts: 200 
+Failed: 0 
+Maximum independent estimate, SE, score and weight differences:
+estimate_error       se_error    score_error   weight_error 
+  1.238188e-08   2.682127e-09   1.620015e-06   5.334179e-08 
+Elapsed seconds: 9.512  

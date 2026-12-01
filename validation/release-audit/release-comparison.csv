@@ -1,0 +1,7 @@
+"method","fits","term_draws","changed_error_messages","max_estimate_change","max_se_change","max_ci_change"
+"GMM-estimated",128,128,0,0,0,0
+"GMM-known",128,128,0,0,0,0
+"NSI-estimated",128,128,0,0,0,0
+"NSI-known",128,128,0,0,0,0
+"regression-NP",128,512,0,2.4980018054066e-14,7.0082828429463e-15,3.99680288865056e-14
+"regression-SEM",128,512,0,2.39808173319034e-14,6.99440505513849e-15,3.99680288865056e-14

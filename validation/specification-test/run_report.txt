@@ -1,0 +1,14 @@
+SPECIFICATION TEST: INDEPENDENT CALIBRATION / POWER CHECK
+Package: 0.2.0
+R version 4.4.1 (2024-06-14)
+Fixed scope: 200 categorical data sets, n=800, latent effect zero, seeds 960001:960200.
+Valid model is simulate_nsi categorical design. Invalid paired model adds 0.2*Z to Y1 only.
+Same 200 data sets are used in both designs; each joint J statistic is compared to an independently assembled two-step GMM calculation.
+No fitting failure, candidate replacement, or adaptive seed selection occurred.
+This modest simulation is an implementation/calibration sanity check, not a universal type-I-error or power guarantee.
+                  design replications   n rejections rejection_rate   mc_lower
+ direct_benchmark_effect          200 800        200          1.000 0.98115467
+       valid_bridge_null          200 800         11          0.055 0.03098534
+ mc_upper max_statistic_difference max_p_value_difference failed
+ 1.000000             8.242296e-13           9.860761e-31      0
+ 0.095787             6.039613e-14           2.886580e-15      0

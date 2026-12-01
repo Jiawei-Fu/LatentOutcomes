@@ -1,0 +1,2 @@
+ attempted rejections rejection_rate empirical_sd   mean_se
+        50          7           0.14    0.1240922 0.1017311

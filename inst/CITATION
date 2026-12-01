@@ -1,0 +1,9 @@
+bibentry(
+  bibtype = "Misc",
+  title = "Nonparametric Identification and Estimation of Causal Effects on Latent Outcomes",
+  author = c(person("Jiawei", "Fu"), person("Donald P.", "Green")),
+  year = "2026",
+  doi = "10.48550/arXiv.2604.08681",
+  url = "https://arxiv.org/abs/2604.08681",
+  note = "arXiv:2604.08681, version 4"
+)

@@ -1,0 +1,28 @@
+Independent measurement-model GMM calibration follow-up
+Package: 0.5.0 
+  branch    n target attempted usable failed warnings rejections rejection_rate
+ formula  800      0       250    250      0        0         12          0.048
+     sem  800      0       250    250      0        0         12          0.048
+ formula 3200      0       250    250      0        0         10          0.040
+     sem 3200      0       250    250      0        0          9          0.036
+ wilson_lower wilson_upper mean_estimate empirical_sd    mean_se coverage
+   0.02766820   0.08201230  0.0058899471   0.08311134 0.08221128    0.952
+   0.02766820   0.08201230  0.0060319054   0.08283950 0.08253016    0.952
+   0.02186991   0.07205272 -0.0009117433   0.03948253 0.04113260    0.960
+   0.01905328   0.06699042 -0.0008832036   0.03940910 0.04117539    0.964
+ benchmark_rejection benchmark_empirical_sd benchmark_mean_se ht_rejection
+               0.056             0.10380240         0.1014493        0.056
+               0.056             0.10380240         0.1014493        0.056
+               0.016             0.04507214         0.0506537        0.020
+               0.016             0.04507214         0.0506537        0.020
+ ht_empirical_sd ht_mean_se
+      0.10373667 0.10134637
+      0.10373667 0.10134637
+      0.04501853 0.05064221
+      0.04501853 0.05064221
+All attempts: 1000 
+Failed: 0 
+Maximum independent estimate, SE, score and weight differences:
+estimate_error       se_error    score_error   weight_error 
+  9.423223e-09   3.058196e-09   1.528039e-06   6.779874e-08 
+Elapsed seconds: 57.969 

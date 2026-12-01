@@ -1,0 +1,3 @@
+"scenario","attempted","tested","rejected","rejection","mc_lower","mc_upper"
+"valid",128,128,10,0.078125,0.0429873750509822,0.13784693180479
+"violated",128,128,128,1,0.970863043726492,1

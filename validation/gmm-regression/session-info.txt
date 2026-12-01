@@ -1,0 +1,25 @@
+R version 4.4.1 (2024-06-14)
+Platform: aarch64-apple-darwin20
+Running under: macOS 26.5.1
+
+Matrix products: default
+BLAS:   /Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/lib/libRblas.0.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.0
+
+locale:
+[1] C.UTF-8/C.UTF-8/C.UTF-8/C/C.UTF-8/C.UTF-8
+
+time zone: America/New_York
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] compiler_4.4.1 parallel_4.4.1 lavaan_0.6-21  splines_4.4.1  mnormt_2.1.2  
+[6] pbivnorm_0.6.0 stats4_4.4.1   quadprog_1.5-8
+
+Started: 2026-12-01 01:47:03
+Finished: 2026-12-01 01:47:22
+R source loaded from: /Users/fujiawei/Documents/WP/latent_updated/LatentOutcomes
+Cross-fitting fold seed: 88001; dataset seeds: 2026113001 through 2026113120.

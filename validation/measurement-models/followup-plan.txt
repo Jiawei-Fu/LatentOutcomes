@@ -1,0 +1,13 @@
+Calibration follow-up specified after the original 50-per-cell run showed 16%
+null rejection for both formula and SEM. Keep all original results unchanged.
+
+Use independent new seed blocks, target=0 only, 250 attempts at n=800 and 250
+attempts at n=3200 for each of the same two APIs. Seeds are 396001:396250 for
+n=800 and 397001:397250 for n=3200. Same data generating process, instruments,
+three folds, fold seed, no nuisance tuning, and estimators as run.R.
+Record every attempt, failure and warning. For every fit compute the independent
+raw-coordinate/analytic-CFA reference. Also record benchmark-only AIPW estimates
+and SEs and the known-mean Horvitz-Thompson score to identify shared data noise.
+Report rejection/coverage with Wilson intervals, empirical SD and mean SE.
+Do not replace or combine away the original seed block. No inference or code
+change is justified solely by moving closer to nominal rejection in this run.

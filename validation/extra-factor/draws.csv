@@ -1,0 +1,913 @@
+"seed","stage","model","term","target","estimate","se","error","warnings"
+3011601,"benchmark","Z","Z",2,2.18062096305446,0.174119575315201,"",""
+3011601,"benchmark","Z+X","Z",2,1.96443757346204,0.0763167170580773,"",""
+3011601,"benchmark","Z+X","X",1,0.987025194379032,0.0129142390552658,"",""
+3011601,"nonparametric","Z","Z",2,1.59322256326451,0.169066731230046,"",""
+3011601,"nonparametric","Z+X","Z",2,1.10039753585508,0.0442266163539283,"",""
+3011601,"nonparametric","Z+X","X",1,1.0140836487863,0.0130274763742533,"",""
+3011601,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011601,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011601,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011602,"benchmark","Z","Z",2,1.87528355186262,0.178300043436735,"",""
+3011602,"benchmark","Z+X","Z",2,2.02311977485792,0.0775440773313675,"",""
+3011602,"benchmark","Z+X","X",1,1.00040339449267,0.0132716796476137,"",""
+3011602,"nonparametric","Z","Z",2,1.17832764890703,0.17221946583611,"",""
+3011602,"nonparametric","Z+X","Z",2,1.10075481406995,0.0447605173784861,"",""
+3011602,"nonparametric","Z+X","X",1,1.02268937013675,0.0136417110062225,"",""
+3011602,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011602,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011602,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011603,"benchmark","Z","Z",2,1.86947170798589,0.174323942607469,"",""
+3011603,"benchmark","Z+X","Z",2,2.0245078599813,0.0748665805667223,"",""
+3011603,"benchmark","Z+X","X",1,1.00456173102039,0.0128742542034694,"",""
+3011603,"nonparametric","Z","Z",2,1.15849071112069,0.168483780723891,"",""
+3011603,"nonparametric","Z+X","Z",2,1.11908705817499,0.0449183715326172,"",""
+3011603,"nonparametric","Z+X","X",1,1.01663496894326,0.0133576707502979,"",""
+3011603,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011603,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011603,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011604,"benchmark","Z","Z",2,2.13407368464417,0.174185584257611,"",""
+3011604,"benchmark","Z+X","Z",2,1.98204147968318,0.0763776425562054,"",""
+3011604,"benchmark","Z+X","X",1,0.984156698708196,0.0126584949068734,"",""
+3011604,"nonparametric","Z","Z",2,1.53225203171873,0.169184133673392,"",""
+3011604,"nonparametric","Z+X","Z",2,1.11616339134333,0.0441897070997569,"",""
+3011604,"nonparametric","Z+X","X",1,1.00439036517043,0.0128087325329575,"",""
+3011604,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011604,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011604,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011605,"benchmark","Z","Z",2,1.99206869383009,0.174204766324232,"",""
+3011605,"benchmark","Z+X","Z",2,1.964655858682,0.0744012990882014,"",""
+3011605,"benchmark","Z+X","X",1,0.974728805773002,0.0122831232470474,"",""
+3011605,"nonparametric","Z","Z",2,1.37157314490692,0.169033091553963,"",""
+3011605,"nonparametric","Z+X","Z",2,1.11914450717176,0.0438096647801207,"",""
+3011605,"nonparametric","Z+X","X",1,0.979517397952304,0.0123992639902044,"",""
+3011605,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011605,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011605,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011606,"benchmark","Z","Z",2,1.97843238897698,0.180097698258796,"",""
+3011606,"benchmark","Z+X","Z",2,2.01269004380942,0.0765225901083044,"",""
+3011606,"benchmark","Z+X","X",1,1.01033689743783,0.0125728458469914,"",""
+3011606,"nonparametric","Z","Z",2,1.4051497381992,0.175301459325406,"",""
+3011606,"nonparametric","Z+X","Z",2,1.16491618643507,0.0463399244800303,"",""
+3011606,"nonparametric","Z+X","X",1,1.03162082061856,0.0130156035781231,"",""
+3011606,"sem","Z","Z",2,1.36852632670977,0.174027141876862,"",""
+3011606,"sem","Z+X","Z",2,1.16043048990371,0.045873138820308,"",""
+3011606,"sem","Z+X","X",1,1.03197018884301,0.0130282494383542,"",""
+3011607,"benchmark","Z","Z",2,1.97394957216699,0.173143270281698,"",""
+3011607,"benchmark","Z+X","Z",2,2.03289490877114,0.0763831302085852,"",""
+3011607,"benchmark","Z+X","X",1,0.981450804201527,0.0126896730596424,"",""
+3011607,"nonparametric","Z","Z",2,1.35238768560373,0.167488457133962,"",""
+3011607,"nonparametric","Z+X","Z",2,1.20279062848945,0.0452431887957104,"",""
+3011607,"nonparametric","Z+X","X",1,0.996103303681925,0.0130651553706463,"",""
+3011607,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011607,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011607,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011608,"benchmark","Z","Z",2,2.2664098763591,0.177769316130732,"",""
+3011608,"benchmark","Z+X","Z",2,2.10238809920453,0.0768058518708158,"",""
+3011608,"benchmark","Z+X","X",1,1.00467148133919,0.0129952253295871,"",""
+3011608,"nonparametric","Z","Z",2,1.66041298749032,0.173656792516072,"",""
+3011608,"nonparametric","Z+X","Z",2,1.13964480790678,0.0451111449163779,"",""
+3011608,"nonparametric","Z+X","X",1,1.03014009362463,0.0134265773884074,"",""
+3011608,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011608,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011608,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011609,"benchmark","Z","Z",2,1.96198661834565,0.174270727125795,"",""
+3011609,"benchmark","Z+X","Z",2,2.13599691388099,0.0745977824613746,"",""
+3011609,"benchmark","Z+X","X",1,1.00096390626633,0.0127961427647511,"",""
+3011609,"nonparametric","Z","Z",2,1.33255350459966,0.169315079657411,"",""
+3011609,"nonparametric","Z+X","Z",2,1.26791169255434,0.0450934915854846,"",""
+3011609,"nonparametric","Z+X","X",1,1.02483917480403,0.0130808669160218,"",""
+3011609,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011609,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011609,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011610,"benchmark","Z","Z",2,1.94580580799904,0.181594989909075,"",""
+3011610,"benchmark","Z+X","Z",2,1.94167263394467,0.0761371127676423,"",""
+3011610,"benchmark","Z+X","X",1,1.00586310078182,0.0125915572491062,"",""
+3011610,"nonparametric","Z","Z",2,1.32620913568037,0.176348417764988,"",""
+3011610,"nonparametric","Z+X","Z",2,1.08861880236068,0.0439283388758857,"",""
+3011610,"nonparametric","Z+X","X",1,1.00946082230446,0.0128969754136747,"",""
+3011610,"sem","Z","Z",2,1.27118186823473,0.174682403484017,"",""
+3011610,"sem","Z+X","Z",2,1.08017964292526,0.0431967727264605,"",""
+3011610,"sem","Z+X","X",1,1.00989345869883,0.0129152858041685,"",""
+3011611,"benchmark","Z","Z",2,2.25701324916853,0.174531886480854,"",""
+3011611,"benchmark","Z+X","Z",2,1.9616725399481,0.0760570948451169,"",""
+3011611,"benchmark","Z+X","X",1,0.969858511391632,0.0132055680894387,"",""
+3011611,"nonparametric","Z","Z",2,1.67331531895031,0.170461015806966,"",""
+3011611,"nonparametric","Z+X","Z",2,1.03718094528949,0.0443624542487713,"",""
+3011611,"nonparametric","Z+X","X",1,0.990573453243879,0.0134958073630785,"",""
+3011611,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011611,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011611,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011612,"benchmark","Z","Z",2,2.29032127260358,0.170758626989136,"",""
+3011612,"benchmark","Z+X","Z",2,2.06030997543928,0.0744074261004649,"",""
+3011612,"benchmark","Z+X","X",1,0.980063076125126,0.012514327577915,"",""
+3011612,"nonparametric","Z","Z",2,1.77889300405499,0.166967271082725,"",""
+3011612,"nonparametric","Z+X","Z",2,1.23318713672558,0.0436481313800588,"",""
+3011612,"nonparametric","Z+X","X",1,1.00357283984435,0.0128620963147582,"",""
+3011612,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011612,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011612,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011613,"benchmark","Z","Z",2,1.97308107393056,0.173541920728444,"",""
+3011613,"benchmark","Z+X","Z",2,1.98771365822902,0.0753312291762599,"",""
+3011613,"benchmark","Z+X","X",1,0.999822972006922,0.0129534343989391,"",""
+3011613,"nonparametric","Z","Z",2,1.33901855069629,0.168097795812001,"",""
+3011613,"nonparametric","Z+X","Z",2,1.12554497817081,0.0439571265670205,"",""
+3011613,"nonparametric","Z+X","X",1,1.02025079533712,0.013117679047664,"",""
+3011613,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011613,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011613,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011614,"benchmark","Z","Z",2,1.95774478718639,0.178982596063595,"",""
+3011614,"benchmark","Z+X","Z",2,1.98525214253004,0.0741782245830356,"",""
+3011614,"benchmark","Z+X","X",1,0.994592661475572,0.0115300342850662,"",""
+3011614,"nonparametric","Z","Z",2,1.31305373669292,0.173442672883546,"",""
+3011614,"nonparametric","Z+X","Z",2,1.11287765649477,0.04168131624943,"",""
+3011614,"nonparametric","Z+X","X",1,1.02135589476799,0.0117298696154518,"",""
+3011614,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011614,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011614,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011615,"benchmark","Z","Z",2,1.52591909356267,0.177252724176149,"",""
+3011615,"benchmark","Z+X","Z",2,2.01849062799245,0.0747710032411134,"",""
+3011615,"benchmark","Z+X","X",1,1.00443291852323,0.0120221673889166,"",""
+3011615,"nonparametric","Z","Z",2,0.795018504202671,0.170062261912704,"",""
+3011615,"nonparametric","Z+X","Z",2,1.18572672160642,0.0454264554464181,"",""
+3011615,"nonparametric","Z+X","X",1,1.01670035205385,0.0124355725581057,"",""
+3011615,"sem","Z","Z",2,0.722629017904614,0.168282603955436,"",""
+3011615,"sem","Z+X","Z",2,1.17715619411745,0.0448173272230941,"",""
+3011615,"sem","Z+X","X",1,1.01701058121095,0.0124495611990126,"",""
+3011616,"benchmark","Z","Z",2,1.88700852258261,0.175660907697587,"",""
+3011616,"benchmark","Z+X","Z",2,2.01106068501908,0.0739691044671688,"",""
+3011616,"benchmark","Z+X","X",1,0.985717051108323,0.0124426010058349,"",""
+3011616,"nonparametric","Z","Z",2,1.28634251667811,0.170392681768718,"",""
+3011616,"nonparametric","Z+X","Z",2,1.20801267318716,0.0442702297431397,"",""
+3011616,"nonparametric","Z+X","X",1,1.00157016376571,0.0127844486726303,"",""
+3011616,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011616,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011616,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011617,"benchmark","Z","Z",2,1.99030381763285,0.174491275976567,"",""
+3011617,"benchmark","Z+X","Z",2,2.0731364480438,0.0763845055495676,"",""
+3011617,"benchmark","Z+X","X",1,0.98489157783498,0.012294709052323,"",""
+3011617,"nonparametric","Z","Z",2,1.2993528114974,0.168985311717999,"",""
+3011617,"nonparametric","Z+X","Z",2,1.14402413356669,0.0453108159141959,"",""
+3011617,"nonparametric","Z+X","X",1,1.00796045688434,0.01277790946852,"",""
+3011617,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011617,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011617,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011618,"benchmark","Z","Z",2,2.1692071613539,0.177806335039113,"",""
+3011618,"benchmark","Z+X","Z",2,2.06010196129925,0.0773403987077819,"",""
+3011618,"benchmark","Z+X","X",1,1.00722623282031,0.0131049888379849,"",""
+3011618,"nonparametric","Z","Z",2,1.57942022861686,0.173224634548968,"",""
+3011618,"nonparametric","Z+X","Z",2,1.18190588689401,0.0458881109389386,"",""
+3011618,"nonparametric","Z+X","X",1,1.03502741002593,0.0132889313338534,"",""
+3011618,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011618,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011618,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011619,"benchmark","Z","Z",2,2.41044438226227,0.179590003194973,"",""
+3011619,"benchmark","Z+X","Z",2,2.13483746870331,0.0755253570761693,"",""
+3011619,"benchmark","Z+X","X",1,1.01196743005889,0.0127859770837123,"",""
+3011619,"nonparametric","Z","Z",2,1.88622453484123,0.176369772209446,"",""
+3011619,"nonparametric","Z+X","Z",2,1.25963707037657,0.046553172844632,"",""
+3011619,"nonparametric","Z+X","X",1,1.04543660975714,0.01285142485111,"",""
+3011619,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011619,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011619,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011620,"benchmark","Z","Z",2,2.26731831644445,0.18388273945629,"",""
+3011620,"benchmark","Z+X","Z",2,2.04882495977677,0.0764751059363173,"",""
+3011620,"benchmark","Z+X","X",1,1.02362698961252,0.0122396787923493,"",""
+3011620,"nonparametric","Z","Z",2,1.74504746005111,0.180129867175454,"",""
+3011620,"nonparametric","Z+X","Z",2,1.22672578581718,0.0449292868007744,"",""
+3011620,"nonparametric","Z+X","X",1,1.04906144400387,0.0124783963691577,"",""
+3011620,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011620,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011620,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011621,"benchmark","Z","Z",2,1.82776570156543,0.17784649800716,"",""
+3011621,"benchmark","Z+X","Z",2,2.04732358328273,0.0734855245237976,"",""
+3011621,"benchmark","Z+X","X",1,1.01642353126831,0.0117517245933318,"",""
+3011621,"nonparametric","Z","Z",2,1.13814238332832,0.172505397612961,"",""
+3011621,"nonparametric","Z+X","Z",2,1.1518492151208,0.0442875780707819,"",""
+3011621,"nonparametric","Z+X","X",1,1.03266583312696,0.0120808984572025,"",""
+3011621,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011621,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011621,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011622,"benchmark","Z","Z",2,1.93369213096558,0.172391112262359,"",""
+3011622,"benchmark","Z+X","Z",2,1.99373032593289,0.07318529487287,"",""
+3011622,"benchmark","Z+X","X",1,1.00375043346299,0.0120496115608652,"",""
+3011622,"nonparametric","Z","Z",2,1.26690445461525,0.167016108298459,"",""
+3011622,"nonparametric","Z+X","Z",2,1.13469849778651,0.0442106977193388,"",""
+3011622,"nonparametric","Z+X","X",1,1.01262566140716,0.0123895913961107,"",""
+3011622,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011622,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011622,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011623,"benchmark","Z","Z",2,2.00232108049744,0.174954414615264,"",""
+3011623,"benchmark","Z+X","Z",2,1.95905834333319,0.0751717210409307,"",""
+3011623,"benchmark","Z+X","X",1,1.01280506843795,0.0127732947147626,"",""
+3011623,"nonparametric","Z","Z",2,1.45154336539708,0.169591251351951,"",""
+3011623,"nonparametric","Z+X","Z",2,1.22602959128544,0.0442624950188756,"",""
+3011623,"nonparametric","Z+X","X",1,1.03572691034216,0.0128355509944081,"",""
+3011623,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011623,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011623,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011624,"benchmark","Z","Z",2,1.66312140123546,0.175098492750123,"",""
+3011624,"benchmark","Z+X","Z",2,1.96809839813651,0.0754971844706631,"",""
+3011624,"benchmark","Z+X","X",1,0.993521242059173,0.0124535493565287,"",""
+3011624,"nonparametric","Z","Z",2,0.88732078043005,0.167832690664239,"",""
+3011624,"nonparametric","Z+X","Z",2,1.07799699754073,0.0428601587859994,"",""
+3011624,"nonparametric","Z+X","X",1,1.00872980375268,0.0129595575502572,"",""
+3011624,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011624,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011624,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011625,"benchmark","Z","Z",2,2.14612879250905,0.181449347185993,"",""
+3011625,"benchmark","Z+X","Z",2,2.0728773720419,0.0746112782384815,"",""
+3011625,"benchmark","Z+X","X",1,1.01739562264204,0.0118715024737531,"",""
+3011625,"nonparametric","Z","Z",2,1.59130454761045,0.177421595479617,"",""
+3011625,"nonparametric","Z+X","Z",2,1.27469009712538,0.0464782232871187,"",""
+3011625,"nonparametric","Z+X","X",1,1.03777981362352,0.0121244326948768,"",""
+3011625,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011625,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011625,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011626,"benchmark","Z","Z",2,1.87809571335653,0.180019773630876,"",""
+3011626,"benchmark","Z+X","Z",2,1.89849490396562,0.0769815848773318,"",""
+3011626,"benchmark","Z+X","X",1,0.994779873990144,0.0123563455066931,"",""
+3011626,"nonparametric","Z","Z",2,1.25702675249538,0.174245054789132,"",""
+3011626,"nonparametric","Z+X","Z",2,1.06259569936268,0.0443313354560089,"",""
+3011626,"nonparametric","Z+X","X",1,1.00712918384426,0.0126808576498728,"",""
+3011626,"sem","Z","Z",2,1.21934859888734,0.172742057332846,"",""
+3011626,"sem","Z+X","Z",2,1.05570241295246,0.043805822133266,"",""
+3011626,"sem","Z+X","X",1,1.00742980727248,0.0127075588830567,"",""
+3011627,"benchmark","Z","Z",2,1.98779098993511,0.179014845067423,"",""
+3011627,"benchmark","Z+X","Z",2,1.97469445388861,0.0747184988327056,"",""
+3011627,"benchmark","Z+X","X",1,1.01986564699548,0.012591427542239,"",""
+3011627,"nonparametric","Z","Z",2,1.34464232750686,0.173628038574116,"",""
+3011627,"nonparametric","Z+X","Z",2,1.14200044247384,0.0434830822099162,"",""
+3011627,"nonparametric","Z+X","X",1,1.03197800199186,0.0129947629397372,"",""
+3011627,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011627,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011627,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011628,"benchmark","Z","Z",2,2.20584047876993,0.180879397210522,"",""
+3011628,"benchmark","Z+X","Z",2,2.05236544574779,0.076900160407697,"",""
+3011628,"benchmark","Z+X","X",1,1.00366489107177,0.0112363292684968,"",""
+3011628,"nonparametric","Z","Z",2,1.55555796540065,0.175932831777184,"",""
+3011628,"nonparametric","Z+X","Z",2,1.12545506592529,0.0429456866945122,"",""
+3011628,"nonparametric","Z+X","X",1,1.02485561173392,0.0115596042656252,"",""
+3011628,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011628,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011628,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011629,"benchmark","Z","Z",2,2.06673474033141,0.172645100285395,"",""
+3011629,"benchmark","Z+X","Z",2,2.08732363370996,0.0743100206555926,"",""
+3011629,"benchmark","Z+X","X",1,0.971383940960779,0.0128401446700244,"",""
+3011629,"nonparametric","Z","Z",2,1.38914071466545,0.167805044005728,"",""
+3011629,"nonparametric","Z+X","Z",2,1.08157623948113,0.0411627961621093,"",""
+3011629,"nonparametric","Z+X","X",1,1.0007485760833,0.0134545219279916,"",""
+3011629,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011629,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011629,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011630,"benchmark","Z","Z",2,1.91671650496763,0.179003346140141,"",""
+3011630,"benchmark","Z+X","Z",2,2.01827139157657,0.0774308042265535,"",""
+3011630,"benchmark","Z+X","X",1,0.991746438050636,0.0124099924161989,"",""
+3011630,"nonparametric","Z","Z",2,1.26386495100462,0.17288537881633,"",""
+3011630,"nonparametric","Z+X","Z",2,1.2062284483038,0.0462034234265694,"",""
+3011630,"nonparametric","Z+X","X",1,1.00624714516988,0.0127454465972162,"",""
+3011630,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011630,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011630,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011631,"benchmark","Z","Z",2,2.04089721330639,0.184030065634537,"",""
+3011631,"benchmark","Z+X","Z",2,1.91470986600183,0.0750825744296314,"",""
+3011631,"benchmark","Z+X","X",1,1.02765439842886,0.0122298660593907,"",""
+3011631,"nonparametric","Z","Z",2,1.50126531365062,0.179353031188417,"",""
+3011631,"nonparametric","Z+X","Z",2,1.14115412723597,0.0444396636783886,"",""
+3011631,"nonparametric","Z+X","X",1,1.04163259130908,0.0126360840191017,"",""
+3011631,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011631,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011631,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011632,"benchmark","Z","Z",2,1.82760481772101,0.179625976055261,"",""
+3011632,"benchmark","Z+X","Z",2,2.05701460743263,0.0764251846845483,"",""
+3011632,"benchmark","Z+X","X",1,1.01730200783107,0.0124938698582155,"",""
+3011632,"nonparametric","Z","Z",2,1.0768399456806,0.173265653333876,"",""
+3011632,"nonparametric","Z+X","Z",2,1.1117313092198,0.044427517089975,"",""
+3011632,"nonparametric","Z+X","X",1,1.03551139840472,0.0129784030665589,"",""
+3011632,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011632,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011632,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011633,"benchmark","Z","Z",2,1.93947898546059,0.171392984056086,"",""
+3011633,"benchmark","Z+X","Z",2,1.96368458524116,0.0780580187927046,"",""
+3011633,"benchmark","Z+X","X",1,0.988095719322919,0.0130511230367723,"",""
+3011633,"nonparametric","Z","Z",2,1.32804578736789,0.1649695904635,"",""
+3011633,"nonparametric","Z+X","Z",2,1.14684734500672,0.0460515698958528,"",""
+3011633,"nonparametric","Z+X","X",1,1.00865803067186,0.0132586268831497,"",""
+3011633,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011633,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011633,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011634,"benchmark","Z","Z",2,2.40637953822766,0.181860318565979,"",""
+3011634,"benchmark","Z+X","Z",2,2.05205861439837,0.0786061646198067,"",""
+3011634,"benchmark","Z+X","X",1,1.02266882537056,0.0128036832629184,"",""
+3011634,"nonparametric","Z","Z",2,1.91898034519018,0.178364143464242,"",""
+3011634,"nonparametric","Z+X","Z",2,1.18198798967986,0.0458699943152577,"",""
+3011634,"nonparametric","Z+X","X",1,1.0595771701608,0.0128996751192019,"",""
+3011634,"sem","Z","Z",2,1.88681836831712,0.177374452641335,"",""
+3011634,"sem","Z+X","Z",2,1.1743467736962,0.0454797867907014,"",""
+3011634,"sem","Z+X","X",1,1.05988891441854,0.0129271630858366,"",""
+3011635,"benchmark","Z","Z",2,2.104474154474,0.177006326925924,"",""
+3011635,"benchmark","Z+X","Z",2,2.07464169684961,0.0760528497970157,"",""
+3011635,"benchmark","Z+X","X",1,1.01723307996995,0.0125762956383543,"",""
+3011635,"nonparametric","Z","Z",2,1.48409300553271,0.17229873898181,"",""
+3011635,"nonparametric","Z+X","Z",2,1.17226075881306,0.0449145651805913,"",""
+3011635,"nonparametric","Z+X","X",1,1.03211369885452,0.0128481997995742,"",""
+3011635,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011635,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011635,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011636,"benchmark","Z","Z",2,1.96837542525219,0.177022324063784,"",""
+3011636,"benchmark","Z+X","Z",2,2.0767641945729,0.0756463622006753,"",""
+3011636,"benchmark","Z+X","X",1,1.00596799597383,0.0122035751225446,"",""
+3011636,"nonparametric","Z","Z",2,1.3217405660668,0.171343824617177,"",""
+3011636,"nonparametric","Z+X","Z",2,1.24817132319076,0.0453577493993056,"",""
+3011636,"nonparametric","Z+X","X",1,1.00957215273694,0.0125019990361801,"",""
+3011636,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011636,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011636,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011637,"benchmark","Z","Z",2,1.76517813368156,0.179832818792667,"",""
+3011637,"benchmark","Z+X","Z",2,2.0605660804294,0.0781022900206342,"",""
+3011637,"benchmark","Z+X","X",1,1.0083472051684,0.0127779858888912,"",""
+3011637,"nonparametric","Z","Z",2,1.05329825793418,0.172659150434371,"",""
+3011637,"nonparametric","Z+X","Z",2,1.16221533894373,0.0453042695024379,"",""
+3011637,"nonparametric","Z+X","X",1,1.02759089860889,0.0130016181681889,"",""
+3011637,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011637,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011637,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011638,"benchmark","Z","Z",2,1.98551636461273,0.174777705720975,"",""
+3011638,"benchmark","Z+X","Z",2,2.06042193250116,0.072111375066787,"",""
+3011638,"benchmark","Z+X","X",1,1.00677507217525,0.0125248172693772,"",""
+3011638,"nonparametric","Z","Z",2,1.37073279182676,0.1702294715427,"",""
+3011638,"nonparametric","Z+X","Z",2,1.2254116605868,0.0429640554966575,"",""
+3011638,"nonparametric","Z+X","X",1,1.02745351397634,0.0126899161215778,"",""
+3011638,"sem","Z","Z",2,1.31016609093315,0.168331060082891,"",""
+3011638,"sem","Z+X","Z",2,1.21554301545757,0.04224275593675,"",""
+3011638,"sem","Z+X","X",1,1.0281286208887,0.0127079415500531,"",""
+3011639,"benchmark","Z","Z",2,1.92816684969845,0.179506867776953,"",""
+3011639,"benchmark","Z+X","Z",2,1.94240822712788,0.0749700469688962,"",""
+3011639,"benchmark","Z+X","X",1,0.98724348945764,0.0124055759692022,"",""
+3011639,"nonparametric","Z","Z",2,1.25510566912105,0.173833174641624,"",""
+3011639,"nonparametric","Z+X","Z",2,1.07370010212551,0.0440742136558055,"",""
+3011639,"nonparametric","Z+X","X",1,1.0036971193337,0.0125391948240548,"",""
+3011639,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011639,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011639,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011640,"benchmark","Z","Z",2,2.08114152471367,0.17520525662259,"",""
+3011640,"benchmark","Z+X","Z",2,2.03699968120786,0.0743739560682788,"",""
+3011640,"benchmark","Z+X","X",1,0.985637059052736,0.0124248893622293,"",""
+3011640,"nonparametric","Z","Z",2,1.522133931142,0.171013998248889,"",""
+3011640,"nonparametric","Z+X","Z",2,1.21566986579232,0.0451996762117656,"",""
+3011640,"nonparametric","Z+X","X",1,1.00972580103916,0.0127932174612959,"",""
+3011640,"sem","Z","Z",2,1.45865651412831,0.169098013549551,"",""
+3011640,"sem","Z+X","Z",2,1.20417475744506,0.0444390913910192,"",""
+3011640,"sem","Z+X","X",1,1.0102262235066,0.0128335155167572,"",""
+3011641,"benchmark","Z","Z",2,2.24448984633954,0.178380728541781,"",""
+3011641,"benchmark","Z+X","Z",2,2.19647826213486,0.0725200103945789,"",""
+3011641,"benchmark","Z+X","X",1,0.997626684068399,0.0123968639844656,"",""
+3011641,"nonparametric","Z","Z",2,1.64659147321251,0.175030589099371,"",""
+3011641,"nonparametric","Z+X","Z",2,1.24147729765413,0.0437273791609958,"",""
+3011641,"nonparametric","Z+X","X",1,1.02136348515885,0.0125814897402478,"",""
+3011641,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011641,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011641,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011642,"benchmark","Z","Z",2,2.02455466667284,0.174120931074597,"",""
+3011642,"benchmark","Z+X","Z",2,1.82634357854163,0.0772548512469979,"",""
+3011642,"benchmark","Z+X","X",1,1.00812767656989,0.0139615457943349,"",""
+3011642,"nonparametric","Z","Z",2,1.55330162911486,0.168882034305958,"",""
+3011642,"nonparametric","Z+X","Z",2,1.13874913825876,0.0451001811295315,"",""
+3011642,"nonparametric","Z+X","X",1,1.03713650915174,0.0139840169156045,"",""
+3011642,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011642,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011642,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011643,"benchmark","Z","Z",2,2.11632649596077,0.181339101015632,"",""
+3011643,"benchmark","Z+X","Z",2,1.93005820331393,0.0776263700113765,"",""
+3011643,"benchmark","Z+X","X",1,1.01052818677362,0.0131903501465983,"",""
+3011643,"nonparametric","Z","Z",2,1.61904158101788,0.1769309570869,"",""
+3011643,"nonparametric","Z+X","Z",2,1.15439518017406,0.0464661213429434,"",""
+3011643,"nonparametric","Z+X","X",1,1.04386929632317,0.0130877609366339,"",""
+3011643,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011643,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011643,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011644,"benchmark","Z","Z",2,1.69497157600379,0.174425116183794,"",""
+3011644,"benchmark","Z+X","Z",2,1.88744943244039,0.0744462883507696,"",""
+3011644,"benchmark","Z+X","X",1,0.986206533621108,0.0119501945914919,"",""
+3011644,"nonparametric","Z","Z",2,1.01406524785847,0.167703688943702,"",""
+3011644,"nonparametric","Z+X","Z",2,1.0584156583692,0.0441370034738105,"",""
+3011644,"nonparametric","Z+X","X",1,0.994534460306349,0.0121233008767631,"",""
+3011644,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011644,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011644,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011645,"benchmark","Z","Z",2,1.91293921152847,0.176570192646557,"",""
+3011645,"benchmark","Z+X","Z",2,2.00163030970437,0.0726471239588095,"",""
+3011645,"benchmark","Z+X","X",1,1.00063672178729,0.0120955790009962,"",""
+3011645,"nonparametric","Z","Z",2,1.33750473698912,0.171749730921907,"",""
+3011645,"nonparametric","Z+X","Z",2,1.22092075111302,0.0438826379635222,"",""
+3011645,"nonparametric","Z+X","X",1,1.02173793040391,0.0122796258510086,"",""
+3011645,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011645,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011645,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011646,"benchmark","Z","Z",2,2.08929863473385,0.176330653884785,"",""
+3011646,"benchmark","Z+X","Z",2,1.89905656582416,0.0755861256812416,"",""
+3011646,"benchmark","Z+X","X",1,1.00784320276011,0.0132977360034097,"",""
+3011646,"nonparametric","Z","Z",2,1.54001110532708,0.171333203926235,"",""
+3011646,"nonparametric","Z+X","Z",2,1.12315635718117,0.0450249376075014,"",""
+3011646,"nonparametric","Z+X","X",1,1.03350576490594,0.0131097971973121,"",""
+3011646,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011646,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011646,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011647,"benchmark","Z","Z",2,1.78713945149318,0.177646391517942,"",""
+3011647,"benchmark","Z+X","Z",2,1.94414798627438,0.077021891128902,"",""
+3011647,"benchmark","Z+X","X",1,1.00185524051978,0.0122794292763852,"",""
+3011647,"nonparametric","Z","Z",2,1.06813020672357,0.170563032852125,"",""
+3011647,"nonparametric","Z+X","Z",2,1.04797987858769,0.0433587320155607,"",""
+3011647,"nonparametric","Z+X","X",1,1.02124774442507,0.0126398348969835,"",""
+3011647,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011647,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011647,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011648,"benchmark","Z","Z",2,1.48368116896695,0.175758807331918,"",""
+3011648,"benchmark","Z+X","Z",2,2.00761571514143,0.0751392533183957,"",""
+3011648,"benchmark","Z+X","X",1,1.0010545928239,0.0125187153077811,"",""
+3011648,"nonparametric","Z","Z",2,0.674067717418033,0.167420737008996,"",""
+3011648,"nonparametric","Z+X","Z",2,1.13574163910316,0.043866527833965,"",""
+3011648,"nonparametric","Z+X","X",1,1.00694587326896,0.0128027331578572,"",""
+3011648,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011648,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011648,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011649,"benchmark","Z","Z",2,1.88241459590563,0.178186163315462,"",""
+3011649,"benchmark","Z+X","Z",2,2.08041843556734,0.0754548225103308,"",""
+3011649,"benchmark","Z+X","X",1,0.984846609817984,0.0120467744942035,"",""
+3011649,"nonparametric","Z","Z",2,1.13217010646819,0.172081430427515,"",""
+3011649,"nonparametric","Z+X","Z",2,1.14272490063489,0.0451004371292993,"",""
+3011649,"nonparametric","Z+X","X",1,1.00496907051158,0.0123637519056348,"",""
+3011649,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011649,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011649,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011650,"benchmark","Z","Z",2,2.06453731869022,0.174888156839088,"",""
+3011650,"benchmark","Z+X","Z",2,2.01881664356819,0.073646730125395,"",""
+3011650,"benchmark","Z+X","X",1,1.01297723756977,0.0124612700241282,"",""
+3011650,"nonparametric","Z","Z",2,1.49975259145268,0.170608005629165,"",""
+3011650,"nonparametric","Z+X","Z",2,1.20854950656961,0.0454395378595063,"",""
+3011650,"nonparametric","Z+X","X",1,1.03008090787421,0.0129253142137266,"",""
+3011650,"sem","Z","Z",2,1.44586903653868,0.168582974447803,"",""
+3011650,"sem","Z+X","Z",2,1.19856784250457,0.0446374449780686,"",""
+3011650,"sem","Z+X","X",1,1.0305146773056,0.012973630664751,"",""
+3011651,"benchmark","Z","Z",2,1.83687198491058,0.172528065749439,"",""
+3011651,"benchmark","Z+X","Z",2,1.85571101224228,0.0727273570315606,"",""
+3011651,"benchmark","Z+X","X",1,1.00307319927333,0.0121304374549758,"",""
+3011651,"nonparametric","Z","Z",2,1.27452796523796,0.167291558241051,"",""
+3011651,"nonparametric","Z+X","Z",2,1.14007626157223,0.0441252655041084,"",""
+3011651,"nonparametric","Z+X","X",1,1.01111247944992,0.012490049873538,"",""
+3011651,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011651,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011651,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011652,"benchmark","Z","Z",2,1.96678871308675,0.172850612836325,"",""
+3011652,"benchmark","Z+X","Z",2,1.97889418498019,0.0737736322402104,"",""
+3011652,"benchmark","Z+X","X",1,0.989273380286428,0.0126284280204021,"",""
+3011652,"nonparametric","Z","Z",2,1.3626070909964,0.167733198804607,"",""
+3011652,"nonparametric","Z+X","Z",2,1.16109890459557,0.0442821531005596,"",""
+3011652,"nonparametric","Z+X","X",1,1.00828680918651,0.0128919303344777,"",""
+3011652,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011652,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011652,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011653,"benchmark","Z","Z",2,1.61964651025174,0.174108563570668,"",""
+3011653,"benchmark","Z+X","Z",2,1.85414776257213,0.0734716370717549,"",""
+3011653,"benchmark","Z+X","X",1,0.974260487715343,0.0118026386792189,"",""
+3011653,"nonparametric","Z","Z",2,0.973385475937988,0.167376258430072,"",""
+3011653,"nonparametric","Z+X","Z",2,1.09486031803397,0.0432101345309583,"",""
+3011653,"nonparametric","Z+X","X",1,0.988150443588487,0.0119784105744401,"",""
+3011653,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011653,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011653,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011654,"benchmark","Z","Z",2,2.07050941195506,0.181477610350809,"",""
+3011654,"benchmark","Z+X","Z",2,1.98634539274988,0.0776733805954446,"",""
+3011654,"benchmark","Z+X","X",1,0.995769318720994,0.0119716320641404,"",""
+3011654,"nonparametric","Z","Z",2,1.40911408851356,0.176308249156883,"",""
+3011654,"nonparametric","Z+X","Z",2,0.988226116666698,0.0429618642820523,"",""
+3011654,"nonparametric","Z+X","X",1,1.01556250736183,0.0124816190072234,"",""
+3011654,"sem","Z","Z",2,1.39193397963108,0.175214067754432,"",""
+3011654,"sem","Z+X","Z",2,0.985280258358819,0.0425897878170079,"",""
+3011654,"sem","Z+X","X",1,1.01600496103759,0.0124873782022452,"",""
+3011655,"benchmark","Z","Z",2,1.53783438771368,0.176852698963185,"",""
+3011655,"benchmark","Z+X","Z",2,1.91593366338474,0.0748245348978495,"",""
+3011655,"benchmark","Z+X","X",1,1.00000204342212,0.0125846850687752,"",""
+3011655,"nonparametric","Z","Z",2,0.87329657002341,0.169864811713541,"",""
+3011655,"nonparametric","Z+X","Z",2,1.14201324763296,0.044755858825338,"",""
+3011655,"nonparametric","Z+X","X",1,1.0107452682519,0.0129426236475209,"",""
+3011655,"sem","Z","Z",2,0.836097320117018,0.167808495964486,"",""
+3011655,"sem","Z+X","Z",2,1.13748490350928,0.0440282751174294,"",""
+3011655,"sem","Z+X","X",1,1.01101425689348,0.0129631996674473,"",""
+3011656,"benchmark","Z","Z",2,1.8486755974226,0.181960526439462,"",""
+3011656,"benchmark","Z+X","Z",2,1.9630630612238,0.0762420881399867,"",""
+3011656,"benchmark","Z+X","X",1,1.00216100687484,0.0125460396707924,"",""
+3011656,"nonparametric","Z","Z",2,1.16951666687141,0.176042643368203,"",""
+3011656,"nonparametric","Z+X","Z",2,1.06219088181589,0.0442244251454099,"",""
+3011656,"nonparametric","Z+X","X",1,1.02338861835319,0.0127253218971668,"",""
+3011656,"sem","Z","Z",2,1.15482508941183,0.174418700779372,"",""
+3011656,"sem","Z+X","Z",2,1.05977270865165,0.0437325456940322,"",""
+3011656,"sem","Z+X","X",1,1.0236549770475,0.0127426327142915,"",""
+3011657,"benchmark","Z","Z",2,1.89694662693824,0.177066535611334,"",""
+3011657,"benchmark","Z+X","Z",2,2.043677105218,0.0737886818502748,"",""
+3011657,"benchmark","Z+X","X",1,1.00364037441994,0.0130396927203838,"",""
+3011657,"nonparametric","Z","Z",2,1.29376784273088,0.17244634624248,"",""
+3011657,"nonparametric","Z+X","Z",2,1.17487164210858,0.0452386193795519,"",""
+3011657,"nonparametric","Z+X","X",1,1.03441029650531,0.0131931286035393,"",""
+3011657,"sem","Z","Z",2,1.25441710897992,0.171324077238467,"",""
+3011657,"sem","Z+X","Z",2,1.17015670162195,0.0448925272143506,"",""
+3011657,"sem","Z+X","X",1,1.03498770660494,0.0131962596746254,"",""
+3011658,"benchmark","Z","Z",2,1.94429623222939,0.175159236365464,"",""
+3011658,"benchmark","Z+X","Z",2,2.03794966437211,0.0764430259541856,"",""
+3011658,"benchmark","Z+X","X",1,0.992345189140443,0.0129782538556609,"",""
+3011658,"nonparametric","Z","Z",2,1.28117700567576,0.168920988360478,"",""
+3011658,"nonparametric","Z+X","Z",2,1.20961217140717,0.044542702539962,"",""
+3011658,"nonparametric","Z+X","X",1,1.00771163240643,0.0130998422180226,"",""
+3011658,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011658,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011658,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011659,"benchmark","Z","Z",2,1.89107917827781,0.177098432805557,"",""
+3011659,"benchmark","Z+X","Z",2,1.96544400294224,0.0746907754545748,"",""
+3011659,"benchmark","Z+X","X",1,0.997916624042807,0.0120836497436386,"",""
+3011659,"nonparametric","Z","Z",2,1.25262292493921,0.171578426975911,"",""
+3011659,"nonparametric","Z+X","Z",2,1.12075870821541,0.0454716860099258,"",""
+3011659,"nonparametric","Z+X","X",1,1.01311118914906,0.0123814313718088,"",""
+3011659,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011659,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011659,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011660,"benchmark","Z","Z",2,2.11597716464194,0.175079647599862,"",""
+3011660,"benchmark","Z+X","Z",2,1.89930771591473,0.0718700905768943,"",""
+3011660,"benchmark","Z+X","X",1,0.990511725824502,0.0116495100504026,"",""
+3011660,"nonparametric","Z","Z",2,1.63114131386436,0.171692696910091,"",""
+3011660,"nonparametric","Z+X","Z",2,1.15135887007651,0.0441730782915278,"",""
+3011660,"nonparametric","Z+X","X",1,1.00903392439981,0.0117991164289335,"",""
+3011660,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011660,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011660,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011661,"benchmark","Z","Z",2,1.93028612666463,0.170400020931138,"",""
+3011661,"benchmark","Z+X","Z",2,1.97439746158092,0.0749320848560332,"",""
+3011661,"benchmark","Z+X","X",1,0.999522513245789,0.0129555519545505,"",""
+3011661,"nonparametric","Z","Z",2,1.37731721575002,0.165328351732871,"",""
+3011661,"nonparametric","Z+X","Z",2,1.20083339597254,0.0447311231916574,"",""
+3011661,"nonparametric","Z+X","X",1,1.02433274883851,0.0132008468271639,"",""
+3011661,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011661,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011661,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011662,"benchmark","Z","Z",2,1.85192000165582,0.173062866885792,"",""
+3011662,"benchmark","Z+X","Z",2,2.05397296363754,0.0768571293303424,"",""
+3011662,"benchmark","Z+X","X",1,0.988009979922322,0.0134352421995426,"",""
+3011662,"nonparametric","Z","Z",2,1.10038515897163,0.165995273283576,"",""
+3011662,"nonparametric","Z+X","Z",2,1.10645269917514,0.0427577421199375,"",""
+3011662,"nonparametric","Z+X","X",1,1.01423717506879,0.0136246380875585,"",""
+3011662,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011662,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011662,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011663,"benchmark","Z","Z",2,1.81725724970404,0.176604857303245,"",""
+3011663,"benchmark","Z+X","Z",2,1.94105312843678,0.075006628209563,"",""
+3011663,"benchmark","Z+X","X",1,1.00665771050782,0.0127810116249895,"",""
+3011663,"nonparametric","Z","Z",2,1.16827317052095,0.170555508455446,"",""
+3011663,"nonparametric","Z+X","Z",2,1.09613954209312,0.0432269494278602,"",""
+3011663,"nonparametric","Z+X","X",1,1.02654425058837,0.0130508440506068,"",""
+3011663,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011663,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011663,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011664,"benchmark","Z","Z",2,1.69411079218304,0.175251791304856,"",""
+3011664,"benchmark","Z+X","Z",2,1.92166378067509,0.0747381538739866,"",""
+3011664,"benchmark","Z+X","X",1,1.00947805271199,0.0124362560592968,"",""
+3011664,"nonparametric","Z","Z",2,1.01676655334297,0.168724081407989,"",""
+3011664,"nonparametric","Z+X","Z",2,1.08068155142672,0.0436737385034773,"",""
+3011664,"nonparametric","Z+X","X",1,1.03168762856336,0.0127993066951413,"",""
+3011664,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011664,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011664,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011665,"benchmark","Z","Z",2,1.88777040666176,0.173117147543788,"",""
+3011665,"benchmark","Z+X","Z",2,1.93594361591638,0.0798448313409709,"",""
+3011665,"benchmark","Z+X","X",1,0.994056724842053,0.0141654106404427,"",""
+3011665,"nonparametric","Z","Z",2,1.2038295013523,0.166227209413587,"",""
+3011665,"nonparametric","Z+X","Z",2,1.01343749732052,0.0440791458600557,"",""
+3011665,"nonparametric","Z+X","X",1,1.02313073725378,0.0145473985451365,"",""
+3011665,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011665,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011665,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011666,"benchmark","Z","Z",2,1.97170331509151,0.172240536729463,"",""
+3011666,"benchmark","Z+X","Z",2,2.02264640130757,0.0762344826878307,"",""
+3011666,"benchmark","Z+X","X",1,0.976685620443441,0.0124764807140584,"",""
+3011666,"nonparametric","Z","Z",2,1.32612446088251,0.166884037374697,"",""
+3011666,"nonparametric","Z+X","Z",2,1.06973259217522,0.0427298495221467,"",""
+3011666,"nonparametric","Z+X","X",1,1.00133730787643,0.0132355273287524,"",""
+3011666,"sem","Z","Z",2,1.26697374345313,0.165357420733966,"",""
+3011666,"sem","Z+X","Z",2,1.05952108302438,0.0421183496413803,"",""
+3011666,"sem","Z+X","X",1,1.00151570997984,0.0132760111907676,"",""
+3011667,"benchmark","Z","Z",2,2.27934142550764,0.175235202245002,"",""
+3011667,"benchmark","Z+X","Z",2,2.0594301234048,0.0742191415117706,"",""
+3011667,"benchmark","Z+X","X",1,0.99792415775789,0.0124517865619238,"",""
+3011667,"nonparametric","Z","Z",2,1.7747526906688,0.171663230564756,"",""
+3011667,"nonparametric","Z+X","Z",2,1.23091150897821,0.0458489762662314,"",""
+3011667,"nonparametric","Z+X","X",1,1.02752603507994,0.0125351350555453,"",""
+3011667,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011667,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011667,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011668,"benchmark","Z","Z",2,1.79624144060162,0.177883354892257,"",""
+3011668,"benchmark","Z+X","Z",2,2.02233630373048,0.0756039168441976,"",""
+3011668,"benchmark","Z+X","X",1,1.00338808320546,0.0123517345584579,"",""
+3011668,"nonparametric","Z","Z",2,1.16042653267079,0.172201784846437,"",""
+3011668,"nonparametric","Z+X","Z",2,1.1815151198131,0.0452387681160225,"",""
+3011668,"nonparametric","Z+X","X",1,1.01946820761012,0.0127656675357984,"",""
+3011668,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011668,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011668,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011669,"benchmark","Z","Z",2,1.90382390576754,0.176973620023482,"",""
+3011669,"benchmark","Z+X","Z",2,1.85289618133207,0.0751707649325233,"",""
+3011669,"benchmark","Z+X","X",1,0.996140435744118,0.012989647667783,"",""
+3011669,"nonparametric","Z","Z",2,1.33126424531888,0.171551995486163,"",""
+3011669,"nonparametric","Z+X","Z",2,1.084959615491,0.0434545156163473,"",""
+3011669,"nonparametric","Z+X","X",1,1.01844998304092,0.0131543505324366,"",""
+3011669,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011669,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011669,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011670,"benchmark","Z","Z",2,2.20971874613821,0.181184927968437,"",""
+3011670,"benchmark","Z+X","Z",2,2.00410433121425,0.0758250623061182,"",""
+3011670,"benchmark","Z+X","X",1,1.00291943484694,0.011924760094923,"",""
+3011670,"nonparametric","Z","Z",2,1.65936300288123,0.177237627431104,"",""
+3011670,"nonparametric","Z+X","Z",2,1.15268980100822,0.045481551640281,"",""
+3011670,"nonparametric","Z+X","X",1,1.02453469702788,0.0122887339769426,"",""
+3011670,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011670,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011670,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011671,"benchmark","Z","Z",2,1.92819293235846,0.172976822282504,"",""
+3011671,"benchmark","Z+X","Z",2,1.98366483318713,0.0760082247527145,"",""
+3011671,"benchmark","Z+X","X",1,0.986738255589939,0.0127712183875451,"",""
+3011671,"nonparametric","Z","Z",2,1.18301060813314,0.166452229228409,"",""
+3011671,"nonparametric","Z+X","Z",2,1.05392054165131,0.0428239644601039,"",""
+3011671,"nonparametric","Z+X","X",1,1.01287292157073,0.0132537439300825,"",""
+3011671,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011671,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011671,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011672,"benchmark","Z","Z",2,1.84513091854293,0.182971629423886,"",""
+3011672,"benchmark","Z+X","Z",2,1.96684507286231,0.0744595707443445,"",""
+3011672,"benchmark","Z+X","X",1,1.01887523068799,0.0122773921590167,"",""
+3011672,"nonparametric","Z","Z",2,1.27909780125256,0.178578208686481,"",""
+3011672,"nonparametric","Z+X","Z",2,1.16663639817904,0.0449987923681566,"",""
+3011672,"nonparametric","Z+X","X",1,1.04250174347134,0.0128257519298047,"",""
+3011672,"sem","Z","Z",2,1.22473187558655,0.176890663448645,"",""
+3011672,"sem","Z+X","Z",2,1.15771279404629,0.0443823663380081,"",""
+3011672,"sem","Z+X","X",1,1.04256192154424,0.0128853258918352,"",""
+3011673,"benchmark","Z","Z",2,2.36579161988389,0.175445738699184,"",""
+3011673,"benchmark","Z+X","Z",2,2.00722761902448,0.0767348869474491,"",""
+3011673,"benchmark","Z+X","X",1,1.01168663020542,0.0131971209355052,"",""
+3011673,"nonparametric","Z","Z",2,1.87912801230277,0.172190544764958,"",""
+3011673,"nonparametric","Z+X","Z",2,1.14026774029223,0.0457651307211298,"",""
+3011673,"nonparametric","Z+X","X",1,1.04347199919019,0.0132512719104178,"",""
+3011673,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011673,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011673,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011674,"benchmark","Z","Z",2,2.01333684372334,0.175549643265833,"",""
+3011674,"benchmark","Z+X","Z",2,1.90706751037496,0.0763042835260548,"",""
+3011674,"benchmark","Z+X","X",1,0.998165033984651,0.0126504024314857,"",""
+3011674,"nonparametric","Z","Z",2,1.4732279115728,0.170585782549747,"",""
+3011674,"nonparametric","Z+X","Z",2,1.14877215046331,0.0451417213927677,"",""
+3011674,"nonparametric","Z+X","X",1,1.01566507544135,0.0127238526334942,"",""
+3011674,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011674,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011674,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011675,"benchmark","Z","Z",2,1.89413969443684,0.175801045287979,"",""
+3011675,"benchmark","Z+X","Z",2,1.96384075259925,0.0744590317931704,"",""
+3011675,"benchmark","Z+X","X",1,1.00106209976925,0.0126814260653464,"",""
+3011675,"nonparametric","Z","Z",2,1.28978526233284,0.170896060290587,"",""
+3011675,"nonparametric","Z+X","Z",2,1.10584866511341,0.0447027657874082,"",""
+3011675,"nonparametric","Z+X","X",1,1.01165620270257,0.0128791481067481,"",""
+3011675,"sem","Z","Z",2,1.24054129343695,0.169255609708353,"",""
+3011675,"sem","Z+X","Z",2,1.09755473383675,0.0440371832435128,"",""
+3011675,"sem","Z+X","X",1,1.01250394072066,0.0129105592146826,"",""
+3011676,"benchmark","Z","Z",2,1.80426560634928,0.177841664369598,"",""
+3011676,"benchmark","Z+X","Z",2,1.83944746579938,0.0755932259377941,"",""
+3011676,"benchmark","Z+X","X",1,1.00314127937467,0.0125180825173914,"",""
+3011676,"nonparametric","Z","Z",2,1.22781453768248,0.171776216855457,"",""
+3011676,"nonparametric","Z+X","Z",2,1.09613123490895,0.0453546112546729,"",""
+3011676,"nonparametric","Z+X","X",1,1.02341451284784,0.0124880455985214,"",""
+3011676,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011676,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011676,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011677,"benchmark","Z","Z",2,2.04466874522877,0.175863563910942,"",""
+3011677,"benchmark","Z+X","Z",2,2.08654184533762,0.0756276055164801,"",""
+3011677,"benchmark","Z+X","X",1,0.977478498085576,0.0122460736530166,"",""
+3011677,"nonparametric","Z","Z",2,1.37893534818336,0.170861824184409,"",""
+3011677,"nonparametric","Z+X","Z",2,1.11374210178131,0.0428759338533733,"",""
+3011677,"nonparametric","Z+X","X",1,1.00690733754883,0.01284550714979,"",""
+3011677,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011677,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011677,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011678,"benchmark","Z","Z",2,2.05292354425916,0.174996515310566,"",""
+3011678,"benchmark","Z+X","Z",2,2.03504201676882,0.0772823154614663,"",""
+3011678,"benchmark","Z+X","X",1,0.981254652070124,0.0129630993587567,"",""
+3011678,"nonparametric","Z","Z",2,1.44330259654689,0.169400551066389,"",""
+3011678,"nonparametric","Z+X","Z",2,1.22983408337882,0.0466519624513483,"",""
+3011678,"nonparametric","Z+X","X",1,1.00215141406435,0.0131560450592683,"",""
+3011678,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011678,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011678,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011679,"benchmark","Z","Z",2,2.04528965176217,0.175088091022805,"",""
+3011679,"benchmark","Z+X","Z",2,2.06481801401639,0.0753585303793043,"",""
+3011679,"benchmark","Z+X","X",1,1.00257063216553,0.0131614384580078,"",""
+3011679,"nonparametric","Z","Z",2,1.41032857382589,0.170014701864857,"",""
+3011679,"nonparametric","Z+X","Z",2,1.17716502972714,0.04546824544717,"",""
+3011679,"nonparametric","Z+X","X",1,1.02342231800861,0.0133806045229966,"",""
+3011679,"sem","Z","Z",2,1.34329439515883,0.168442428400964,"",""
+3011679,"sem","Z+X","Z",2,1.16654032094922,0.0448399142454488,"",""
+3011679,"sem","Z+X","X",1,1.02427166471617,0.013407446630247,"",""
+3011680,"benchmark","Z","Z",2,2.0103304492911,0.181003563056917,"",""
+3011680,"benchmark","Z+X","Z",2,1.89194871474944,0.0761986763737277,"",""
+3011680,"benchmark","Z+X","X",1,1.01190448081059,0.0119242128551815,"",""
+3011680,"nonparametric","Z","Z",2,1.4389447196473,0.176188380590861,"",""
+3011680,"nonparametric","Z+X","Z",2,1.05758442068744,0.0448186032003113,"",""
+3011680,"nonparametric","Z+X","X",1,1.03701411284257,0.0123586340608969,"",""
+3011680,"sem","Z","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011680,"sem","Z+X","Z",2,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"
+3011680,"sem","Z+X","X",1,NA,NA,"The SEM measurement model failed its admissibility check.","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative"

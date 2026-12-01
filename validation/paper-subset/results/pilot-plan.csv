@@ -1,0 +1,5 @@
+"experiment","cell_id","n","theta","repetition","data_seed","fold_seed"
+"continuous","continuous_n800_t000",800,0,1,71171018,71171019
+"continuous","continuous_n800_t006",800,0.06,1,71271018,71271019
+"discrete5","discrete5_n800_t000",800,0,1,71371018,71371019
+"discrete5","discrete5_n800_t006",800,0.06,1,71471018,71471019

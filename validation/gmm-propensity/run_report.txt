@@ -1,0 +1,26 @@
+Independent estimated-propensity GMM check
+Package: 0.4.0 
+100 paired null/alternative datasets; 200 estimated and 200 oracle-known fits.
+DGP: X uniform(-1,1); e(X)=plogis(.2+.7X); effect(X)=target+.25X.
+Fixed seeds 294101:294200, n=800, three folds with seed194.
+   assignment target attempted usable failed warnings mean_estimate
+    estimated    0.0       100    100      0        0  0.0006630013
+ oracle_known    0.0       100    100      0        0  0.0010550991
+    estimated    0.3       100    100      0        0  0.3017155919
+ oracle_known    0.3       100    100      0        0  0.3020740304
+         bias empirical_sd    mean_se  se_to_sd rejection_rate rejections
+ 0.0006630013   0.09069073 0.08109549 0.8941982           0.06          6
+ 0.0010550991   0.09061311 0.08071273 0.8907401           0.05          5
+ 0.0017155919   0.09111285 0.08190218 0.8989092           0.92         92
+ 0.0020740304   0.09111613 0.08148184 0.8942637           0.93         93
+ wilson_lower wilson_upper coverage
+   0.02778612    0.1247682     0.94
+   0.02154368    0.1117505     0.95
+   0.85001892    0.9589065     0.95
+   0.86250485    0.9656807     0.95
+All attempts: 400 
+Failed: 0 
+Maximum independent estimate, SE, score and probability differences:
+   estimate_error          se_error       score_error probability_error 
+     2.223209e-10      2.624020e-11      5.491133e-08      1.579962e-09 
+Elapsed seconds: 12.835 

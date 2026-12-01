@@ -1,0 +1,5 @@
+"cell_id","numeric_and_basis_checks","cv_record_checks","passed","max_score_difference"
+"continuous_n800_t000",14,40,TRUE,0
+"continuous_n800_t006",14,40,TRUE,0
+"discrete5_n800_t000",14,40,TRUE,0
+"discrete5_n800_t006",14,40,TRUE,0

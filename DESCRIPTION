@@ -1,16 +1,29 @@
 Package: LatentOutcomes
-Title: What the Package Does (One Line, Title Case)
-Version: 0.0.0.9000
-Authors@R: 
-    person("Jiawei", "Fu", , "jf3739@nyu.edu", role = c("aut", "cre"))
-Description: What the package does (one paragraph).
+Title: Causal Effects with Latent Outcomes
+Version: 0.6.1
+Authors@R: c(
+    person("Jiawei", "Fu", email = "jiawei.fu@duke.edu",
+           role = c("aut", "cre")),
+    person("Donald P.", "Green", role = "ctb"))
+Description: Estimates benchmark-scale average treatment effects using multiple
+    measurements of a latent outcome. Implements cross-fitted measurement
+    bridges with either joint constrained variance minimization or second-stage
+    generalized method of moments aggregation of orthogonal scores. Supports
+    categorical and continuous nonparametric bridges, optional single-factor
+    measurement models for GMM, second-stage latent regression formulas, nested tuning,
+    covariate adjustment, independent-cluster inference, and finite-basis bridge
+    specification tests. Both estimators support known or cross-fitted estimated
+    assignment probabilities.
+    The nonparametric scaled index method is described by Fu and Green (2026)
+    <doi:10.48550/arXiv.2604.08681>.
 License: MIT + file LICENSE
+URL: https://github.com/Jiawei-Fu/LatentOutcomes,
+    https://arxiv.org/abs/2604.08681
+BugReports: https://github.com/Jiawei-Fu/LatentOutcomes/issues
 Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports: stats, splines, utils
+Suggests: knitr, rmarkdown, lavaan
+VignetteBuilder: knitr
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.2
-Imports: 
-    lavaan,
-    momentfit
-Depends: 
-    R (>= 2.10)
-LazyData: true

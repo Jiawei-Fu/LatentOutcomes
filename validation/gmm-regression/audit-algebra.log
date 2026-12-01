@@ -1,0 +1,5 @@
+Saturated finite instruments: benchmark OLS and HC0 verified.
+Full stacked-moment operator and sandwich verified.
+Regressor unit invariance verified for estimates and covariance.
+Unequal-size cluster CR1 covariance and reference degrees of freedom verified.
+General efficient control-variate and full stacked-GMM identity verified.

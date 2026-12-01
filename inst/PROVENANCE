@@ -1,0 +1,83 @@
+Source and method provenance
+
+Paper: Fu, Jiawei and Donald P. Green (2026), Nonparametric Identification
+and Estimation of Causal Effects on Latent Outcomes, arXiv:2604.08681v4.
+The linked PDF is dated October 21, 2026.
+
+Core: the author's seven measurement_bridge*.R modules in
+estimation/estimator, also frozen with the final nonlinear simulation study.
+These implement joint null-space-constrained correction optimization, not
+coefficientwise pooling from the earlier Bennett-based prototype.
+
+Package adaptation removes source-file discovery/loading, provides namespace
+registration and documentation, and supplies a unified estlatent_nsi() entry point (nsi() remains an alias).
+Design extensions add explicit cluster arguments to nuisance/fold helpers,
+training-only ridge-logistic propensities, cross-cluster moment validation,
+and cluster-summed influence covariance. Application conventions were checked
+against the author's lottery-cell Hajj implementation. The generic package
+uses tensor basis dictionaries, not the application's additive dictionary.
+
+simulate_nsi(): final five-category generator in methods_discrete.R and
+nonlinear continuous generator in methods_continuous.R, from the author's
+simulation2_nonlinear_20261018 study. Exact error variances are retained.
+
+Tests adapt the author's solver, basis, integration, nested-CV, and covariate
+checks to the installed namespace, and add package/design validation. The tests
+include separately derived population oracles and the final five-category model.
+
+No external research scripts, absolute source paths or application datasets are
+required at runtime. Core estimation does not require lavaan or momentfit;
+the optional SEM first stage introduced in 0.5.0 requires lavaan.
+
+LatentOutcomes 0.3.0 additions:
+- estlatent_gmm() implements a separate second-stage scalar GMM combination of
+  cross-fitted orthogonal measurement-bridge scores. The score construction was
+  informed by the author's earlier Bennett-style implementation in
+  newey/bennett_multiple_outcomes.R, while the finite-basis minimum-norm
+  representer, covariance pooling, and inference were independently reconstructed
+  using the package's bridge and checked matrix solvers. It does not copy the
+  older SEM/loading API or add its optional dependencies. GMM is not the paper's
+  joint NSI correction optimizer.
+- first_stage="linear" restricts common bridge functions to an intercept plus a
+  numeric auxiliary, following the linear-bridge idea in the earlier
+  Jiawei-Fu/LatentOutcomes repository. Estimation remains an IV bridge fit under
+  the supplied conditioning restrictions, not a latent-variable SEM fit.
+
+LatentOutcomes 0.4.0 additions:
+- estlatent_gmm() reuses the package's training-only ridge-logistic propensity
+  learner when assignment_prob="estimate". Each outer training model supplies
+  probabilities for its representer balance equation and its held-out scores;
+  all built-in propensity tuning preserves outer folds and cluster grouping.
+  The pooled orthogonal score remains the basis for standard errors, under the
+  additional overlap and nuisance product-rate conditions. Independent raw-matrix
+  and propensity-optimization checks validate this extension.
+
+LatentOutcomes 0.5.0 additions:
+- Custom one-sided formulas specify finite-dimensional bridge models estimated
+  by IV. Formula validation and frozen training-only prediction state are new
+  package code, with independent raw-matrix checks.
+- User-specified continuous single-factor measurement models use lavaan CFA
+  within training folds. Their fitted loadings and intercepts yield affine
+  benchmark-scale bridges. This adopts the measurement-model option familiar
+  from the author's older package but keeps the new orthogonal GMM score;
+  neither legacy factor-score regressions nor their standard errors are reused.
+  SEM syntax follows https://lavaan.ugent.be/tutorial/cfa.html and
+  https://lavaan.ugent.be/tutorial/syntax2.html. Conditional bridge validity is
+  an additional requirement beyond a covariance model.
+
+LatentOutcomes 0.5.1 additions:
+- estlatent_nsi() accepts the same finite bridge-formula dictionaries as GMM.
+  It fits the original joint NSI correction with null-space balance against
+  those formula columns, including projection in adjustment-only mode.
+  It does not pool the GMM scores or fit SEM measurement models. Independent
+  raw-matrix tests reconstruct the complete NSI correction and inference.
+
+LatentOutcomes 0.6.0 additions and removals:
+- Removed custom bridge formulas and the separate affine first-stage option.
+  NSI uses nonparametric bridges; GMM uses nonparametric bridges or optional CFA.
+- Added second-stage regression formulas with orthogonal vector moments. The
+  interface is informed by the older repository's mod argument, while the
+  implementation independently derives the full regression Jacobian and
+  control-variate equivalent of efficient GMM. It does not reuse the earlier
+  prototype's fixed-design variance calculation. Independent raw-matrix and
+  Monte Carlo checks are recorded in validation/gmm-regression.

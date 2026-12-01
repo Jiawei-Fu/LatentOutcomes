@@ -1,0 +1,337 @@
+---
+title: "Estimating benchmark-scale treatment effects with LatentOutcomes"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Estimating benchmark-scale treatment effects with LatentOutcomes}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(LatentOutcomes)
+```
+
+## Define the target and measurement system
+
+The Nonparametric Scaled Index (NSI) estimates a population treatment effect in
+units of a prespecified benchmark measurement. It does not estimate an individual
+latent score. Fu and Green (2026), [arXiv:2604.08681](https://arxiv.org/abs/2604.08681),
+show how valid measurement bridges can add information without changing the
+benchmark-scale target.
+
+Choose the first measurement and each bridge's conditioning set before inspecting
+the treatment estimates. The bridge for auxiliary `Y2` asserts
+`E[Y1 - phi2(Y2) | W2] = 0`. The default common-calibration model requires its
+correction weight to satisfy `E[v2(W2) | Y2] = 0`. The program imposes the finite
+basis version and optimizes all corrections jointly.
+
+```{r simulate}
+dat <- simulate_nsi(800, effect = .06, seed = 42)
+head(dat)
+```
+
+This is the five-category simulation in Section 7.1. Treatment is randomized with
+probability one half. Numeric category codes must be declared categorical.
+
+```{r fit}
+fit <- estlatent_nsi(
+  outcomes = c("Y1", "Y2", "Y3"), treatment = "Z", assignment_prob = .5,
+  instruments = list(Y2 = c("Z", "Y3"), Y3 = c("Z", "Y2")),
+  measurement_types = c(Y2 = "categorical", Y3 = "categorical"),
+  data = dat, seed = 2026
+)
+summary(fit)
+confint(fit)
+```
+
+The estimate averages outer-held-out contributions. Its standard error uses
+centered full contributions. All transforms, fits, and tuning choices use the
+appropriate training rows. The ordinary interface uses known assignment and
+independent observations.
+
+## Use GMM in the second stage
+
+`estlatent_gmm()` retains nonparametric bridge fitting and builds a debiased score
+for each auxiliary. It then combines those scores and the benchmark score using
+their full covariance. This differs from NSI's joint observation-specific
+correction optimization.
+
+```{r gmm}
+gmm_fit <- estlatent_gmm(
+  outcomes = c("Y1", "Y2", "Y3"), treatment = "Z", assignment_prob = .5,
+  instruments = list(Y2 = c("Z", "Y3"), Y3 = c("Z", "Y2")),
+  measurement_types = c(Y2 = "categorical", Y3 = "categorical"),
+  data = dat, seed = 2026
+)
+summary(gmm_fit)
+gmm_fit$gmm_weights
+```
+
+The weights sum to one and may be negative. Standard errors use the combined
+centered scores. GMM supports known or estimated assignment probabilities and
+requires conditional bridge validity given every supplied covariate. It supports
+independent clusters, but not adjustment-only covariate mode. Its efficient
+weighting requires nonsingular score covariance; `gmm_weight="identity"` is an
+explicit equal-weight alternative, not an automatic fallback.
+
+To estimate assignment probabilities within each outer training fold, use
+`assignment_prob="estimate"`. Include every propensity covariate in each bridge
+conditioning set. The following example deliberately estimates the probabilities
+in the randomized example to illustrate the interface; use the known probability
+when it is available in an actual analysis.
+
+```{r gmm-estimated-propensity}
+estimated_gmm <- estlatent_gmm(
+  outcomes = c("Y1", "Y2", "Y3"), treatment = "Z",
+  assignment_prob = "estimate", covariates = "X",
+  covariate_types = c(X = "categorical"), data = dat,
+  instruments = list(Y2 = c("Z", "X", "Y3"), Y3 = c("Z", "X", "Y2")),
+  measurement_types = c(Y2 = "categorical", Y3 = "categorical"),
+  propensity_control = nsi_propensity_control(), seed = 2026
+)
+summary(estimated_gmm)
+confint(estimated_gmm)
+range(estimated_gmm$propensity_predictions)
+```
+
+The ridge logistic model and any propensity tuning use only training rows. Its
+training predictions enter the representer equation, and its held-out predictions
+enter the completed scores. The standard error uses the full centered pooled
+orthogonal score, including the covariate treatment contrast. Inference requires
+overlap, valid conditional bridges, whole-score consistency, and small nuisance
+error products: propensity with outcome regression, and bridge with representer
+or propensity. Cross-fitting and CV alone do not verify those conditions.
+
+## First stage: nonparametric bridges or a SEM measurement model
+
+NSI always uses nonparametric bridges. GMM uses nonparametric bridges by default,
+with an optional SEM measurement model supplied through `measurement_models`.
+Custom bridge-formula lists and `first_stage = "linear"` have been removed.
+The spline/polynomial basis controls remain numerical approximations for the
+nonparametric estimator; they do not turn off its identification assumptions.
+
+| Estimator | First-stage options |
+| --- | --- |
+| `estlatent_nsi()` | Nonparametric bridges only |
+| `estlatent_gmm()` | Nonparametric bridges by default, or a SEM measurement syntax string |
+
+The earlier `nsi()` name remains a compatibility alias. New analyses should use
+`estlatent_nsi()`. Existing `nsi_*` control, simulation, and specification-test
+helper names remain available.
+
+A **measurement model** describes how the observed measurements relate to the
+latent outcome `eta`. A **second-stage model** describes how `eta` relates to
+treatment and covariates. These are separate inputs:
+
+```r
+measurement_models = "eta =~ 1*Y1 + Y2 + Y3"  # measurement relationships
+mod = eta ~ Z + X1 + X2                      # second-stage regression
+```
+
+The lavaan operator `=~` specifies factor loadings. The R formula operator `~`
+specifies the regression. `eta` is the latent outcome's name; it is not a column
+that users must observe or supply.
+
+### Optional SEM measurement model for GMM
+
+Install the optional dependency with `install.packages("lavaan")`. Here is a
+continuous measurement system, followed by a GMM estimate of its ATE:
+
+```{r measurement-data}
+set.seed(84)
+n <- 1200
+Z <- rbinom(n, 1, .5)
+X1 <- rnorm(n)
+X2 <- rnorm(n)
+eta <- .3 * Z + .5 * X1 - .2 * X2 + rnorm(n)
+measurement_data <- data.frame(
+  Z = Z, X1 = X1, X2 = X2,
+  Y1 = eta + rnorm(n),
+  Y2 = .5 + 2 * eta + rnorm(n),
+  Y3 = -1 - eta + rnorm(n)
+)
+
+```
+
+```{r measurement-sem, eval=requireNamespace("lavaan", quietly=TRUE)}
+sem_fit <- estlatent_gmm(
+  outcomes = c("Y1", "Y2", "Y3"), treatment = "Z", assignment_prob = .5,
+  instruments = list(Y2 = c("Z", "Y3"), Y3 = c("Z", "Y2")),
+  data = measurement_data,
+  measurement_models = "eta =~ 1*Y1 + Y2 + Y3",
+  instrument_basis = list(type = "poly", degree = 1L),
+  n_folds = 3L, cross_validate = FALSE, seed = 2026
+)
+summary(sem_fit)
+sem_fit$measurement_fits[[1]]$loadings
+sem_fit$measurement_fits[[1]]$intercepts
+```
+
+Supplying the string selects `first_stage = "sem"` automatically. The benchmark
+loading is fixed to one. In the measurement equation
+`Yj = nu_j + lambda_j * eta + error_j`, the calibrated bridge is
+`phi_j(y) = nu_1 + (y - nu_j) / lambda_j`. Lavaan centers its fitted latent factor
+internally; the `nu_1` term restores the benchmark's location. This centering
+changes neither the benchmark-scale ATE nor regression slopes.
+
+CFA (confirmatory factor analysis) fits the measurement parameters using only
+each outer fold's training observations. GMM then uses bridges with representer
+corrections to account for first-stage estimation. It does not regress estimated
+individual factor scores. Fold-specific parameters, training indices and fit
+diagnostics are retained in `measurement_fits`.
+
+The supported scope is an identified continuous single-factor model with common
+calibration. Fixed/equal loadings and compatible residual covariances can be
+specified. Residual covariances that conflict with the chosen bridge instruments
+are rejected: for example, `Y2 ~~ Y3` requires the Y2 bridge's instruments to
+exclude Y3, and vice versa. The remaining instruments must still identify the
+representer. Ordinal and multiple-factor measurement models are not supported.
+Put a structural regression in `mod`, not inside `measurement_models`.
+Bridge-basis tuning and bridge penalties do not apply to CFA. Propensity and
+outcome-regression tuning remain available in ATE mode.
+
+The SEM must be correctly specified. Its covariance restrictions alone do not
+establish the conditional-mean bridge restrictions; those restrictions and the
+identification and nuisance-convergence assumptions remain necessary.
+
+## Specify a second-stage GMM regression
+
+Use `mod = eta ~ Z + X1 + X2` to estimate an intercept and the coefficients on
+treatment and both covariates. This provides the regression-formula interface
+used by the older package, with the current cross-fitted bridge/GMM estimator.
+R formulas use `~`, so write `eta ~ Z + X1 + X2`, not `eta = Z + X1 + X2`.
+
+The following example uses nonparametric bridge estimation. Its small, fixed
+polynomial sieve keeps the demonstration quick; other basis and tuning settings
+are available for a substantive analysis.
+
+```{r gmm-regression}
+regression_fit <- estlatent_gmm(
+  outcomes = c("Y1", "Y2", "Y3"), treatment = "Z",
+  mod = eta ~ Z + X1 + X2,
+  covariates = c("X1", "X2"), data = measurement_data,
+  instruments = list(Y2 = c("Z", "X1", "X2", "Y3"),
+                     Y3 = c("Z", "X1", "X2", "Y2")),
+  bridge_basis = list(type = "poly", degree = 1L),
+  instrument_basis = list(type = "poly", degree = 1L),
+  control = list(bridge_penalty = 0),
+  n_folds = 3L, cross_validate = FALSE, seed = 2026
+)
+summary(regression_fit)
+coef(regression_fit)
+vcov(regression_fit)
+confint(regression_fit)
+nobs(regression_fit)
+```
+
+To use the SEM first stage with the same second-stage regression:
+
+```{r gmm-sem-regression, eval=requireNamespace("lavaan", quietly=TRUE)}
+sem_regression_fit <- estlatent_gmm(
+  outcomes = c("Y1", "Y2", "Y3"), treatment = "Z",
+  mod = eta ~ Z + X1 + X2,
+  covariates = c("X1", "X2"), data = measurement_data,
+  instruments = list(Y2 = c("Z", "X1", "X2", "Y3"),
+                     Y3 = c("Z", "X1", "X2", "Y2")),
+  measurement_models = "eta =~ 1*Y1 + Y2 + Y3",
+  instrument_basis = list(type = "poly", degree = 1L),
+  n_folds = 3L, cross_validate = FALSE, seed = 2026
+)
+summary(sem_regression_fit)
+confint(sem_regression_fit, parm = "Z")
+```
+
+With `mod` supplied, the target is the benchmark-scale **linear projection** of
+`eta` on the formula's design columns `D`. Its interpretation as a latent
+projection requires `E[D * (Y1 - eta)] = 0`, in addition to the bridge assumptions.
+A correctly specified conditional mean model is one way to interpret these
+coefficients. A treatment coefficient is a causal effect only under suitable
+assignment and effect-model assumptions; it is not automatically the marginal
+ATE. Interactions or varying assignment probabilities can change its meaning.
+
+Regression mode does not use assignment probabilities or arm-specific outcome
+regressions. Omit `assignment_prob`, `propensity_control`, and
+`regression_control`; supplying them with `mod` is an error. Include treatment
+and every declared covariate in each bridge's instrument set. The full covariance
+accounts for correlations among all coefficient moments and fitted-bridge
+corrections. Algebraically redundant correction moments are removed explicitly,
+with retained rank and tolerance reported; the remaining covariance must be
+well conditioned. Cluster inference remains available.
+
+Leave `mod = NULL` (the default) for the existing ATE estimator, which continues
+to support known or estimated assignment probabilities. `summary()` prints all
+regression coefficients, and `coef()`, `vcov()`, `confint()`, and `nobs()` work in
+both modes. The GMM regression is a package extension, not the paper's NSI estimator.
+
+## Add pre-treatment covariates to NSI
+
+Conditional bridge mode requires every conditioning set to include all supplied
+covariates. This is a stronger substantive assumption. The `adjustment_only` mode
+instead retains the original bridge restrictions and projects correction features
+using covariate regressions. It requires known assignment probabilities.
+
+```{r adjust}
+cells <- nsi_regression_control(
+  basis_grid = list(cells = list(type = "categorical")), penalty_grid = 0
+)
+adjusted <- estlatent_nsi(
+  outcomes = c("Y1", "Y2", "Y3"), treatment = "Z", assignment_prob = .5,
+  instruments = list(Y2 = c("Z", "Y3"), Y3 = c("Z", "Y2")),
+  measurement_types = c(Y2 = "categorical", Y3 = "categorical"),
+  data = dat, covariates = "X", covariate_types = c(X = "categorical"),
+  bridge_mode = "adjustment_only",
+  regression_control = cells, projection_control = cells,
+  cv_control = nsi_covariate_cv_control(
+    bridge_grid = 0, correction_grid = c(0, .01, .1, 1),
+    validation_instrument_basis = list(type = "bounded_ns", df = 8L)
+  ), seed = 2026
+)
+coef(adjusted)
+confint(adjusted)
+```
+
+In every mode the final score and variance retain the conditional treatment
+contrast, including treatment heterogeneity. `calibration="covariate_dependent"`
+allows bridges to depend on covariates and changes the null restriction; see
+`help("measurement_bridge_covariate_ate")`.
+
+## Inspect the computation
+
+```{r diagnostics}
+adjusted$diagnostics$folds
+nsi_tuning(adjusted)
+adjusted$benchmark
+```
+
+Training failures trigger an explicit warning and benchmark fallback by default.
+Use `nsi_control(failure_action="error")` to stop. Missing analysis values,
+invalid configurations, and unseen evaluation categories always stop. The package
+does not silently remove observations or repair support using held-out data.
+
+Categorical bases span every observed category. Continuous spline and polynomial
+bases approximate the full restrictions. Basis sensitivity and enriched balance
+diagnostics matter: a low validation loss, a full-rank sample matrix, or successful
+cross-fitting does not establish population identification or the convergence
+conditions needed for inference. Precision gains are not guaranteed in each sample.
+
+## Other designs and reproducibility
+
+In NSI or GMM ATE mode (`mod = NULL`), `assignment_prob="estimate"` fits ridge logistic probabilities
+within each training split and requires conditional bridge restrictions. It adds
+overlap and nuisance product-rate assumptions. `cluster="cluster_id"` keeps clusters intact throughout
+built-in outer and inner fitting and computes cluster-summed influence covariance with
+a Student reference distribution. These features do not imply cluster efficiency
+or automatically justify observational identification.
+
+Executable continuous, mixed, estimated-propensity, and clustered examples are
+installed with the package:
+
+```{r resources}
+list.files(system.file("examples", package = "LatentOutcomes"))
+citation("LatentOutcomes")
+```
+
+Use `saveRDS(fit, "fit.rds")` and `readRDS("fit.rds")` to preserve results. A supplied
+seed preserves the caller's random-number state for built-in fits; custom learners
+must also keep their tuning entirely within supplied training data.
