@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite Fu and Green (2026) when using this package."
 type: software
 title: "LatentOutcomes: Nonparametric Scaled Index for Latent Outcome Effects"
-version: 0.6.1
+version: 0.6.7
 license: MIT
 authors:
   - family-names: Fu

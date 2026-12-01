@@ -13,10 +13,9 @@ dat <- data.frame(
   Y2 = 1 + 2 * eta + rnorm(n),
   Y3 = 4 - eta + rnorm(n)
 )
-W <- list(Y2 = c("Z", "Y3"), Y3 = c("Z", "Y2"))
 common <- list(
   outcomes = c("Y1", "Y2", "Y3"), treatment = "Z", assignment_prob = .5,
-  instruments = W, data = dat, n_folds = 3L, seed = 2026
+  data = dat, n_folds = 3L, seed = 2026
 )
 
 # Paper-style NSI: the default nonparametric bridge first stage.
@@ -46,7 +45,7 @@ if (requireNamespace("lavaan", quietly = TRUE)) {
 # A separate, prespecified test of finite-dimensional observed bridge moments.
 # It is not a test of the treatment effect and not a full test of the SEM model.
 specification <- nsi_spec_test(
-  c("Y1", "Y2", "Y3"), "Z", instruments = W, data = dat,
+  c("Y1", "Y2", "Y3"), "Z", data = dat,
   bridge_basis = list(type = "poly", degree = 1L),
   instrument_basis = list(type = "poly", degree = 1L)
 )
@@ -61,8 +60,6 @@ regdata <- data.frame(Z, X_1, X_2, Y1 = eta + rnorm(n),
   Y2 = 1 + 2 * eta + rnorm(n), Y3 = 4 - eta + rnorm(n))
 regargs <- list(outcomes = c("Y1", "Y2", "Y3"), treatment = "Z",
   mod = eta ~ Z + X_1 + X_2, covariates = c("X_1", "X_2"),
-  instruments = list(Y2 = c("Z", "X_1", "X_2", "Y3"),
-                     Y3 = c("Z", "X_1", "X_2", "Y2")),
   data = regdata, n_folds = 3L, seed = 2026)
 # Omit assignment_prob in regression mode: the target is a projection.
 reg_nonparametric <- do.call(estlatent_gmm, regargs)

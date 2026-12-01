@@ -7,11 +7,11 @@
 estlatent_gmm(
   outcomes,
   treatment,
-  assignment_prob = NULL,
-  instruments,
+  assignment_prob = "estimate",
+  instruments = NULL,
   covariates = NULL,
   data = NULL,
-  measurement_types = NULL,
+  measurement_types = "continuous",
   covariate_types = NULL,
   calibration = c("common", "covariate_dependent"),
   bridge_basis = NULL,
@@ -36,30 +36,48 @@ estlatent_gmm(
 }
 \arguments{
 \item{outcomes}{Outcome column names in \code{data}, or an aligned matrix/data frame.
-The first outcome is the numeric benchmark.}
+The first outcome is used automatically as the reference measurement.
+Numeric labels are read as numbers and logical values use 0/1. Other factors
+use scores 1, 2, ... in factor-level order; other character outcomes use
+scores 1, 2, ... in sorted-label order. The conversion is recorded in
+\code{settings$benchmark_coding}.}
 
 \item{treatment}{Numeric 0/1 treatment vector or its column name in \code{data}.}
 
-\item{assignment_prob}{Known treatment probability, supplied as a scalar,
-aligned numeric vector, column name, or function of the covariate frame.
-Use \code{"estimate"} to fit ridge logistic probabilities using the supplied
-pretreatment covariates separately in each outer training fold. With no
-covariates this fits an intercept-only probability. Known varying
-probabilities must be functions of the included pretreatment covariates.}
+\item{assignment_prob}{Defaults to \code{"estimate"} for ATE estimation. Each
+training split estimates treatment probabilities from the supplied
+pretreatment covariates, or uses its treatment proportion if there are
+none. A known probability can be supplied as a scalar, aligned numeric
+vector, column name or function of the covariate frame. Varying probabilities
+must be functions of the included covariates. Omit this argument when using
+a regression formula in \code{mod}, which uses no assignment probabilities.}
 
-\item{instruments}{List named by auxiliary outcome. Each element gives column
-names in \code{data}, or an aligned data frame. Include treatment and, for
-conditional bridges, all covariates. Exclude the benchmark and that bridge's
-auxiliary measurement. Use \code{list()} for a benchmark-only fit.}
+\item{instruments}{By default (\code{NULL}), each auxiliary's conditioning set
+contains treatment, all declared covariates and the other auxiliaries. The
+benchmark and that auxiliary are excluded. To choose different valid
+instruments, supply a list named by auxiliary with column names in \code{data}
+or aligned data frames. Include treatment and every declared covariate.}
 
 \item{covariates}{Pretreatment covariate column names or an aligned data frame.}
 
 \item{data}{Optional data frame containing the named variables.}
 
-\item{measurement_types}{Named vector of \code{"categorical"} or \code{"continuous"}
-auxiliary types. Declare numeric category codes explicitly.}
+\item{measurement_types}{\code{"continuous"} (default), \code{"categorical"}, or \code{"auto"}
+for all auxiliaries, or a named vector assigning types to individual auxiliaries.
+Unspecified auxiliaries are continuous, including when this argument is
+\code{NULL}. The automatic rule uses the original columns before cross-fitting.
+It chooses categorical for factor, character, and logical columns, and for
+numeric columns with at most seven distinct observed values. Other numeric
+columns are continuous.
+This heuristic applies only to auxiliaries. Review its choices in
+\code{settings$measurement_types}. Categorical auxiliaries use category indicators.
+Continuous auxiliaries use numeric scores, with the same conversion rules as
+the first outcome. The conversion is recorded in \code{settings$measurement_coding}.}
 
-\item{covariate_types}{Named vector of covariate types using the same labels.}
+\item{covariate_types}{Named overrides using \code{"continuous"} or \code{"categorical"}.
+By default,
+numeric covariates are continuous and factors, character columns and logical
+columns are categorical. Declare numeric category codes explicitly.}
 
 \item{calibration}{\code{"common"} uses bridges of the auxiliary alone;
 \code{"covariate_dependent"} allows the bridge also to depend on covariates.}
@@ -112,6 +130,8 @@ first penalty are used.}
 \item{measurement_models}{A single lavaan measurement syntax string, such as
 \code{"eta =~ 1*Y1 + Y2 + Y3"}. Only identified continuous single-factor models
 with the benchmark loading fixed to one and common calibration are supported.
+All resolved auxiliary types must be continuous for SEM. Specify
+\code{measurement_types = "continuous"} to force continuous treatment of auxiliaries.
 The optional \strong{lavaan} package fits loadings and intercepts on each training
 sample, then converts them to bridges; no individual factor scores are used.
 Fixed/equal loadings and compatible residual covariances are supported.
@@ -225,8 +245,7 @@ Formula mode is a package extension, not the paper's NSI estimator.
 }
 \examples{
 dat <- simulate_nsi(800, seed = 42)
-fit <- estlatent_gmm(c("Y1", "Y2", "Y3"), "Z", .5,
-  instruments = list(Y2 = c("Z", "Y3"), Y3 = c("Z", "Y2")),
+fit <- estlatent_gmm(c("Y1", "Y2", "Y3"), "Z",
   measurement_types = c(Y2 = "categorical", Y3 = "categorical"),
   data = dat, seed = 2026)
 summary(fit)

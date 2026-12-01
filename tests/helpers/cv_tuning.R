@@ -113,6 +113,7 @@ stopifnot(isTRUE(all.equal(.changed$cv[[1L]],.searchfit$cv[[1L]])),
 message("Basis CV: categorical saturation in mixed and finite data")
 set.seed(81603)
 .mixedsearch <- .searchargs;.mixedsearch$data <- mb_mixed_data(600L)
+.mixedsearch$measurement_types <- c(Y2 = "categorical")
 .mixedsearch$fold_id <- rep(1:3,length.out=600L)
 .mixedsearch$instruments <- list(Y2=c("Z","Y3"),Y3=c("Z","X4"))
 .mixedfit <- do.call(measurement_bridge_ate,.mixedsearch)

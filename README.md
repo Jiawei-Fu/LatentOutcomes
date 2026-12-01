@@ -1,6 +1,6 @@
 # LatentOutcomes
 
-`LatentOutcomes` is an R package for estimating treatment effects when a randomized experiment measures one latent outcome through several indicators. Choose a numeric measurement as the **benchmark**. Its units determine the interpretation of the effect. The other measurements can improve precision when they can be calibrated to that benchmark. [Fu and Green (2026)](https://arxiv.org/abs/2604.08681) · [PDF guide with worked examples](inst/guides/LatentOutcomes-package-guide.pdf)
+`LatentOutcomes` is an R package for estimating treatment effects when a randomized experiment measures one latent outcome through several indicators. It combines information from the observed measurements using nonparametric bridges or an optional SEM measurement model for GMM. [Fu and Green (2026)](https://arxiv.org/abs/2604.08681) · [PDF tutorial from theory to examples](inst/guides/LatentOutcomes-package-guide.pdf)
 
 | What do you want to estimate? | Function | How it uses the measurements |
 | --- | --- | --- |
@@ -36,36 +36,48 @@ This example uses the paper's five-category simulation with a true ATE of 0.06. 
 library(LatentOutcomes)
 dat <- simulate_nsi(n = 800, effect = 0.06, seed = 42)
 outcomes <- c("Y1", "Y2", "Y3")
-instruments <- list(Y2 = c("Z", "Y3"), Y3 = c("Z", "Y2"))
-types <- c(Y2 = "categorical", Y3 = "categorical")
+types <- "auto"
 
 fit <- estlatent_nsi(
-  outcomes = outcomes, treatment = "Z", assignment_prob = 0.5,
-  instruments = instruments, measurement_types = types,
+  outcomes = outcomes, treatment = "Z", measurement_types = types,
   data = dat, seed = 2026
 )
 summary(fit)
 confint(fit)
 ```
 
-The estimated ATE is **0.059 benchmark units** (SE 0.022, 95% CI 0.015 to 0.103). On the same data and folds, the benchmark alone gives 0.064 (SE 0.025). You can inspect that comparison with `fit$benchmark` and each fold's fit status with `fit$diagnostics$folds`. Declare numeric category codes explicitly in `measurement_types`, as above. Numeric auxiliaries otherwise default to continuous.
+The estimated ATE is **0.060 benchmark units** (SE 0.023, 95% CI 0.016 to 0.104). On the same data and folds, the benchmark alone gives 0.064 (SE 0.026). Inspect the comparison with `fit$benchmark` and the fold statuses with `fit$diagnostics$folds`.
+
+| Argument you can omit | Default for ATE estimation |
+| --- | --- |
+| `assignment_prob` | `"estimate"`. With no covariates, each training fold uses its treated fraction. With pretreatment covariates, it fits a ridge logistic model. Pass the design probability explicitly (here, `assignment_prob = 0.5`) to use known randomization probabilities. |
+| `instruments` | For each auxiliary, use treatment and **all other auxiliaries**, excluding the benchmark and the auxiliary being calibrated. Under conditional bridges, also include every declared covariate. In this example the default is `list(Y2 = c("Z", "Y3"), Y3 = c("Z", "Y2"))`. |
+| `measurement_types` | `"continuous"` for every auxiliary, including factor, text and logical inputs after numeric coding. Use `"auto"` to infer the types from your data or `"categorical"` to use category indicators for all auxiliaries. A named vector assigns types to individual auxiliaries. |
+| `covariate_types` | Numeric covariates default to continuous. Factors, text and logical covariates default to categorical. Use a named vector, such as `c(site = "categorical")`, to override an individual covariate. |
+
+In this example `"auto"` selects categorical bases for `Y2` and `Y3`, which each have five values. It selects categorical bases for factors, text and logical columns. For a numeric column it selects categorical if the column has at most seven distinct observed values. Other numeric columns use continuous bases. Check the chosen types in `fit$settings$measurement_types`. For example, if rounding gives a continuous measure few distinct values, you can override its type with `c(Y2 = "auto", Y3 = "continuous")`. Unlisted auxiliaries stay continuous.
+
+When a continuous basis is used, numeric measurements keep their values. Numeric labels also retain their numbers, logical values become 0/1, other factors use scores 1, 2, … in factor-level order, and text uses sorted-label order. You can supply your own numeric scores before fitting. The fitted object records auxiliary conversions in `fit$settings$measurement_coding`.
+
+For numeric inputs with few distinct values, such as binary measurements, spline dimensions adapt to the number of distinct training values while keeping the continuous basis.
+
+Choose the instruments to match the measurement assumptions of your study. Supply a named `instruments` list to use different sets for different auxiliaries. With just one continuously distributed auxiliary and binary treatment, a nonparametric bridge needs additional identifying variation, such as a suitable continuous instrument.
 
 To estimate the same ATE with GMM, use the same inputs. Both estimators support `summary()`, `coef()`, `vcov()` and `confint()`.
 
 ```r
 gmm_fit <- estlatent_gmm(
-  outcomes = outcomes, treatment = "Z", assignment_prob = 0.5,
-  instruments = instruments, measurement_types = types,
+  outcomes = outcomes, treatment = "Z", measurement_types = types,
   data = dat, seed = 2026
 )
 summary(gmm_fit)
 ```
 
-For either ATE estimator, `assignment_prob = "estimate"` fits treatment probabilities on the training folds. Supply the pretreatment covariates in `covariates` and include them in each bridge's instrument set when using conditional bridges. Adding covariates to NSI still estimates the marginal ATE. For independent clusters, `cluster = "cluster_id"` keeps clusters together in the folds and requests cluster-robust inference. [Estimated-probability example](inst/examples/estimated-propensity.R) · [Covariate adjustment](inst/examples/covariates.R) · [Clustered example](inst/examples/clustered.R)
+Adding pretreatment `covariates` to NSI still targets the marginal ATE. If you choose `bridge_mode = "adjustment_only"`, supply the known assignment probabilities. In that mode the default bridge instruments omit the adjustment covariates. For independent clusters, `cluster = "cluster_id"` keeps clusters together in the folds and requests cluster-robust inference. [Estimated-probability example](inst/examples/estimated-propensity.R) · [Covariate adjustment](inst/examples/covariates.R) · [Clustered example](inst/examples/clustered.R)
 
 ## Specify a GMM regression
 
-GMM accepts two distinct model specifications. **`mod = eta ~ Z + X_1 + X_2`** specifies the regression coefficients to estimate. **`measurement_models = "eta =~ 1*Y1 + Y2 + Y3"`** optionally specifies how continuous indicators measure a single latent outcome. The `1*Y1` fixes the benchmark loading to one. Omitting `measurement_models` uses the default nonparametric bridges. The name `eta` in either formula denotes the latent outcome, so your data only need its observed measurements and the design variables.
+GMM accepts two distinct model specifications. **`mod = eta ~ Z + X_1 + X_2`** specifies the regression coefficients to estimate. **`measurement_models = "eta =~ 1*Y1 + Y2 + Y3"`** optionally specifies how continuous indicators measure a single latent outcome. The `1*Y1` fixes the benchmark loading to one. SEM requires all auxiliaries to resolve to continuous. Omitting `measurement_models` uses the default nonparametric bridges. The name `eta` in either formula denotes the latent outcome, so your data only need its observed measurements and the design variables.
 
 This example simulates a treatment coefficient of 0.4. The fit receives only the observed columns in `reg_data`. Install `lavaan` to run the example with the SEM first stage.
 
@@ -83,8 +95,6 @@ reg <- estlatent_gmm(
   outcomes = c("Y1", "Y2", "Y3"), treatment = "Z",
   mod = eta ~ Z + X_1 + X_2, covariates = c("X_1", "X_2"),
   measurement_models = "eta =~ 1*Y1 + Y2 + Y3",
-  instruments = list(Y2 = c("Z", "X_1", "X_2", "Y3"),
-                     Y3 = c("Z", "X_1", "X_2", "Y2")),
   data = reg_data, n_folds = 3, seed = 2026
 )
 summary(reg)
@@ -99,14 +109,14 @@ Omit `assignment_prob` when using `mod`. The treatment coefficient describes the
 
 ```r
 check <- nsi_spec_test(
-  outcomes = outcomes, treatment = "Z", instruments = instruments,
-  measurement_types = types, data = dat
+  outcomes = outcomes, treatment = "Z",
+  measurement_types = "categorical", data = dat
 )
 check$joint
 check$by_bridge
 ```
 
-Here the joint test gives **J = 6.16**, with 10 degrees of freedom and **p = 0.801**. The data give little evidence against these particular restrictions. The joint and per-bridge p-values are unadjusted. For continuous auxiliaries, prespecify the polynomial bridge basis to test. The [PDF guide](inst/guides/LatentOutcomes-package-guide.pdf) explains how to interpret the test and a `not_testable` result.
+Here the joint test gives **J = 6.16**, with 10 degrees of freedom and **p = 0.801**. The data give little evidence against these particular restrictions. The joint and per-bridge p-values are unadjusted. For confirmatory tests, specify the measurement types and any continuous polynomial bridge bases in advance. The [PDF guide](inst/guides/LatentOutcomes-package-guide.pdf) explains how to interpret the test and a `not_testable` result.
 
 ## Examples, validation and citation
 

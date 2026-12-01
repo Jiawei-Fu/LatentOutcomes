@@ -74,6 +74,8 @@ gmm_cv_control <- function(n_folds = 3L, bridge_grid = c(0, .01, .1, 1),
 #' @param measurement_models A single lavaan measurement syntax string, such as
 #'   `"eta =~ 1*Y1 + Y2 + Y3"`. Only identified continuous single-factor models
 #'   with the benchmark loading fixed to one and common calibration are supported.
+#'   All resolved auxiliary types must be continuous for SEM. Specify
+#'   `measurement_types = "continuous"` to force continuous treatment of auxiliaries.
 #'   The optional **lavaan** package fits loadings and intercepts on each training
 #'   sample, then converts them to bridges; no individual factor scores are used.
 #'   Fixed/equal loadings and compatible residual covariances are supported.
@@ -89,12 +91,18 @@ gmm_cv_control <- function(n_folds = 3L, bridge_grid = c(0, .01, .1, 1),
 #'   projection coefficients; omit `assignment_prob`, `propensity_control` and
 #'   `regression_control`, which do not apply to these regression moments.
 #'   Put the regression in `mod`, not inside the measurement-model string.
-#' @param assignment_prob Known treatment probability, supplied as a scalar,
-#'   aligned numeric vector, column name, or function of the covariate frame.
-#'   Use `"estimate"` to fit ridge logistic probabilities using the supplied
-#'   pretreatment covariates separately in each outer training fold. With no
-#'   covariates this fits an intercept-only probability. Known varying
-#'   probabilities must be functions of the included pretreatment covariates.
+#' @param assignment_prob Defaults to `"estimate"` for ATE estimation. Each
+#'   training split estimates treatment probabilities from the supplied
+#'   pretreatment covariates, or uses its treatment proportion if there are
+#'   none. A known probability can be supplied as a scalar, aligned numeric
+#'   vector, column name or function of the covariate frame. Varying probabilities
+#'   must be functions of the included covariates. Omit this argument when using
+#'   a regression formula in `mod`, which uses no assignment probabilities.
+#' @param instruments By default (`NULL`), each auxiliary's conditioning set
+#'   contains treatment, all declared covariates and the other auxiliaries. The
+#'   benchmark and that auxiliary are excluded. To choose different valid
+#'   instruments, supply a list named by auxiliary with column names in `data`
+#'   or aligned data frames. Include treatment and every declared covariate.
 #' @param cv_control Bridge-only tuning settings from [gmm_cv_control()].
 #' @param control Numerical settings from [nsi_control()]. GMM uses no correction
 #'   penalty, and fails explicitly on fitting failures. `correction_penalty`
@@ -191,16 +199,15 @@ gmm_cv_control <- function(n_folds = 3L, bridge_grid = c(0, .01, .1, 1),
 #'   objects are retained only with `control = list(keep_fits = TRUE)`.
 #' @examples
 #' dat <- simulate_nsi(800, seed = 42)
-#' fit <- estlatent_gmm(c("Y1", "Y2", "Y3"), "Z", .5,
-#'   instruments = list(Y2 = c("Z", "Y3"), Y3 = c("Z", "Y2")),
+#' fit <- estlatent_gmm(c("Y1", "Y2", "Y3"), "Z",
 #'   measurement_types = c(Y2 = "categorical", Y3 = "categorical"),
 #'   data = dat, seed = 2026)
 #' summary(fit)
 #' fit$gmm_weights
 #' @seealso [estlatent_nsi()], [gmm_cv_control()], [nsi_spec_test()]
 #' @export
-estlatent_gmm <- function(outcomes, treatment, assignment_prob = NULL, instruments,
-    covariates = NULL, data = NULL, measurement_types = NULL, covariate_types = NULL,
+estlatent_gmm <- function(outcomes, treatment, assignment_prob = "estimate", instruments = NULL,
+    covariates = NULL, data = NULL, measurement_types = "continuous", covariate_types = NULL,
     calibration = c("common", "covariate_dependent"),
     bridge_basis = NULL, instrument_basis = NULL, calibration_basis = NULL,
     n_folds = 5L, fold_id = NULL, cross_validate = TRUE, cv_control = NULL,
@@ -227,11 +234,12 @@ estlatent_gmm <- function(outcomes, treatment, assignment_prob = NULL, instrumen
   if (first_stage == "sem" && (!is.null(bridge_basis) || !is.null(cv_control)))
     stop("SEM measurement models do not use bridge_basis or cv_control; regression and propensity tuning have separate controls.")
   regression_mode <- !is.null(mod)
+  if (regression_mode && missing(assignment_prob)) assignment_prob <- NULL
   if (regression_mode && (!is.null(assignment_prob) || !is.null(propensity_control) ||
       !is.null(regression_control)))
     stop("With mod, omit assignment_prob, propensity_control and regression_control: the second stage estimates regression projection coefficients without propensity or outcome-regression nuisance fits.")
   if (!regression_mode && is.null(assignment_prob))
-    stop("Supply assignment_prob for ATE estimation, or mod for second-stage regression.")
+    stop("For ATE estimation, supply a known assignment_prob or use the default 'estimate'.")
   gmm_weight <- match.arg(gmm_weight)
   estimated <- identical(assignment_prob, "estimate")
   if (!estimated && !is.null(propensity_control))
@@ -260,12 +268,10 @@ estlatent_gmm <- function(outcomes, treatment, assignment_prob = NULL, instrumen
     .mb_control(cv_control, gmm_cv_control, "cv_control") else NULL
   if (!is.null(data) && !is.data.frame(data)) data <- as.data.frame(data, stringsAsFactors = FALSE)
   d <- .mb_input(outcomes, treatment, instruments, data, measurement_types,
-    instrument_basis, require_full_l2 = first_stage == "nonparametric")
+    instrument_basis, require_full_l2 = first_stage == "nonparametric",
+    covariates = covariates, covariate_types = covariate_types)
   d$first_stage <- first_stage
-  x <- .mbx_covariate_input(covariates, data, d$n, covariate_types, instrument_basis)
-  if (length(intersect(names(x$X), c(names(d$Y), d$treatment_name))))
-    stop("Pretreatment covariate names must differ from treatment and outcome names.")
-  d$X <- x$X; d$x_types <- x$types; d$mode <- "conditional"
+  d$mode <- "conditional"
   d$calibration <- calibration; d$regression_tune <- cross_validate
   d$cluster <- .nsi_cluster(cluster, data, d$n)
   d$propensity_settings <- if (estimated)
@@ -284,18 +290,11 @@ estlatent_gmm <- function(outcomes, treatment, assignment_prob = NULL, instrumen
   for (j in d$auxiliary) {
     if (!all(names(d$X) %in% names(d$W[[j]])))
       stop("GMM bridge instruments for ", j, " must explicitly include every covariate.")
-    for (nm in names(d$X)) {
-      if (!identical(as.character(d$X[[nm]]), as.character(d$W[[j]][[nm]])))
-        stop("Instrument covariate ", nm, " disagrees with covariates.")
-      d$w_types[[j]][[nm]] <- d$x_types[[nm]]
-    }
-    if (first_stage == "nonparametric" && d$types[[j]] == "continuous") {
-      if (all(d$w_types[[j]] == "categorical"))
-        stop("A nonparametric continuous bridge cannot be identified with only finite instruments.")
-      if (calibration == "covariate_dependent" &&
-          !any(d$w_types[[j]][setdiff(names(d$W[[j]]), c(names(d$X), d$treatment_name))] == "continuous"))
-        stop("A continuous covariate-dependent bridge requires continuous instrument variation beyond X and treatment.")
-    }
+    if (first_stage == "nonparametric" && d$types[[j]] == "continuous" &&
+        calibration == "covariate_dependent" &&
+        !any(d$w_types[[j]][setdiff(names(d$W[[j]]), c(names(d$X), d$treatment_name))] == "continuous") &&
+        length(unique(d$Y[[j]])) > nrow(unique(d$W[[j]][, setdiff(names(d$W[[j]]), names(d$X)), drop = FALSE])))
+      stop("A continuously distributed covariate-dependent bridge requires continuous instrument variation beyond X and treatment.")
   }
   sem_spec <- NULL
   if (first_stage == "sem") {
@@ -412,6 +411,8 @@ estlatent_gmm <- function(outcomes, treatment, assignment_prob = NULL, instrumen
     diagnostics = list(folds = do.call(rbind, status), training = training,
       evaluation = evaluation), population_assumptions_verified = FALSE,
     settings = list(first_stage = first_stage, gmm_weight = gmm_weight,
+      benchmark_coding = d$benchmark_coding,
+      measurement_coding = d$measurement_coding,
       measurement_models = measurement_models,
       assignment_prob = probability_predictions, assignment_source = assignment$source,
       assignment_mechanism = if (estimated) "estimated_conditional_assignment" else "known_assignment",
@@ -476,6 +477,5 @@ print.summary.estlatent_gmm <- function(x, digits = 4L, ...) {
     " Variance ratio:", format(x$variance_ratio, digits = digits), "\n")
   cat("Score means and pooling weights:\n")
   print(cbind(Estimate = x$score_means, Weight = x$gmm_weights), digits = digits)
-  cat(x$inference, "\n")
   invisible(x)
 }

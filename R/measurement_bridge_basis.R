@@ -145,17 +145,29 @@
       df <- .mb_basis_integer(if (is.null(spec$df)) 5L else spec$df,
                               length(values), "Spline df", 2)
       if (df > ctl$max_basis) .mb_basis_stop("Continuous basis exceeds control$max_basis.")
+      info$requested_df <- df
       z <- (values - center) / scale
       transformed <- if (basis == "bounded_ns") 0.5 + atan(z) / pi else z
-      if (length(unique(transformed)) < 2L)
+      distinct <- sort(unique(transformed))
+      if (length(distinct) < 2L)
         .mb_basis_stop("A spline basis requires variation in the training values.")
+      df <- min(df, length(distinct))
       boundary <- if (basis == "bounded_ns") c(0, 1) else range(transformed)
-      spline <- splines::ns(transformed, df = df, intercept = TRUE,
+      # At most K independent functions are available on K observed values.
+      # Saturated or repeated-knot bases use distinct training values for knots;
+      # other fits retain the usual empirical quantiles. Prediction stays frozen.
+      knot_probs <- if (df > 2L) seq_len(df - 2L) / (df - 1L) else numeric()
+      proposed_knots <- stats::quantile(transformed, knot_probs, names = FALSE)
+      unique_knots <- df == length(distinct) ||
+        anyDuplicated(c(boundary, proposed_knots)) > 0L
+      spline_values <- if (unique_knots) distinct else transformed
+      spline <- splines::ns(spline_values, df = df, intercept = TRUE,
                              Boundary.knots = boundary)
       info$knots <- attr(spline, "knots")
       info$Boundary.knots <- attr(spline, "Boundary.knots")
       info$dimension <- ncol(spline)
       info$df <- df
+      info$knots_from_unique_values <- unique_knots
       info$moment_requirement <- if (basis == "bounded_ns")
         "The frozen arctangent transformation and natural splines have bounded coordinates." else
         "Natural splines have linear tails and require finite second moments; tensor products require the corresponding joint moments."

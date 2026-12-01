@@ -84,6 +84,13 @@ args <- list(outcomes = c("Y1", "Y2", "Y3"), treatment = "Z",
   n_folds = 3L, cross_validate = FALSE, seed = 819L,
   control = list(bridge_penalty = 0, keep_fits = TRUE))
 fit <- do.call(estlatent_gmm, args)
+automatic <- args
+automatic$instruments <- NULL
+auto_fit <- do.call(estlatent_gmm, automatic)
+reg_close(coef(auto_fit), coef(fit))
+reg_close(vcov(auto_fit), vcov(fit))
+stopifnot(identical(auto_fit$settings$instrument_names, args$instruments),
+  identical(auto_fit$settings$assignment_source, "not_used_for_regression"))
 ref <- reg_reference(dat, fit$fold_id)
 reg_close(coef(fit), ref$coefficients); reg_close(vcov(fit), ref$vcov)
 reg_close(fit$influence, ref$influence)
@@ -174,6 +181,8 @@ bad$mod <- eta ~ Z + log(X1)
 suppressWarnings(reg_error(do.call(estlatent_gmm, bad), "finite design"))
 bad <- args; bad$assignment_prob <- .5
 reg_error(do.call(estlatent_gmm, bad), "assignment_prob")
+bad$assignment_prob <- "estimate"
+reg_error(do.call(estlatent_gmm, bad), "assignment_prob")
 reg_error(confint(fit, "missing"), "available regression")
 
 # Exact finite-instrument representers equal D for nonconstant regressors too.
@@ -193,6 +202,10 @@ if (requireNamespace("lavaan", quietly = TRUE)) {
   sem_args$control <- list(keep_fits = TRUE)
   sem_args$measurement_models <- "eta =~ 1*Y1 + Y2 + Y3"
   sem <- do.call(estlatent_gmm, sem_args)
+  sem_args$instruments <- NULL
+  auto_sem <- do.call(estlatent_gmm, sem_args)
+  reg_close(coef(auto_sem), coef(sem))
+  reg_close(vcov(auto_sem), vcov(sem))
   sem_ref <- reg_reference(dat, sem$fold_id, sem_parameters = sem$measurement_fits)
   reg_close(coef(sem), sem_ref$coefficients); reg_close(vcov(sem), sem_ref$vcov)
   reg_close(sem$bridge_predictions, sem_ref$bridges)

@@ -77,4 +77,23 @@ stopifnot(identical(summary(restored$fit), sc),
   identical(capture.output(print(restored$summary)), capture.output(print(sc))))
 older <- sc; older$conf_level <- older$n_folds <- NULL
 stopifnot(any(grepl("Confidence interval", capture.output(print(older)), fixed = TRUE)))
+
+# Each estimator and specification test prints results without its general
+# assumptions paragraph, including when displaying a previously saved object.
+gmm <- estlatent_gmm("Y1", "Z", .5, data = dat, seed = 29L)
+reg <- estlatent_gmm("Y1", "Z", mod = eta ~ Z + X, covariates = "X",
+                     data = dat, seed = 29L)
+spec <- nsi_spec_test(c("Y1", "Y2", "Y3"), "Z", data = simulate_nsi(seed = 42L),
+                      measurement_types = c(Y2 = "categorical", Y3 = "categorical"))
+for (object in list(fit, clustered, raw, rawx, gmm, reg, spec)) {
+  result <- summary(object)
+  field <- if (inherits(object, "nsi_spec_test")) "assumptions" else "inference"
+  note <- object[[field]]
+  printed <- c(capture.output(print(object)), capture.output(print(result)))
+  stopifnot(is.character(note), length(note) == 1L, nzchar(note),
+    identical(result[[field]], note), !any(grepl(trimws(note), printed, fixed = TRUE)),
+    !any(grepl("Inference requires the stated", printed, fixed = TRUE)))
+}
+stopifnot(any(grepl("benchmark_fallback", capture.output(print(summary(fixed_fallback))),
+                    fixed = TRUE)))
 cat("Summary methods: normal/t inference, confidence intervals, benchmarks, and serialization passed.\n")

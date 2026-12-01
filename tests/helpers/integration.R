@@ -136,6 +136,7 @@ set.seed(720)
 .mixed <- mb_mixed_data(1400L)
 .mixedargs <- .contargs
 .mixedargs$data <- .mixed
+.mixedargs$measurement_types <- c(Y2 = "categorical")
 .mixedargs$instruments <- list(Y2 = c("Z", "Y3"), Y3 = c("Z", "X4"))
 .mixedargs$bridge_basis <- list(Y3 = list(type = "bounded_ns", df = 3L))
 .mixedfit <- do.call(measurement_bridge_ate, .mixedargs)

@@ -11,7 +11,7 @@ measurement_bridge_covariate_ate(
   instruments,
   covariates = NULL,
   data = NULL,
-  measurement_types = NULL,
+  measurement_types = "continuous",
   covariate_types = NULL,
   bridge_mode = c("conditional", "adjustment_only"),
   calibration = c("common", "covariate_dependent"),
@@ -31,7 +31,10 @@ measurement_bridge_covariate_ate(
 }
 \arguments{
 \item{outcomes}{Column names in \code{data}, or an aligned matrix/data frame.
-The first measurement is the numeric benchmark and fixes the effect scale.}
+The first measurement is used automatically as the reference. Numeric
+labels are read as numbers, logical values use 0/1, other factors use
+1, 2, ... in factor-level order, and other character outcomes use 1, 2, ...
+in sorted-label order. See \code{settings$benchmark_coding} for the conversion.}
 
 \item{treatment}{Name of a numeric 0/1 treatment column in \code{data}, or a numeric
 0/1 vector. Vector-input instrument frames must contain treatment as \code{Z}.}
@@ -49,9 +52,17 @@ A numeric vector is treated as a covariate named \code{X}.}
 
 \item{data}{Optional data frame containing the named variables.}
 
-\item{measurement_types}{Named vector of \code{"categorical"} or \code{"continuous"} for
-auxiliaries. Numeric values default to continuous, so declare numeric survey
-categories explicitly. Factors and character measurements are categorical.}
+\item{measurement_types}{\code{"continuous"} (default), \code{"categorical"}, or \code{"auto"}
+for all auxiliaries, or a named vector assigning types to individual auxiliaries.
+Unspecified auxiliaries are continuous, including when this argument is
+\code{NULL}. The automatic rule uses the original columns before cross-fitting.
+It chooses categorical for factor, character, and logical columns, and for
+numeric columns with at most seven distinct observed values. Other numeric
+columns are continuous.
+This heuristic applies only to auxiliaries. Review its choices in
+\code{settings$measurement_types}. Categorical auxiliaries use category indicators.
+Continuous auxiliaries use numeric scores, with the same conversion rules as
+the first outcome. The conversion is recorded in \code{settings$measurement_coding}.}
 
 \item{covariate_types}{Named categorical/continuous declarations for covariates.}
 
@@ -66,7 +77,10 @@ changes the null constraints. The latter requires conditional bridge mode.}
 \item{bridge_basis}{Common or per-auxiliary list specifying \code{type}, \code{df}, or
 polynomial \code{degree}. Types are \code{"bounded_ns"}, \code{"ns"}, and \code{"poly"}.
 Categorical bridges always use all category indicators. Dimensions may be
-functions of training sample size.}
+functions of training sample size. Spline dimensions are capped at the
+number of distinct training values. Saturated or repeated-knot spline bases
+place knots using distinct training values. Saved basis metadata records
+\code{requested_df} and the realized \code{df}.}
 
 \item{instrument_basis}{Instrument basis list, with optional \code{by_bridge},
 \code{by_variable}, and named \code{variable_types}. Categorical instruments use joint

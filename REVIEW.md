@@ -1,5 +1,135 @@
 # Independent review and validation
 
+## LatentOutcomes 0.6.7
+
+Automatic numeric measurement typing now uses a seven-distinct-value cutoff
+without a row-count requirement. The [input tests](tests/defaults.R) cover seven
+values observed in nine rows, the seven/eight-value boundary, noninteger numeric
+labels, and factor, text, and logical inputs. They compare inferred types with
+explicit declarations in NSI, GMM, and specification testing. All tests passed.
+
+The revised 15-page tutorial was rendered and visually checked on the changed
+page. Both PDF copies agree, and all nine copyable tutorial code blocks passed
+against 0.6.7. The release archive passed `R CMD check --as-cran` on macOS with
+R 4.4.1. All 12 test scripts, the vignette, four README analyses, and eight
+installed example scripts passed. The check reported zero errors, zero warnings,
+and three NOTEs concerning submission metadata, clock verification, and the
+host's HTML checker. Archive SHA-256:
+`a77bdf4b5d4d87dc7bea8428f1fdefe1533ec95d2c42dd3939a44073b5b046a7`.
+
+## LatentOutcomes 0.6.6
+
+The 15-page [tutorial](inst/guides/LatentOutcomes-package-guide.pdf) now develops
+the paper's target, benchmark normalization, measurement bridges, observable
+identification conditions, joint NSI correction, and cross-fitting before
+showing NSI, GMM, SEM, regression, and specification-test calls. A paper reviewer
+checked the equations, source locations, categorical bridge values, and which
+features are package extensions. All 15 pages were rendered and visually
+inspected. The tutorial's nine copyable R code blocks ran without errors or
+warnings using the 0.6.6 source.
+
+The final archive passed `R CMD check --as-cran` on macOS with R 4.4.1. All
+12 test scripts and the vignette passed, with zero errors and zero warnings.
+Three NOTEs concern submission metadata, clock verification, and the host's
+HTML checker. The archive installed successfully, and its 71 source, test,
+manual, example, and documentation files matched the source tree byte-for-byte.
+The embedded PDF matches the standalone tutorial. Archive SHA-256:
+`16d987236943d9d077a1cf8009f40d1341f2aaf7638a5de58f8dca40b3f92c51`.
+
+## LatentOutcomes 0.6.5
+
+The [input tests](tests/defaults.R) compare automatic and explicit measurement
+types for NSI and GMM ATE estimates, covariance matrices, and specification test
+results. They also exercise mixed named declarations, factor, text and logical
+columns, and the numeric rule at ten and eleven distinct values. The first
+outcome's scoring and the existing continuous default retain their prior
+behavior. The README simulation gives the same estimates and standard errors
+with automatic and explicit categorical types. A GMM SEM fit with continuous
+inputs agrees with the explicitly continuous fit, and an automatically
+classified categorical input produces the expected SEM error.
+
+The 0.6.5 archive passed `R CMD check --as-cran` on macOS with R 4.4.1. All
+12 test scripts, four README analyses, eight installed examples, and the
+vignette passed. The check reported zero errors and zero warnings. Three NOTEs
+concerned submission metadata, clock verification, and the host's old HTML
+checker. The 13-page guide was rendered and visually inspected, and all its
+worked examples reproduced the 0.6.4 numerical outputs. Archive SHA-256:
+`e0df953909f227875d1c1c4ad7b7cb28ecc12432aa991a3dcc81a4c053c10678`.
+
+## LatentOutcomes 0.6.4
+
+The [input tests](tests/defaults.R) compare omitted, `NULL`, scalar and named
+measurement types. Nonnumeric auxiliaries receive continuous bridges after
+numeric coding by default and categorical bridges only after an explicit
+declaration. Automatic instruments, raw explicit instrument frames and
+correctly scored instrument frames produce identical estimates and covariance
+matrices; mismatched scores are rejected. The tests also compare nonnumeric first
+outcomes with manually scored numeric data for NSI, GMM ATE, GMM regression
+and specification testing. Coefficients and covariance matrices agree, and
+serialized fits retain the coding metadata. The existing factor-based test
+fixtures now declare their auxiliary types explicitly.
+
+An independent reviewer checked scoring, instrument consistency and finite
+support handling. The review found and fixed an explicit-NA factor-level case
+and redundant default spline columns for binary measurements. Tests cover
+full-rank splines on small and skewed supports, frozen prediction maps, and
+binary measurement fits with known or estimated assignment probabilities.
+Finite numeric measurements retain continuous bases; instrument support checks
+and matrix-rank checks still apply. The 13-page guide was rendered and visually
+reviewed, and its executed examples reproduce the previous numerical results.
+
+The 0.6.4 source archive passed `R CMD check --as-cran` with all 12 test scripts,
+zero errors and zero warnings. The three NOTEs concern new-submission metadata,
+clock verification and the host's old HTML Tidy parser. An installation of that
+archive also passed all four README analyses and eight installed example scripts.
+The archive's 71 source, test, documentation and example files were compared
+byte-for-byte with the reviewed source; three vignette files were generated
+during the build. Archive SHA-256:
+`fd4ee6b6ca8e66570a8491495821a8bd72adeb2c1db4585a0675b93c4246fc34`.
+
+## LatentOutcomes 0.6.3
+
+The [print-method regression tests](tests/summary.R) cover NSI, GMM ATE,
+GMM regression, the low-level measurement-bridge estimators and the
+specification test. For NSI, GMM ATE, GMM regression and the specification
+test, saved summaries from 0.6.2 printed the same results with only the final
+methodological paragraph removed. The updated guide's five model fits and
+specification test reproduced the 0.6.2 numerical results.
+
+## LatentOutcomes 0.6.2
+
+The [default-argument tests](tests/defaults.R) compare abbreviated calls with
+their explicit equivalents for estimated and known assignment probabilities,
+conditional and adjustment-only NSI, benchmark-only analyses, custom instrument
+sets and specification tests. The [GMM regression tests](tests/gmm_regression.R)
+cover the formula mode. Without pretreatment covariates, each held-out row's
+estimated assignment probability matched the treated fraction in its training
+fold. On the README dataset, default NSI estimated 0.05990 (SE 0.02253)
+and default GMM estimated 0.06012 (SE 0.02280).
+
+The [clustered simulation](validation/release-audit/REPORT.md) was rerun on
+the original 128 datasets with automatic instruments throughout. The two
+estimated-probability estimators also omitted `assignment_prob`. All 768 fits
+succeeded. The 1,536 coefficient records (including SEs and interval endpoints)
+and all 256 specification-test records were byte-identical to the saved
+explicit-argument run. With the package installed, run
+`Rscript validation/release-audit/run.R --defaults` from the source root to
+write the replication records to `validation/release-audit/defaults-results/`.
+
+The 16-draw paper replay used the archived randomization probabilities and
+conditioning sets. All 16 fits completed and agreed with archived estimates,
+SEs and interval endpoints within 4.45e-16. Independent compatibility checks
+also matched 0.6.1 for explicit arguments, including known propensity functions
+and treatment columns with nonstandard names. The updated PDF guide's seven
+executable blocks reproduced its example values.
+
+The 0.6.2 release archive passed `R CMD check --as-cran` on macOS with R 4.4.1.
+All 12 test scripts passed, along with the vignette, four README analyses and
+eight installed example scripts. The check reported zero errors, zero warnings,
+and three NOTEs concerning new submission metadata, clock verification and the
+host's HTML Tidy parser. Archive SHA-256:
+`1bd32dfdb6e723b51972cd2c0bdbbd5fac3f777c9b0a17fb6303524be64f7979`.
+
 ## LatentOutcomes 0.6.1
 
 ### Estimators and inference

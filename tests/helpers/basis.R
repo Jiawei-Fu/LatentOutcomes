@@ -35,6 +35,27 @@ stopifnot(all(is.finite(extremes)), max(abs(extremes)) < 100,
           identical(fit$info$Boundary.knots, c(0, 1)),
           identical(fit$info$df, 5L))
 
+# Low-support and skewed numeric measurements retain a full-rank continuous
+# spline basis. Held-out values cannot change its fitted knots or dimension.
+supports <- list(rep(c(0, 1), c(198L, 2L)), rep(1:3, c(190L, 8L, 2L)),
+                 c(rep(0, 490L), 1:9))
+for (support in supports) {
+  for (family in c("ns", "bounded_ns")) {
+    support_fit <- .mb_basis_fit(support, "continuous", list(type = family, df = 4L))
+    dimension <- min(4L, length(unique(support)))
+    stopifnot(support_fit$info$type == "continuous", support_fit$info$basis == family,
+      support_fit$info$requested_df == 4L, support_fit$info$df == dimension,
+      ncol(support_fit$X) == dimension, qr(support_fit$X)$rank == dimension,
+      identical(support_fit$X, .mb_basis_predict(support_fit, support)))
+    frozen <- serialize(support_fit, NULL)
+    probe <- c(.25, 1.5)
+    predicted <- .mb_basis_predict(support_fit, probe)
+    together <- .mb_basis_predict(support_fit, c(probe, -100, 100))
+    stopifnot(identical(predicted, together[seq_along(probe), , drop = FALSE]),
+      identical(frozen, serialize(support_fit, NULL)))
+  }
+}
+
 # Tensor features preserve treatment interactions and simultaneous dependence
 # on multiple continuous variables, including the cross product.
 W <- expand.grid(Z = 0:1, x = c(-2, 0, 2), w = c(-1, 1))

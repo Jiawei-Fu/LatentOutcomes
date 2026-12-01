@@ -6,6 +6,10 @@
 #'
 #' @inheritParams measurement_bridge_ate
 #' @inheritParams measurement_bridge_covariate_ate
+#' @param instruments By default (`NULL`), test each auxiliary's bridge using
+#'   treatment, the supplied covariates and all other auxiliaries as instruments.
+#'   Each set excludes the benchmark and that auxiliary. A named list of column
+#'   names in `data` or aligned data frames selects other conditioning sets.
 #' @param bridge_basis For continuous auxiliaries, an explicitly prespecified
 #'   polynomial basis, for example `list(type="poly", degree=2L)`. Categorical
 #'   bridges use all category indicators. Splines and dimension functions are
@@ -47,9 +51,12 @@
 #'   independent clusters. A singular/ill-conditioned covariance or unidentified
 #'   moment map is reported rather than repaired by a ridge or pseudoinverse.
 #'
-#'   The dictionaries and dimensions must be chosen before examining results;
-#'   do not copy CV-selected degrees into this test and interpret the p-values
-#'   as selection-adjusted. Polynomial standardization preserves its span.
+#'   For confirmatory testing, prespecify the measurement types, dictionaries,
+#'   and dimensions. When using `measurement_types = "auto"`, inspect the inferred
+#'   types in `settings$measurement_types` and use a prespecified polynomial
+#'   bridge basis for any continuous auxiliaries. Selecting types or degrees
+#'   based on fit results does not yield selection-adjusted p-values.
+#'   Polynomial standardization preserves its span.
 #'   Adaptive spline knots and growing dictionaries are outside this interface.
 #'   Categorical bridges span their finite support; for continuous outcomes a
 #'   rejection may reflect an inadequate polynomial bridge approximation.
@@ -58,7 +65,7 @@
 #'   restriction beyond the tested dictionary.
 #'
 #'   Assignment probabilities and second-stage outcome regressions do not enter
-#'   this test. Supply exactly the scientific conditioning sets being tested.
+#'   this test. Select conditioning sets appropriate for the scientific question.
 #' @references Hansen, L. P. (1982). Large Sample Properties of Generalized
 #'   Method of Moments Estimators. Econometrica 50(4), 1029--1054.
 #'   \doi{10.2307/1912775}.
@@ -66,14 +73,13 @@
 #' @examples
 #' dat <- simulate_nsi(800, seed = 42)
 #' check <- nsi_spec_test(c("Y1", "Y2", "Y3"), "Z",
-#'   instruments = list(Y2 = c("Z", "Y3"), Y3 = c("Z", "Y2")),
 #'   measurement_types = c(Y2 = "categorical", Y3 = "categorical"),
 #'   data = dat)
 #' summary(check)
 #' check$joint
 #' @export
-nsi_spec_test <- function(outcomes, treatment, instruments, data = NULL,
-    measurement_types = NULL, bridge_basis = NULL, instrument_basis = NULL,
+nsi_spec_test <- function(outcomes, treatment, instruments = NULL, data = NULL,
+    measurement_types = "continuous", bridge_basis = NULL, instrument_basis = NULL,
     covariates = NULL, covariate_types = NULL,
     calibration = c("common", "covariate_dependent"), calibration_basis = NULL,
     cluster = NULL, rank_tol = 1e-10, max_condition = 1e12, max_basis = 300L,
@@ -87,7 +93,7 @@ nsi_spec_test <- function(outcomes, treatment, instruments, data = NULL,
     .nsi_spec_dictionary(spec)
   if (is.null(instrument_basis)) instrument_basis <- list(type = "poly", degree = 1L)
   d <- .mb_input(outcomes, treatment, instruments, data, measurement_types, instrument_basis,
-                 require_full_l2 = FALSE)
+                 require_full_l2 = FALSE, covariates = covariates, covariate_types = covariate_types)
   if (!length(d$auxiliary)) stop("At least one auxiliary measurement is required for a bridge test.")
   # Resolve omitted families here. The main estimator's spline defaults must
   # never silently enter a fixed-polynomial specification test.
@@ -102,10 +108,7 @@ nsi_spec_test <- function(outcomes, treatment, instruments, data = NULL,
     if (d$types[[j]] == "continuous" && !identical(spec$type, "poly"))
       stop("Continuous bridge ", j, " requires an explicitly prespecified polynomial bridge_basis.")
   }
-  x <- .mbx_covariate_input(covariates, data, d$n, covariate_types, instrument_basis)
-  if (length(intersect(names(x$X), c(names(d$Y), d$treatment_name))))
-    stop("Covariate names must differ from treatment and outcome names.")
-  d$X <- x$X; d$x_types <- x$types; d$calibration <- calibration
+  d$calibration <- calibration
   if (calibration == "common" && !is.null(calibration_basis))
     stop("calibration_basis requires covariate_dependent calibration.")
   if (calibration == "covariate_dependent" && !ncol(d$X))
@@ -113,11 +116,6 @@ nsi_spec_test <- function(outcomes, treatment, instruments, data = NULL,
   for (j in d$auxiliary) {
     if (calibration == "covariate_dependent" && !all(names(d$X) %in% names(d$W[[j]])))
       stop("Covariate-dependent bridge instruments must contain every covariate.")
-    for (nm in intersect(names(d$X), names(d$W[[j]]))) {
-      if (!identical(as.character(d$X[[nm]]), as.character(d$W[[j]][[nm]])))
-        stop("Instrument and covariate values disagree for ", nm, ".")
-      d$w_types[[j]][[nm]] <- d$x_types[[nm]]
-    }
   }
   if (calibration == "covariate_dependent")
     calibration_basis <- .mb_basis_merge_spec(list(type = "poly", degree = 1L),
@@ -143,7 +141,9 @@ nsi_spec_test <- function(outcomes, treatment, instruments, data = NULL,
     details = list(joint = joint$details, by_bridge = lapply(results, `[[`, "details")),
     n = d$n, n_clusters = if (is.null(ids)) NULL else length(unique(ids)),
     covariance = if (is.null(ids)) "IID HC0" else "Cluster CR0",
-    calibration = calibration,
+    calibration = calibration, settings = list(measurement_types = d$types,
+      benchmark_coding = d$benchmark_coding,
+      measurement_coding = d$measurement_coding),
     basis_metadata = lapply(prepared, function(z) if (inherits(z, "error"))
       list(error = conditionMessage(z)) else list(bridge = z$p_basis$info, instrument = z$b_basis$info)),
     assumptions = paste("Fixed prespecified dictionaries, strong identification, finite moments and nonsingular moment covariance are required.",
@@ -254,6 +254,5 @@ print.summary.nsi_spec_test <- function(x, digits = 4L, ...) {
   table <- x$by_bridge
   table$p_adjusted <- NULL
   print(table, digits = digits, row.names = FALSE)
-  cat(x$assumptions, "\n")
   invisible(x)
 }

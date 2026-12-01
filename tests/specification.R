@@ -250,13 +250,14 @@ for (bad_dictionary in list(list(unknown_measurement = list(degree = 2L)),
     "Unknown auxiliary|by_bridge")
 }
 
-# Logical indicators and covariates represent categories without a type override.
+# Logical auxiliaries use categorical bridges when explicitly declared.
 logical_data <- dat
 logical_data$Y2 <- dat$Y2 >= 2L
 logical_data$Y3 <- dat$Y3 >= 2L
 logical_data$X <- as.logical(dat$X)
 logical_args <- list(outcomes = c("Y1", "Y2", "Y3"), treatment = "Z",
   covariates = "X", instruments = list(Y2 = c("Z", "Y3", "X"), Y3 = c("Z", "Y2", "X")),
+  measurement_types = "categorical",
   data = logical_data)
 factor_args <- logical_args
 factor_args$data[c("Y2", "Y3", "X")] <- lapply(logical_data[c("Y2", "Y3", "X")], factor)

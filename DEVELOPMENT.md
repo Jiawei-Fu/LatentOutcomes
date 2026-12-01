@@ -11,10 +11,11 @@ From the parent of this folder:
 ```sh
 Rscript -e 'roxygen2::roxygenise("LatentOutcomes")'   # only after editing roxygen comments
 R CMD build LatentOutcomes
-R CMD check --as-cran LatentOutcomes_0.6.1.tar.gz
-R CMD INSTALL LatentOutcomes_0.6.1.tar.gz
+R CMD check --as-cran LatentOutcomes_0.6.7.tar.gz
+R CMD INSTALL LatentOutcomes_0.6.7.tar.gz
 Rscript LatentOutcomes/tests/regression.R
 Rscript LatentOutcomes/tests/design.R
+Rscript LatentOutcomes/tests/defaults.R
 Rscript LatentOutcomes/tests/simulator.R
 Rscript LatentOutcomes/tests/specification.R
 Rscript LatentOutcomes/tests/summary.R
@@ -43,7 +44,7 @@ does not push or replace the remote repository.
 2. Copy this package into a checkout of the existing repository, preserving its
    Git history and reviewing the replacement of the earlier interface.
 3. Commit and push the reviewed update.
-4. Let the included R-CMD-check workflow finish before tagging `v0.6.1`.
+4. Let the included R-CMD-check workflow finish before tagging `v0.6.7`.
 
 Generated `.Rd` files and NAMESPACE are committed so users can install directly
 from GitHub without roxygen2. Do not commit check directories, generated tarballs,

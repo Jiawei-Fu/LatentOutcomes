@@ -7,9 +7,9 @@
 nsi_spec_test(
   outcomes,
   treatment,
-  instruments,
+  instruments = NULL,
   data = NULL,
-  measurement_types = NULL,
+  measurement_types = "continuous",
   bridge_basis = NULL,
   instrument_basis = NULL,
   covariates = NULL,
@@ -25,21 +25,32 @@ nsi_spec_test(
 }
 \arguments{
 \item{outcomes}{Column names in \code{data}, or an aligned matrix/data frame.
-The first measurement is the numeric benchmark and fixes the effect scale.}
+The first measurement is used automatically as the reference. Numeric
+labels are read as numbers, logical values use 0/1, other factors use
+1, 2, ... in factor-level order, and other character outcomes use 1, 2, ...
+in sorted-label order. See \code{settings$benchmark_coding} for the conversion.}
 
 \item{treatment}{Name of a numeric 0/1 treatment column in \code{data}, or a numeric
 0/1 vector. Vector-input instrument frames must contain treatment as \code{Z}.}
 
-\item{instruments}{Named list, one entry per auxiliary, of column names in
-\code{data} or aligned data frames. Each set must explicitly include treatment.
-Use \code{list()} for a benchmark-only analysis. Choose valid conditioning sets
-before fitting; adding variables changes the identifying restrictions.}
+\item{instruments}{By default (\code{NULL}), test each auxiliary's bridge using
+treatment, the supplied covariates and all other auxiliaries as instruments.
+Each set excludes the benchmark and that auxiliary. A named list of column
+names in \code{data} or aligned data frames selects other conditioning sets.}
 
 \item{data}{Optional data frame containing the named variables.}
 
-\item{measurement_types}{Named vector of \code{"categorical"} or \code{"continuous"} for
-auxiliaries. Numeric values default to continuous, so declare numeric survey
-categories explicitly. Factors and character measurements are categorical.}
+\item{measurement_types}{\code{"continuous"} (default), \code{"categorical"}, or \code{"auto"}
+for all auxiliaries, or a named vector assigning types to individual auxiliaries.
+Unspecified auxiliaries are continuous, including when this argument is
+\code{NULL}. The automatic rule uses the original columns before cross-fitting.
+It chooses categorical for factor, character, and logical columns, and for
+numeric columns with at most seven distinct observed values. Other numeric
+columns are continuous.
+This heuristic applies only to auxiliaries. Review its choices in
+\code{settings$measurement_types}. Categorical auxiliaries use category indicators.
+Continuous auxiliaries use numeric scores, with the same conversion rules as
+the first outcome. The conversion is recorded in \code{settings$measurement_coding}.}
 
 \item{bridge_basis}{For continuous auxiliaries, an explicitly prespecified
 polynomial basis, for example \code{list(type="poly", degree=2L)}. Categorical
@@ -107,9 +118,12 @@ divided by \code{n}; no small-sample multiplier is applied. It requires many
 independent clusters. A singular/ill-conditioned covariance or unidentified
 moment map is reported rather than repaired by a ridge or pseudoinverse.
 
-The dictionaries and dimensions must be chosen before examining results;
-do not copy CV-selected degrees into this test and interpret the p-values
-as selection-adjusted. Polynomial standardization preserves its span.
+For confirmatory testing, prespecify the measurement types, dictionaries,
+and dimensions. When using \code{measurement_types = "auto"}, inspect the inferred
+types in \code{settings$measurement_types} and use a prespecified polynomial
+bridge basis for any continuous auxiliaries. Selecting types or degrees
+based on fit results does not yield selection-adjusted p-values.
+Polynomial standardization preserves its span.
 Adaptive spline knots and growing dictionaries are outside this interface.
 Categorical bridges span their finite support; for continuous outcomes a
 rejection may reflect an inadequate polynomial bridge approximation.
@@ -118,12 +132,11 @@ randomization, the latent measurement model, or the full conditional moment
 restriction beyond the tested dictionary.
 
 Assignment probabilities and second-stage outcome regressions do not enter
-this test. Supply exactly the scientific conditioning sets being tested.
+this test. Select conditioning sets appropriate for the scientific question.
 }
 \examples{
 dat <- simulate_nsi(800, seed = 42)
 check <- nsi_spec_test(c("Y1", "Y2", "Y3"), "Z",
-  instruments = list(Y2 = c("Z", "Y3"), Y3 = c("Z", "Y2")),
   measurement_types = c(Y2 = "categorical", Y3 = "categorical"),
   data = dat)
 summary(check)

@@ -1,7 +1,7 @@
 # Covariate engine entry with explicit design context for all nested fits.
 .nsi_fit_design <- function(
     outcomes, treatment, assignment_prob, instruments, covariates = NULL,
-    data = NULL, measurement_types = NULL, covariate_types = NULL,
+    data = NULL, measurement_types = "continuous", covariate_types = NULL,
     bridge_mode = c("conditional", "adjustment_only"),
     calibration = c("common", "covariate_dependent"),
     bridge_basis = NULL, instrument_basis = NULL, calibration_basis = NULL,
@@ -26,13 +26,10 @@
     stop("Fixed bridge/correction penalties cannot be combined with cross_validate=TRUE.")
   if (!cross_validate && !is.null(cv_control)) stop("cv_control requires cross_validate=TRUE.")
   if (!is.null(data) && !is.data.frame(data)) data <- as.data.frame(data, stringsAsFactors = FALSE)
-  # Parse the existing outcome/instrument interface first; types are reconciled below.
   d <- .mb_input(outcomes, treatment, instruments, data, measurement_types, instrument_basis,
-    require_full_l2 = TRUE)
-  x <- .mbx_covariate_input(covariates, data, d$n, covariate_types, instrument_basis)
-  if (length(intersect(names(x$X), c(names(d$Y), d$treatment_name))))
-    stop("Pre-treatment covariate names must be distinct from treatment and outcome names.")
-  d$X <- x$X; d$x_types <- x$types; d$mode <- bridge_mode; d$calibration <- calibration
+    covariates = covariates, covariate_types = covariate_types,
+    condition_on_covariates = bridge_mode == "conditional")
+  d$mode <- bridge_mode; d$calibration <- calibration
   d$regression_tune <- cross_validate
   d$cluster <- .nsi_cluster(cluster, data, d$n)
   estimated <- identical(assignment_prob, "estimate")
@@ -46,18 +43,11 @@
       stop("conditional bridge instruments for ", j, " must explicitly include every covariate: ",
            paste(setdiff(names(d$X), names(d$W[[j]])), collapse = ", "),
            ". Use adjustment_only if only the original bridge moments are justified.")
-    for (nm in intersect(names(d$X), names(d$W[[j]]))) {
-      if (!identical(as.character(d$X[[nm]]), as.character(d$W[[j]][[nm]])))
-        stop("Instrument covariate ", nm, " disagrees with covariates.")
-      d$w_types[[j]][[nm]] <- d$x_types[[nm]]
-    }
-    if (d$types[[j]] == "continuous" && all(d$w_types[[j]] == "categorical"))
-      stop("Full L2 identification is impossible for continuous measurement ", j,
-           " using only finite categorical instruments.")
     if (calibration == "covariate_dependent" && d$types[[j]] == "continuous") {
       excluded <- c(names(d$X), d$treatment_name)
-      if (!any(d$w_types[[j]][setdiff(names(d$w_types[[j]]), excluded)] == "continuous"))
-        stop("A continuous covariate-dependent bridge for ", j,
+      if (!any(d$w_types[[j]][setdiff(names(d$w_types[[j]]), excluded)] == "continuous") &&
+          length(unique(d$Y[[j]])) > nrow(unique(d$W[[j]][, setdiff(names(d$W[[j]]), names(d$X)), drop = FALSE])))
+        stop("A continuously distributed covariate-dependent bridge for ", j,
              " requires continuous conditioning variation beyond X and treatment; finite conditional instrument cells cannot identify full L2(Yj,X).")
     }
   }
@@ -197,7 +187,8 @@
     inference = paste("Normal interval for a population ATE under independent Bernoulli assignment with known probabilities.",
       "The full contribution includes covariate treatment-effect variation. Valid bridges, identification, score consistency",
       "and bridge-bias rates remain assumptions; diagnostics do not certify efficiency."),
-    settings = list(first_stage = first_stage,
+    settings = list(first_stage = first_stage, benchmark_coding = d$benchmark_coding,
+      measurement_coding = d$measurement_coding,
       assignment_prob = probability_predictions, assignment_source = assignment$source,
       assignment_mechanism = if (estimated) "estimated_conditional_assignment" else "known_assignment",
       propensity_control = d$propensity_settings, covariate_names = names(d$X),

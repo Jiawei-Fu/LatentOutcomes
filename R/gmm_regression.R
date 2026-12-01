@@ -267,6 +267,8 @@
       "Its treatment coefficient is not generally the marginal ATE.",
       "Inference requires valid conditional bridges, identification, score consistency, stable contrast rank and bridge/representer product-bias rates."),
     settings = list(first_stage = d$first_stage, gmm_weight = gmm_weight,
+      benchmark_coding = d$benchmark_coding,
+      measurement_coding = d$measurement_coding,
       measurement_models = if (is.null(sem_spec)) NULL else sem_spec$model,
       estimand = "latent_linear_projection", mod = design$formula,
       assignment_source = "not_used_for_regression", covariate_names = names(d$X),
@@ -347,6 +349,5 @@ print.summary.estlatent_gmm_regression <- function(x, digits = 4L, ...) {
   if (!is.null(x$n_clusters)) cat(" Clusters:", x$n_clusters)
   cat("\nIndependent contrast directions:", x$contrast_rank, "of",
     x$rank_diagnostics$contrast_count, "\n")
-  cat(x$inference, "\n")
   invisible(x)
 }

@@ -1,3 +1,63 @@
+# LatentOutcomes 0.6.7
+
+* `measurement_types = "auto"` now classifies numeric auxiliaries with at most
+  seven distinct observed values as categorical, regardless of the number of
+  rows. Factor, text and logical auxiliaries remain categorical under `"auto"`.
+
+# LatentOutcomes 0.6.6
+
+* Rewrote the PDF as a tutorial that develops the paper's latent-outcome
+  target, benchmark normalization, and measurement-bridge idea through a
+  worked example before introducing the NSI and GMM package workflows.
+
+# LatentOutcomes 0.6.5
+
+* Added opt-in `measurement_types = "auto"` for all auxiliaries or selected
+  entries in a named vector. Factors, text and logical values use categorical
+  bases. Numeric columns use categorical bases when they have at most ten
+  observed values and at least twice as many observations as distinct values.
+  Otherwise they use continuous bases. Fitted objects report the resolved
+  types in `settings$measurement_types`.
+
+# LatentOutcomes 0.6.4
+
+* Auxiliary measurements default to `"continuous"`. Select `"categorical"`
+  explicitly for all auxiliaries or use a named vector for selected measurements.
+  Factor, text and logical auxiliaries are numerically coded for continuous
+  bridges unless explicitly declared categorical. Auxiliary conversions are
+  recorded in `settings$measurement_coding`.
+* The first outcome accepts numeric, logical, factor and text inputs. Numeric
+  labels retain their values. Logical values use 0/1. Other factors use their
+  level order and text uses sorted labels, coded from one. Fitted objects
+  record the conversion in `settings$benchmark_coding`.
+* Simplified the README introduction and documented the measurement default.
+* Spline dimensions adapt to the number of distinct training values, avoiding
+  redundant columns for numerically scored binary measurements. Saturated or
+  repeated-knot bases use distinct training values to place knots. Basis
+  metadata records requested and realized dimensions.
+* Missing factor values represented as an explicit NA level are rejected before
+  numeric scoring.
+* Finite-valued numeric measurements can use categorical instruments when the
+  observed support dimensions permit identification. The continuous basis
+  option no longer automatically asserts a continuously distributed outcome;
+  population identification and fitted-matrix rank remain required.
+
+# LatentOutcomes 0.6.3
+
+* Printed estimates and specification tests omit the general inference and
+  assumptions paragraphs. Their fitted objects still expose these fields.
+
+# LatentOutcomes 0.6.2
+
+* Both ATE estimators now default to `assignment_prob = "estimate"`. Supply a
+  known design probability to use it. GMM regression with `mod` continues to
+  fit the projection without an assignment model.
+* Omit `instruments` in `estlatent_nsi()`, `estlatent_gmm()` or `nsi_spec_test()`
+  to use treatment and the remaining auxiliary measurements for each bridge.
+  Conditional bridges also include the supplied covariates. NSI's
+  adjustment-only mode keeps them out of the default sets and requires a known
+  assignment probability. Explicit lists select the user's own restrictions.
+
 # LatentOutcomes 0.6.1
 
 * GMM regression assigns unique labels to coefficient columns that share a

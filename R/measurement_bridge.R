@@ -118,23 +118,56 @@ measurement_bridge_control <- function(
     v <- x[[nm]]
     if (!(is.numeric(v) || is.logical(v) || is.factor(v) || is.character(v)) || !is.null(dim(v)))
       stop(name, "$", nm, " has an unsupported column type.")
-    if (anyNA(v) || (is.numeric(v) && any(!is.finite(v))))
+    if (anyNA(v) || (is.factor(v) && anyNA(as.character(v))) ||
+        (is.numeric(v) && any(!is.finite(v))))
       stop(name, "$", nm, " contains missing or nonfinite data; rows are not silently removed.")
   }
   x
 }
 
-.mb_named_types <- function(x, allowed, name) {
+.mb_named_types <- function(x, allowed, name, choices = c("categorical", "continuous")) {
   if (is.null(x)) return(setNames(character(), character()))
   if (!is.character(x) || is.null(names(x)) || anyNA(x) || any(!nzchar(names(x))) ||
-      anyDuplicated(names(x)) || any(!x %in% c("categorical", "continuous")) ||
+      anyDuplicated(names(x)) || any(!x %in% choices) ||
       length(setdiff(names(x), allowed)))
-    stop(name, " must be a named vector of categorical/continuous types for known variables.")
+    stop(name, " must be a named vector of ", paste(choices, collapse = "/"),
+         " types for known variables.")
   x
 }
 
+.mb_auto_measurement_type <- function(x) {
+  # Inputs have already been validated as numeric, factor, text, or logical.
+  if (!is.numeric(x)) return("categorical")
+  distinct <- length(unique(x))
+  if (distinct <= 7L) "categorical" else "continuous"
+}
+
+.mb_numeric_measurement <- function(x, name) {
+  coding <- list(name = name, source_class = class(x), method = "numeric", mapping = NULL)
+  if (is.numeric(x)) return(list(values = x, coding = coding))
+  if (is.logical(x)) {
+    labels <- c("FALSE", "TRUE")
+    scores <- c(0, 1)
+    coding$method <- "logical"
+  } else {
+    labels <- if (is.factor(x)) levels(x) else sort(unique(x), method = "radix")
+    scores <- suppressWarnings(as.numeric(labels))
+    if (any(is.infinite(scores) | is.nan(scores)))
+      stop("Measurement ", name, " contains nonfinite numeric labels.")
+    if (all(!is.na(scores))) {
+      coding$method <- "numeric_labels"
+    } else {
+      scores <- as.numeric(seq_along(labels))
+      coding$method <- if (is.factor(x)) "factor_levels" else "sorted_labels"
+    }
+  }
+  coding$mapping <- data.frame(label = labels, value = scores, stringsAsFactors = FALSE)
+  list(values = unname(scores[match(as.character(x), labels)]), coding = coding)
+}
+
 .mb_input <- function(outcomes, treatment, instruments, data, measurement_types, instrument_basis,
-                      require_full_l2 = TRUE) {
+                      require_full_l2 = TRUE, covariates = NULL, covariate_types = NULL,
+                      condition_on_covariates = TRUE) {
   if (!is.null(data)) {
     if (!is.data.frame(data)) data <- as.data.frame(data, stringsAsFactors = FALSE)
     if (!nrow(data) || !ncol(data) || anyDuplicated(names(data)) || any(!nzchar(names(data))))
@@ -145,11 +178,13 @@ measurement_bridge_control <- function(
       stop("outcomes must name distinct columns in data, benchmark first.")
     Y <- data[, outcomes, drop = FALSE]
   } else {
-    if (is.null(dim(outcomes)) && is.numeric(outcomes)) outcomes <- data.frame(Y1 = outcomes)
+    if (is.null(dim(outcomes)) && !is.list(outcomes)) outcomes <- data.frame(Y1 = outcomes)
     Y <- .mb_valid_frame(outcomes, "outcomes")
   }
   Y <- .mb_valid_frame(Y, "outcomes")
-  if (!is.numeric(Y[[1L]])) stop("The benchmark outcome must be numeric in its intended units.")
+  raw_Y <- Y
+  benchmark <- .mb_numeric_measurement(Y[[1L]], names(Y)[1L])
+  Y[[1L]] <- benchmark$values
   n <- nrow(Y)
   if (n < 4L) stop("At least four observations are required.")
   if (is.character(treatment) && length(treatment) == 1L && !is.null(data)) {
@@ -160,15 +195,35 @@ measurement_bridge_control <- function(
   if (!(is.numeric(Z) || is.logical(Z)) || length(Z) != n || anyNA(Z) || any(!Z %in% c(0, 1)))
     stop("treatment must contain one numeric 0/1 value per observation.")
   if (z_name %in% names(Y)) stop("The treatment and outcome column names must be distinct.")
-  Z <- as.numeric(Z)
   if (length(unique(Z)) != 2L) stop("Both treatment arms must be observed.")
+  x <- .mbx_covariate_input(covariates, data, n, covariate_types, instrument_basis)
+  if (length(intersect(names(x$X), c(names(Y), z_name))))
+    stop("Pretreatment covariate names must differ from treatment and outcome names.")
   auxiliary <- names(Y)[-1L]
-  types <- setNames(vapply(Y[-1L], function(x) if (is.factor(x) || is.character(x) || is.logical(x))
-    "categorical" else "continuous", character(1)), auxiliary)
-  supplied <- .mb_named_types(measurement_types, auxiliary, "measurement_types")
+  types <- setNames(rep("continuous", length(auxiliary)), auxiliary)
+  choices <- c("categorical", "continuous", "auto")
+  if (is.character(measurement_types) && length(measurement_types) == 1L &&
+      is.null(names(measurement_types)) && !is.na(measurement_types) &&
+      measurement_types %in% choices)
+    measurement_types <- setNames(rep(measurement_types, length(auxiliary)), auxiliary)
+  supplied <- .mb_named_types(measurement_types, auxiliary, "measurement_types", choices)
   types[names(supplied)] <- supplied
-  for (j in auxiliary) if (types[[j]] == "continuous" && !is.numeric(Y[[j]]))
-    stop("Continuous measurement ", j, " must be numeric.")
+  inferred <- names(types)[types == "auto"]
+  types[inferred] <- vapply(raw_Y[inferred], .mb_auto_measurement_type, character(1L))
+  measurement_coding <- setNames(lapply(auxiliary, function(j) {
+    if (types[[j]] == "continuous") return(.mb_numeric_measurement(Y[[j]], j))
+    list(values = Y[[j]], coding = list(name = j, source_class = class(Y[[j]]),
+      method = "categorical", mapping = NULL))
+  }), auxiliary)
+  for (j in auxiliary) Y[[j]] <- measurement_coding[[j]]$values
+  measurement_coding <- lapply(measurement_coding, `[[`, "coding")
+  if (is.null(instruments)) {
+    common <- setNames(data.frame(treatment = Z), z_name)
+    if (condition_on_covariates) common <- cbind(common, x$X)
+    instruments <- setNames(lapply(auxiliary, function(j)
+      cbind(common, Y[setdiff(auxiliary, j)])), auxiliary)
+  }
+  Z <- as.numeric(Z)
   if (!is.list(instruments) || length(instruments) != length(auxiliary) ||
       (length(auxiliary) && (is.null(names(instruments)) || anyDuplicated(names(instruments)) ||
                             !setequal(names(instruments), auxiliary))))
@@ -190,9 +245,17 @@ measurement_bridge_control <- function(
     if (is.factor(wz) || is.character(wz)) wz <- suppressWarnings(as.numeric(as.character(wz)))
     if (!z_name %in% names(w) || !isTRUE(all.equal(as.numeric(wz), Z, check.attributes = FALSE)))
       stop("Every conditioning set must contain treatment as column '", z_name, "'.")
-    for (nm in intersect(names(w), names(Y)))
-      if (!identical(as.character(w[[nm]]), as.character(Y[[nm]])))
+    for (nm in intersect(names(w), names(Y))) {
+      matches_raw <- identical(as.character(w[[nm]]), as.character(raw_Y[[nm]]))
+      matches_coded <- types[[nm]] == "continuous" && is.numeric(w[[nm]]) &&
+        identical(as.numeric(w[[nm]]), as.numeric(Y[[nm]]))
+      if (!matches_raw && !matches_coded)
         stop("Instrument column ", nm, " disagrees with the same-named measurement.")
+      w[[nm]] <- Y[[nm]]
+    }
+    for (nm in intersect(names(w), names(x$X)))
+      if (!identical(as.character(w[[nm]]), as.character(x$X[[nm]])))
+        stop("Instrument covariate ", nm, " disagrees with covariates.")
     w
   })
   names(W) <- auxiliary
@@ -205,15 +268,24 @@ measurement_bridge_control <- function(
     ans <- vapply(w, function(x) if (is.factor(x) || is.character(x) || is.logical(x)) "categorical" else "continuous", character(1))
     common <- intersect(names(ans), names(types)); ans[common] <- types[common]
     common <- intersect(names(ans), names(declared)); ans[common] <- declared[common]
+    common <- intersect(names(ans), names(x$types)); ans[common] <- x$types[common]
     ans[z_name] <- "categorical"
     for (nm in names(ans)) if (ans[[nm]] == "continuous" && !is.numeric(w[[nm]]))
       stop("Continuous instrument ", nm, " must be numeric.")
     ans
   })
-  for (j in auxiliary) if (require_full_l2 && types[[j]] == "continuous" && all(w_types[[j]] == "categorical"))
-    stop("Full L2 identification is impossible for continuous measurement ", j,
-         " with only finite categorical instruments; a full-rank finite sieve does not fix this.")
-  list(Y = Y, Z = Z, W = W, types = types, w_types = w_types, n = n,
+  # "continuous" chooses a numerical basis, not a population support assumption.
+  # A finite-valued numeric measurement can be identified by categorical W.
+  # Only reject the observable support mismatch here; rank and population
+  # identification requirements still apply to every accepted configuration.
+  for (j in auxiliary) if (require_full_l2 && types[[j]] == "continuous" &&
+      all(w_types[[j]] == "categorical") &&
+      length(unique(Y[[j]])) > nrow(unique(W[[j]])))
+    stop("Full L2 support check failed for measurement ", j,
+         ": more observed measurement values than finite categorical instrument cells. An unrestricted continuously distributed measurement cannot be identified from finite categorical instruments; a full-rank finite sieve does not fix this.")
+  list(Y = Y, Z = Z, X = x$X, W = W, types = types, x_types = x$types, w_types = w_types, n = n,
+       benchmark_coding = benchmark$coding,
+       measurement_coding = measurement_coding,
        auxiliary = auxiliary, treatment_name = z_name)
 }
 
@@ -386,7 +458,10 @@ measurement_bridge_control <- function(
 #' randomization probability. Most users can start with [estlatent_nsi()].
 #'
 #' @param outcomes Column names in `data`, or an aligned matrix/data frame.
-#'   The first measurement is the numeric benchmark and fixes the effect scale.
+#'   The first measurement is used automatically as the reference. Numeric
+#'   labels are read as numbers, logical values use 0/1, other factors use
+#'   1, 2, ... in factor-level order, and other character outcomes use 1, 2, ...
+#'   in sorted-label order. See `settings$benchmark_coding` for the conversion.
 #' @param treatment Name of a numeric 0/1 treatment column in `data`, or a numeric
 #'   0/1 vector. Vector-input instrument frames must contain treatment as `Z`.
 #' @param instruments Named list, one entry per auxiliary, of column names in
@@ -394,13 +469,24 @@ measurement_bridge_control <- function(
 #'   Use `list()` for a benchmark-only analysis. Choose valid conditioning sets
 #'   before fitting; adding variables changes the identifying restrictions.
 #' @param data Optional data frame containing the named variables.
-#' @param measurement_types Named vector of `"categorical"` or `"continuous"` for
-#'   auxiliaries. Numeric values default to continuous, so declare numeric survey
-#'   categories explicitly. Factors and character measurements are categorical.
+#' @param measurement_types `"continuous"` (default), `"categorical"`, or `"auto"`
+#'   for all auxiliaries, or a named vector assigning types to individual auxiliaries.
+#'   Unspecified auxiliaries are continuous, including when this argument is
+#'   `NULL`. The automatic rule uses the original columns before cross-fitting.
+#'   It chooses categorical for factor, character, and logical columns, and for
+#'   numeric columns with at most seven distinct observed values. Other numeric
+#'   columns are continuous.
+#'   This heuristic applies only to auxiliaries. Review its choices in
+#'   `settings$measurement_types`. Categorical auxiliaries use category indicators.
+#'   Continuous auxiliaries use numeric scores, with the same conversion rules as
+#'   the first outcome. The conversion is recorded in `settings$measurement_coding`.
 #' @param bridge_basis Common or per-auxiliary list specifying `type`, `df`, or
 #'   polynomial `degree`. Types are `"bounded_ns"`, `"ns"`, and `"poly"`.
 #'   Categorical bridges always use all category indicators. Dimensions may be
-#'   functions of training sample size.
+#'   functions of training sample size. Spline dimensions are capped at the
+#'   number of distinct training values. Saturated or repeated-knot spline bases
+#'   place knots using distinct training values. Saved basis metadata records
+#'   `requested_df` and the realized `df`.
 #' @param instrument_basis Instrument basis list, with optional `by_bridge`,
 #'   `by_variable`, and named `variable_types`. Categorical instruments use joint
 #'   cells; continuous features form tensor products within cells.
@@ -434,7 +520,7 @@ measurement_bridge_control <- function(
 #' @export
 measurement_bridge_ate <- function(
     outcomes, treatment, assignment_prob, instruments, data = NULL,
-    measurement_types = NULL, bridge_basis = NULL, instrument_basis = NULL,
+    measurement_types = "continuous", bridge_basis = NULL, instrument_basis = NULL,
     n_folds = 5L, fold_id = NULL, cross_validate = TRUE, cv_control = NULL,
     conf_level = 0.95, seed = NULL, control = list()) {
   call <- match.call()
@@ -559,6 +645,8 @@ measurement_bridge_ate <- function(
     computational_regime = setNames(ifelse(d$types == "categorical", "full_category_basis", "sieve"), d$auxiliary),
     inference = "Normal interval conditional on valid bridges, population identification, and the manuscript's score-consistency and bias-rate conditions; diagnostics do not certify efficiency.",
     settings = list(first_stage = first_stage, assignment_prob = assignment_prob, measurement_types = d$types,
+      benchmark_coding = d$benchmark_coding,
+      measurement_coding = d$measurement_coding,
       instrument_types = d$w_types, instrument_names = lapply(d$W, names),
       bridge_basis = bridge_basis, instrument_basis = instrument_basis,
       n_folds = K, cross_validate = cross_validate, cv_control = cv_settings,
@@ -655,7 +743,6 @@ print.measurement_bridge_ate <- function(x, digits = 4L, ...) {
   cat("Benchmark SE:", format(x$benchmark$se, digits = digits),
       " Variance ratio:", format(x$variance_ratio, digits = digits), "\n")
   if (any(x$diagnostics$folds$status == "benchmark_fallback")) cat("Benchmark fallbacks occurred; see diagnostics$folds.\n")
-  cat("Inference requires the stated bridge and nuisance conditions.\n")
   invisible(x)
 }
 #' @export
@@ -664,6 +751,5 @@ print.summary.measurement_bridge_ate <- function(x, digits = 4L, ...) {
   stats::printCoefmat(x$coefficients, digits = digits)
   cat("Observations:", x$n, " Variance ratio to benchmark:", format(x$variance_ratio, digits = digits), "\n")
   print(x$folds, row.names = FALSE)
-  cat(x$inference, "\n")
   invisible(x)
 }

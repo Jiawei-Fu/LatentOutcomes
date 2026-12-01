@@ -1,10 +1,16 @@
-# Rscript validation/release-audit/run.R [optional installed library path]
+# Rscript validation/release-audit/run.R [installed library path] [--defaults]
 args <- commandArgs(TRUE)
+use_defaults <- '--defaults' %in% args
+args <- setdiff(args, '--defaults')
 if (length(args)) .libPaths(c(normalizePath(args[1L]), .libPaths()))
 library(LatentOutcomes)
 stopifnot(requireNamespace('lavaan', quietly = TRUE))
 script <- sub('^--file=', '', grep('^--file=', commandArgs(FALSE), value = TRUE))
 here <- dirname(normalizePath(script))
+if (use_defaults) {
+  here <- file.path(here, 'defaults-results')
+  dir.create(here, showWarnings = FALSE)
+}
 poly1 <- list(type = 'poly', degree = 1L)
 reps <- 128L
 G <- 150L
@@ -39,6 +45,7 @@ one_dataset <- function(i) {
                'regression-NP', 'regression-SEM')
   rows <- lapply(methods, function(method) {
     args <- common; args$bridge_basis <- poly1; args$control <- list(bridge_penalty = 0)
+    if (use_defaults) args$instruments <- NULL
     regression <- startsWith(method, 'regression'); nsi <- startsWith(method, 'NSI')
     if (regression) {
       args$mod <- eta ~ Z*X
@@ -48,7 +55,7 @@ one_dataset <- function(i) {
       }
     } else {
       if (endsWith(method, 'estimated')) {
-        args$assignment_prob <- 'estimate'
+        if (!use_defaults) args$assignment_prob <- 'estimate'
         args$propensity_control <- nsi_propensity_control(penalty_grid = .01,
           basis_grid = list(linear = poly1))
       } else args$assignment_prob <- e[id]
@@ -74,6 +81,10 @@ one_dataset <- function(i) {
     if (scenario == 'violated') tmp$Y2 <- tmp$Y2 + 1.2*tmp$Z
     test_args <- list(outcomes=common$outcomes, treatment='Z', instruments=common$instruments,
       data=tmp, cluster='id', bridge_basis=poly1, instrument_basis=poly1)
+    if (use_defaults) {
+      test_args$instruments <- NULL
+      test_args$covariates <- 'X'
+    }
     r <- capture_fit(nsi_spec_test, test_args)
     data.frame(i, seed, scenario, p = if (!nzchar(r$error)) r$fit$joint$p_value else NA_real_,
       status = if (!nzchar(r$error)) r$fit$joint$status else 'error',

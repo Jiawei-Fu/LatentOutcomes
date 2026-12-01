@@ -128,130 +128,132 @@ def num(r,k,digits=3):return f"{float(r[k]):.{digits}f}"
 fit=results['NSI_nonparametric']
 reg={r['term']: r for r in csv.DictReader((HERE/'paper-guide-regression.csv').open())}
 
-page(1,'From the paper to the R package',f"LATENTOUTCOMES {VERSION} / A CONCEPTUAL USER GUIDE")
-add('The paper asks how to estimate a treatment effect when the outcome of interest is unobserved, but several noisy measurements are available. This guide follows that question before introducing the package options.')
-box('The central idea','Choose one measurement as the benchmark. Keep the treatment effect in its units. Use other measurements to improve precision when the assumptions permit it.')
-sources(('Section 4.1, Assumption 2, p. 11',12), ('Section 6.1, Eq. (5), p. 15',16))
-h('Three different objects')
-chain(['Measurement model','Bridge function','Effect estimator'],
- ['How a latent outcome|generates measurements','How an indicator is|aligned to the benchmark','How NSI or GMM|estimates the effect'])
-table(['Term','Question it answers'],[
- ('Measurement model','How does the unobserved construct relate to the observed indicators?'),
- ('Bridge, written φj','How can indicator Yj be transformed to have the benchmark\'s conditional mean?'),
- ('NSI or GMM','How should the information be combined to estimate the treatment effect and its uncertainty?')
-],[132,384])
-add('These objects are related, but not interchangeable. Default NSI fits observed bridge equations without estimating a complete latent measurement model.')
-h('A useful starting fact')
-add('Under the paper\'s benchmark normalization and randomization assumptions, the latent treatment effect equals the treatment effect on the benchmark Y1. Y1 alone therefore identifies the target. The other indicators aim to reduce sampling noise while preserving that target.')
-h('How to read this guide')
-add('Pages 2-3 explain the model and bridge; pages 4-6 explain first stages and NSI/GMM; pages 7-10 run examples and explain their output; pages 11-13 cover tests, extensions and paper references.')
-add('Paper: Fu and Green, <i>Nonparametric Identification and Estimation of Causal Effects on Latent Outcomes</i>, arXiv:2604.08681v4, manuscript dated October 21, 2026. Paper references use printed page numbers. GMM pooling and the SEM first stage are package extensions, explained on pages 5-6.','small')
+page(1,'A tutorial for latent outcomes',f"LATENTOUTCOMES {VERSION} / THEORY, EXAMPLE, AND R CODE")
+add('Treatment can change an outcome that we cannot observe directly. We may instead observe several noisy indicators. This tutorial works through one small model by hand, then fits that model using LatentOutcomes.')
+box('The running question','Suppose a randomized treatment changes political trust, denoted η. We observe three survey measures Y1, Y2 and Y3. What is the average effect on trust, and can the extra measures make the estimate more precise?')
+h('Follow the example')
+table(['Pages','What you will do'],[
+ ('2-3','Define the latent effect and put indicators with different units on one scale.'),
+ ('4','Use observed treatment and other indicators to learn a bridge without observing η.'),
+ ('5-6','See how NSI combines bridges and how cross-fitting produces uncertainty.'),
+ ('7-11','Create data, fit NSI and GMM, read summary output, and specify a regression.'),
+ ('12-15','Test observable restrictions, adapt the workflow, and find the matching paper sections.')
+],[65,451])
+h('Three ideas to keep in view')
+chain(['Measurement','Bridge','Effect'],[
+ 'An indicator responds|to the latent outcome',
+ 'An observed function puts|it on a common scale',
+ 'NSI or GMM uses the|corrected information'])
+add('The paper develops the benchmark-scale latent effect, measurement bridges, and the nonparametric scaled index (NSI). The package also offers GMM pooling, an optional SEM first stage, regression GMM, and a specification test. Those options are introduced after the paper-based example.')
+sources(('Section 2, target effect, printed p. 5',6), ('Section 4.1, benchmark and bridges, printed pp. 11-12',12))
+add(f'Fu and Green, <i>Nonparametric Identification and Estimation of Causal Effects on Latent Outcomes</i>, arXiv:2604.08681v4. Paper links in this guide open the cited PDF page. The data below are a teaching example, not the paper\'s simulation table.','small')
 
-page(2,'What is a measurement model?')
-add('Suppose treatment may change political trust. Trust itself is the <b>latent outcome</b>: it is not directly observed. Survey answers or other indicators are the <b>measurements</b>. The measurement model describes how those indicators depend on trust.')
-table(['Notation','Meaning in the paper and this guide'],[
- ('Z','Observed treatment indicator: 1 for treated, 0 for control.'),
- ('η (eta)','Unobserved outcome of interest, expressed on the benchmark scale.'),
- ('Y1, Y2, Y3','Observed indicators of that outcome. Y1 is the chosen benchmark.'),
- ('τ (tau)','Average treatment effect: E[η(1) - η(0)].')
-],[100,416])
-h('The paper allows a general measurement system')
-add('Assumption 1 says that, at a given latent value, treatment does not change the measurement process. For example, treatment should not change response styles in a way that changes an item even when trust stays the same. The paper does not require a particular linear equation or universal independence among all item errors.')
-source('Section 2, Assumption 1 and Eq. (1), pp. 4-5',6)
-h('A simple model we will use throughout this guide')
-box('Illustration, not the paper\'s general restriction',
+page(2,'Step 1: define the effect and its units')
+add('Let Z be randomized treatment, with Z=1 for treated participants. Let η(z) be the latent trust each person would have under treatment level z. The paper targets the average latent treatment effect:')
+box('Target from Section 3','τ = E[η(1) - η(0)]',math=True)
+add('The units of η need an anchor. The paper uses the first observed outcome, Y1, as that anchor. Its normalization says that, at a given latent value, Y1 has that value on average in either treatment arm:')
+box('Benchmark normalization, Assumption 2','E[Y1(z) | η(z)] = η(z), for z = 0, 1',math=True)
+add('Y1 can still be noisy for a particular person. Randomization and this normalization imply that the difference in arm means of Y1 equals τ. The other measurements can contribute information while keeping that benchmark-scale target.')
+sources(('Section 4.1, Assumption 2, printed p. 11',12), ('Section 6.1, Eq. (5), printed p. 15',16))
+h('Our teaching measurement model')
+box('Three noisy measurements of the same η',
  'Y1 = η + ε1<br/>Y2 = 1 + 2η + ε2<br/>Y3 = 4 - η + ε3',math=True)
-add('For this illustration, the errors are mutually independent, mean-zero noise, independent of η and treatment. Thus Y2 increases twice as fast as the latent outcome, while Y3 moves in the opposite direction. The errors make each observed response noisy.')
-h('Why Y1 determines the units')
-add('Assumption 2 sets <font face="Math">E[Y<sub>1</sub>(z) | η(z)] = η(z)</font> for each treatment arm z. In the example, the benchmark error has mean zero given η in both arms. Individual observations of Y1 still contain measurement noise.')
-source('Section 4.1, Assumption 2, p. 11',12)
-add('If the treatment effect is τ = 0.4, it means 0.4 benchmark units. Changing the benchmark can change the numerical target. Adding another auxiliary indicator should not redefine it when the normalization and bridge assumptions continue to hold.','small')
+add('Assume the errors are mean zero and independent of η, treatment, and one another. Y2 rises two units for one unit of η, and Y3 falls one unit. The paper allows more general measurement systems. Its measurement invariance assumption requires that treatment does not directly alter an item response after conditioning on η.')
+source('Section 2, Assumption 1 and Eq. (1), printed pp. 4-5',6)
+h('Check the population means')
+table(['Arm','Mean η','Mean Y1','Mean Y2','Mean Y3'],[
+ ('Z = 0','0','0','1','4'),
+ ('Z = 1','0.4','0.4','1.8','3.6'),
+ ('Treated minus control','0.4','0.4','0.8','-0.4')
+],[121,90,90,105,110])
+add('The latent effect is 0.4 benchmark units. The raw Y2 and Y3 differences have other sizes and even different signs. We need to align the indicators before using them together.','small')
+add('For example, the raw average (Y1+Y2)/2 has treatment difference (0.4+0.8)/2=0.6. That differs from the latent effect 0.4. Its two components must first be put on the same scale.')
 
-page(3,'What is a measurement bridge?')
-add('A bridge is a function of an <b>observed indicator</b>. It aligns that indicator with the benchmark <b>in conditional expectation</b>. It is not an estimate of each person\'s exact latent outcome.')
-box('The paper\'s definition, Eq. (3)',
- 'E[φj(Yj) | η] = E[Y1 | η] = η',math=True)
-source('Section 4.1, Eq. (3) and Figure 2, p. 12',13)
-h('Apply this to the example')
-table(['Indicator','Bridge to benchmark units','Mean change if τ = 0.4'],[
- ('Y1 = η + ε1','Y1 (the benchmark)','0.4'),
- ('Y2 = 1 + 2η + ε2','φ2(Y2) = (Y2 - 1) / 2','Raw Y2: 0.8; after bridge: 0.4'),
- ('Y3 = 4 - η + ε3','φ3(Y3) = 4 - Y3','Raw Y3: -0.4; after bridge: 0.4')
-],[148,176,192])
-add('For a person with η = 3, the indicators have conditional means 3, 7 and 1. After applying the bridges, all three conditional means are 3. Their realized values still contain noise. Averaging the raw measurements would mix different scales and directions.')
-h('How can we fit a bridge when η is unobserved?')
-add('We cannot fit the equation above directly because η is missing from real data. Proposition 3 connects it to an equation involving observed variables:')
-box('The observed bridge equation',
- 'E[Y1 - φj(Yj) | Wj] = 0',math=True)
-add('Wj is the conditioning information supplied in <font face="Mono">instruments</font>. With three indicators, one possible choice is W2 = (Z, Y3) and W3 = (Z, Y2), as in our independent-error example. These variables must satisfy the paper\'s mean-independence and identification conditions; they are not automatically valid instruments.')
-sources(('Section 5.2, Proposition 3, p. 14',15), ('Section 6.1, p. 15',16))
-add('This is why bridge coefficients are fitted through instrumental-variable (IV) moments. An ordinary regression of Y1 on the noisy Y2 answers a different question and generally does not estimate φ2. A bridge is also not generally the inverse of a measurement equation; that simple calculation works in our linear conditional-mean example.','small')
+page(3,'Step 2: build a bridge by hand')
+add('A measurement bridge φj turns auxiliary Yj into a quantity whose conditional mean agrees with the benchmark at each latent value. The paper defines it by:')
+box('Bridge definition, Eq. (3)','E[φj(Yj) | η] = E[Y1 | η] = η',math=True)
+add('For our linear example, subtract an item intercept and divide by its loading. We obtain:')
+table(['Indicator model','Bridge','Why it works'],[
+ ('Y2 = 1 + 2η + ε2','φ2(y) = (y - 1) / 2','E[φ2(Y2) | η] = η'),
+ ('Y3 = 4 - η + ε3','φ3(y) = 4 - y','E[φ3(Y3) | η] = η')
+],[163,159,194])
+add('If η=3, the expected values of Y1, Y2 and Y3 are 3, 7 and 1. The bridge transforms 7 to (7-1)/2=3 and 1 to 4-1=3. For actual people, transformed values still have measurement noise.')
+h('The same arithmetic for a treatment effect')
+table(['Quantity','Control mean','Treated mean','Difference'],[
+ ('Y1','0','0.4','0.4'),
+ ('φ2(Y2)','(1-1)/2 = 0','(1.8-1)/2 = 0.4','0.4'),
+ ('φ3(Y3)','4-4 = 0','4-3.6 = 0.4','0.4')
+],[121,130,147,118])
+add('This is a population calculation. A finite sample will not give exactly equal means. The package estimates bridge functions from observed data and accounts for that estimation in its reported standard errors.')
+add('After calibration, (Y1+φ2(Y2))/2 has population treatment difference 0.4. This simple average explains comparability; the paper\'s NSI uses jointly optimized residual corrections instead.')
+sources(('Section 4.1, Eq. (3), printed p. 12',13), ('Section 5.1, linear bridge example, printed p. 14',15))
+box('Bridge versus measurement model','The equations on page 2 describe how η generates the indicators. The bridge is an observed function used to align their conditional means. We can estimate a bridge without estimating every part of the latent measurement system.')
 
-page(4,'The two stages and their arguments')
-add('The <b>first stage</b> learns how to align the auxiliary measurements with the benchmark. The <b>second stage</b> uses corrected information from those bridges to estimate an effect or regression coefficients.')
-table(['Function','First stage','Second stage'],[
- ('estlatent_nsi()','Nonparametric bridges only.','The paper\'s joint NSI correction; target is the ATE.'),
- ('estlatent_gmm(), no mod','Nonparametric by default; optional SEM measurement syntax.','GMM combination of corrected ATE scores.'),
- ('estlatent_gmm(), with mod','The same nonparametric or SEM choices.','GMM for all coefficients of the specified latent regression.')
-],[157,180,179])
-h('Nonparametric is the default')
-add('Categorical auxiliaries use all category indicators. Continuous auxiliaries use basis expansions, such as splines, fitted through the observed bridge moments. Basis dimensions and penalties are numerical tuning choices. The package no longer accepts custom bridge-formula lists or a separate linear first-stage mode.')
-sources(('Section 6.4, Eq. (21), p. 20, for bridge fitting',21), ('Section 6.1, p. 15, for the target',16))
-h('Two different kinds of model syntax')
-code('''# FIRST stage: how eta is measured (GMM only)
-measurement_models = "eta =~ 1*Y1 + Y2 + Y3"
+page(4,'Step 3: learn a bridge without seeing η')
+add('Real data contain Y1, Y2, Y3 and Z, but η is hidden. The defining bridge equation on page 3 cannot be fitted by conditioning on η. Under suitable measurement restrictions, the paper replaces it with an equation involving observed conditioning variables Wj:')
+box('Observable bridge equation, Proposition 3','E[Y1 - φj(Yj) | Wj] = 0',math=True)
+add('For the Y2 bridge, the package default is W2=(Z,Y3). For Y3 it is W3=(Z,Y2). A pretreatment covariate X enters these sets when a conditional bridge uses X. These variables are candidates. Their validity depends on the scientific measurement model.')
+sources(('Section 5.2, Proposition 3, printed p. 14',15), ('Section 6.1, observed bridge restriction, printed p. 15',16))
+h('Why the equations can determine a bridge')
+add('As a small identification illustration, imagine a binary auxiliary Y2 and a binary conditioning variable W. Suppose the probability that Y2=1 is 0.2 when W=0 and 0.8 when W=1. Suppose the corresponding conditional means of Y1 are 1.2 and 1.8. The bridge values φ2(0) and φ2(1) must solve:')
+box('A two-cell worked example',
+ '0.8φ2(0) + 0.2φ2(1) = 1.2<br/>0.2φ2(0) + 0.8φ2(1) = 1.8',math=True)
+add('Solving gives φ2(0)=1 and φ2(1)=2. If both W groups had the same distribution of Y2, the two rows would repeat and the bridge values could not be distinguished.')
+h('Two requirements with different jobs')
+table(['Requirement','Role in the argument'],[
+ ('A bridge exists','Some φj has the latent conditional mean required on page 3.'),
+ ('The observed bridge is identified','Different functions of Yj must lead to different conditional means given Wj. Proposition 3 uses a completeness condition for this.')
+],[165,351])
+add('The paper gives a separate sufficient completeness condition for existence in Section 5.1. Neither observed finite-matrix rank nor the package\'s automatic type choice proves population completeness.','small')
+sources(('Section 5.1, bridge existence, printed pp. 13-14',14), ('Section 5.2, completeness for identification, printed p. 14',15))
 
-# SECOND stage: how eta relates to treatment/covariates
-mod = eta ~ Z + X_1 + X_2''')
-add('<font face="Mono">=~</font> means “is measured by.” <font face="Mono">~</font> means “is regressed on.” The latent name eta is a label, not a column that the data must contain. These arguments answer different questions and may be used together.')
-box('A practical choice','To reproduce the paper\'s NSI workflow, use estlatent_nsi with nonparametric bridges. To use GMM, omit measurement_models for the nonparametric first stage, or supply a SEM measurement string. Add mod only when you want regression coefficients rather than the default ATE.')
-add('The first-stage string contains measurement equations only. Put eta ~ Z + X_1 + X_2 in mod, not in that string. The next page explains the measurement model; page 9 explains the regression.','small')
-
-page(5,'What is “SEM for GMM”?')
-add('<b>SEM</b> means <b>structural equation modeling</b>. Here the first stage uses its <b>measurement component</b>, fitted by <b>confirmatory factor analysis (CFA)</b>. CFA estimates how one unobserved outcome, η, is measured by the selected indicators.')
-box('Measurement equations on the paper\'s scale',
- 'Yj = αj + λj η + εj, with α1 = 0 and λ1 = 1',math=True)
-table(['Quantity','Meaning'],[
- ('η (eta)','The latent outcome, in benchmark units.'),
- ('λj (loading)','Change in indicator j\'s mean for one latent unit; it can be negative.'),
- ('αj (intercept)','Indicator j\'s mean when benchmark-scale η = 0.'),
- ('εj (error)','The remaining measurement noise.')
-],[130,386])
-code('''measurement_models = "eta =~ 1*Y1 + Y2 + Y3"''')
-add('<font face="Mono">1*Y1</font> fixes the benchmark loading to one. The other loadings and permitted intercept/variance parameters are estimated on the training rows. The package converts them to bridges on the benchmark scale.')
-chain(['CFA on training rows','Convert to bridges','GMM second stage'],
- ['Estimate the|measurement parameters','Put each indicator|on benchmark units','Estimate the ATE or|regression coefficients'])
-box('Bridge in this notation', 'φj(y) = (y - αj) / λj',math=True)
-add('In the running example, α2 = 1, λ2 = 2, α3 = 4 and λ3 = -1. The bridges are (y - 1)/2 and 4 - y, as on page 3. Individual factor scores are never substituted for observed outcomes.')
-h('Why the saved CFA intercepts may look different')
-add('By default, lavaan centers its internal factor. If its saved intercepts are νj, the benchmark-scale intercepts are αj = νj - λjν1. Thus the same bridge is ν1 + (y - νj)/λj. The package reports these normalized intercepts as <font face="Mono">benchmark_intercepts</font>; <font face="Mono">intercepts</font> retains lavaan\'s internal values. This is a change of origin, not a different treatment effect.')
-add('This optional first stage requires lavaan, a correctly specified continuous single-factor model and common calibration. A covariance model alone does not establish valid bridge conditioning. It is a package extension, not the NSI optimizer.','small')
-sources(('Section 4.1, Assumption 2, p. 11',12), ('Eq. (3), p. 12',13))
-
-page(6,'After bridges: NSI or GMM?')
-add('With mod omitted, NSI and GMM target the same benchmark-scale ATE. They differ in how they use the bridge information. Here a <b>score</b> is one observation\'s contribution to an effect estimate; averaging scores estimates τ. It is not that person\'s estimated latent outcome.')
-h('NSI: jointly learn corrections to the benchmark')
-box('Paper Eq. (19), in the no-covariate case',
+page(5,'Step 4: use the bridges to improve precision')
+add('Under randomization and the benchmark normalization, the treatment difference in Y1 already targets τ. The paper asks whether bridge information can reduce its sampling variation.')
+box('A simple benchmark score when assignment probability is π',
+ 'a(Z)Y1, where a(Z) = Z/π - (1-Z)/(1-π)',math=True)
+add('At π=0.5, a treated observation contributes 2Y1 and a control observation contributes -2Y1 to the sample average. Its expectation is the treated-control difference in Y1. The paper\'s augmented benchmark score m_b uses treatment-arm means to improve finite-sample stability.')
+h('A residual with conditional mean zero')
+add('With a valid bridge, Y1-φj(Yj) has mean zero within groups defined by Wj. Multiplying this residual by a suitable function of Wj can change variance without changing the target mean. NSI chooses the correction functions jointly:')
+box('Paper NSI score, Eq. (19)',
  'mNSI = mb + Σj≥2 vj(Wj){Y1 - φj(Yj)}',math=True)
-add('The average of the benchmark contributions mb estimates the treatment-control difference in Y1. Each residual Y1 - φj(Yj) has conditional mean zero under the bridge restriction. NSI learns the correction functions vj <b>jointly</b> to reduce variance, subject to balance restrictions that account for bridge estimation.')
-sources(('Section 6.4, Eqs. (19) and (21), p. 20',21), ('Eq. (22), p. 21',22))
-h('GMM: combine several corrected estimates of the same effect')
-add('<b>GMM</b> means <b>generalized method of moments</b>. The package makes one benchmark score and one corrected score per auxiliary. Their population means should all equal τ. It combines their sample means using scalar weights that account for their covariance.')
-box('The package\'s auxiliary score',
- 'sj = mb + {qj(Wj) - a(Z)}{Y1 - φj(Yj)}<br/>a(Z) = Z / π - (1 - Z) / (1 - π)',math=True)
-add('π is the assignment probability. qj is an instrument-weight function learned to correct for estimating the bridge. The correction prevents the procedure from treating a fitted bridge as if it were known. GMM then pools these corrected scores with the benchmark score.')
-table(['Choice','Meaning of the final weighting'],[
- ('NSI','Jointly fitted correction functions vj(Wj), which vary across observations.'),
- ('GMM','One scalar weight for each completed score column. Weights sum to one and may be negative.')
-],[80,436])
-add('The paper\'s Appendix B.7 explains representer debiasing and the relation qj = a + vj. The package\'s minimum-norm q construction followed by scalar GMM pooling is a separate implementation choice. “Efficient” GMM weighting refers to its selected score columns; it does not establish attainment of the paper\'s joint NSI efficiency bound.','small')
-sources(('B.7, Eqs. (53)-(54), SI p. 17',51), ('Eqs. (55)-(56), SI p. 18',52), ('B.8, variance objective, SI p. 19',53))
+add('Here mb is the benchmark contribution, and vj is learned from the data. In the page 2 example, the Y2 residual is ε1-ε2/2. If it tracks noise in the benchmark contribution, a correction can remove some of that noise. The optimal correction depends on all indicators together.')
+add('The fitted correction functions are also balanced against the bridge functions used in estimation. This accounts for learning the bridges from the same study rather than treating them as known.')
+sources(('Section 6.4, Eq. (19), printed p. 20',21), ('Theorem 1, printed p. 18',19))
+h('What the efficiency result says')
+add('Theorem 1 characterizes the best attainable variance within the paper\'s correction class. The variance gain can be zero if an auxiliary supplies no useful extra information. The fitted estimator can also use a zero correction when a bridge is unstable.')
+source('Corollary 3, printed p. 19',20)
+add('The bridge equation must be justified for each Wj. Adding more observed variables can change that restriction, so choose conditioning sets with the measurement process in mind.','small')
 
-page(7,'Run one example from start to finish')
-add('This illustration generates the model on page 2. The true treatment effect is 0.4 benchmark units. It is not a reproduction of a simulation table in the paper.')
-code('''library(LatentOutcomes)
-set.seed(42)
-n <- 1200
+page(6,'Step 5: fit on separate rows and quantify uncertainty')
+add('The bridge and correction functions must be estimated. To keep each evaluated observation out of its own nuisance fit, the package uses cross-fitting.')
+chain(['Training rows','Held-out rows','Final estimate'],[
+ 'Learn bridges and|score corrections',
+ 'Compute a corrected|contribution for each row',
+ 'Average contributions|and estimate uncertainty'])
+add('Within each fold, only training rows are used for the bridge and nuisance fits. The held-out rows produce the contributions that are averaged across folds. For independent observations, the reported standard error uses the dispersion of these full corrected contributions.')
+box('Mean and standard error, paper Eq. (26)',
+ 'τ̂ = mean(mi)<br/>SE(τ̂) = √{mean[(mi - τ̂)²]/n}',math=True)
+sources(('Section 6.4, Eqs. (23)-(26) and Theorem 2, printed pp. 20-21',22))
+add('The theorem also needs valid bridges, identification, suitable bridge bias and convergence of the completed scores. For independent clusters, the package sums contributions by cluster and uses cluster-based inference.')
+h('From theory to the package')
+table(['What the package fits','Function or argument'],[
+ ('Paper NSI correction with nonparametric bridges','estlatent_nsi()'),
+ ('GMM pooling of corrected ATE scores','estlatent_gmm()'),
+ ('Optional one-factor SEM measurement first stage','estlatent_gmm(measurement_models = ...)'),
+ ('Latent regression coefficients in the second stage','estlatent_gmm(mod = eta ~ Z + X)'),
+ ('Tests of prespecified observed bridge moments','nsi_spec_test()')
+],[308,208])
+add('GMM pooling, the SEM pipeline, regression GMM and the specification-test interface are package extensions. The next pages run the example and distinguish their inputs and outputs.','small')
+
+page(7,'Step 6: create the observed dataset')
+add('We now simulate the three-indicator model from page 2. Its true latent effect is 0.4. This is a teaching example, separate from the paper\'s simulation table. In a study, only the observed columns inside dat would be available.')
+h('Install and load')
+code('''install.packages("devtools")  # once, if needed
+devtools::install_github("Jiawei-Fu/LatentOutcomes")
+library(LatentOutcomes)''')
+h('Generate one reproducible dataset')
+code('''set.seed(42)
+n <- 1200L
 Z <- rbinom(n, 1, .5)
 eta <- .4 * Z + rnorm(n)
 dat <- data.frame(
@@ -259,56 +261,108 @@ dat <- data.frame(
   Y1 = eta + rnorm(n),
   Y2 = 1 + 2 * eta + rnorm(n),
   Y3 = 4 - eta + rnorm(n)
-)''')
-add('<b>η is known only because we generated the data.</b> It is not included in dat and is never supplied to the estimator. In your study, dat contains the observed measurements and treatment.')
-h('Specify the benchmark, assignment and conditioning sets')
-code('''W <- list(Y2 = c("Z", "Y3"), Y3 = c("Z", "Y2"))
-common <- list(
-  outcomes = c("Y1", "Y2", "Y3"), # benchmark first
-  treatment = "Z", assignment_prob = .5,
-  instruments = W, data = dat,
+)
+head(dat)''')
+add('The line defining eta creates the truth for this simulation. We leave eta out of dat. The package receives only Z and the three observed measurements.')
+h('Know what each input represents')
+table(['Input','Meaning'],[
+ ('outcomes = c("Y1","Y2","Y3")','The first entry is the benchmark. Y2 and Y3 are auxiliary measurements.'),
+ ('treatment = "Z"','The 0/1 randomized treatment column.'),
+ ('data = dat','The observed rows used for fitting and held-out evaluation.'),
+ ('assignment_prob = .5','The known treatment assignment probability in this design.')
+],[225,291])
+add('The default instruments for Y2 are (Z,Y3), and those for Y3 are (Z,Y2). Validity of these conditioning sets follows from the independent-error model used to generate this example. A study needs its own justification.')
+sources(('Section 4.1, benchmark, printed p. 11',12), ('Section 6.1, observed bridge equation, printed p. 15',16))
+
+page(8,'Step 7: fit NSI and read the result')
+add('NSI fits nonparametric bridges and chooses its correction functions jointly. Supply the known assignment probability in this example so the code reflects the randomized design.')
+code('''fit <- estlatent_nsi(
+  outcomes = c("Y1", "Y2", "Y3"),
+  treatment = "Z", data = dat,
+  assignment_prob = .5,
   n_folds = 3L, seed = 2026
 )
-fit <- do.call(estlatent_nsi, common)
 summary(fit)
-confint(fit)''')
-add('The list common stores arguments reused on the next page. <font face="Mono">do.call(estlatent_nsi, common)</font> passes those named arguments to estlatent_nsi. No first-stage restriction is supplied here, so NSI uses its default nonparametric bridges.')
-table(['Argument','Connection to the paper'],[
- ('outcomes, first entry','Y1 and the benchmark normalization, Assumption 2.'),
- ('instruments = W','Observed bridge conditioning sets Wj, Proposition 3.'),
- ('assignment_prob = .5','Known π in the randomized design, Eq. (4).'),
- ('n_folds, seed','Training/evaluation splits used for cross-fitting, Section 6.4.')
-],[154,362])
-add('In this simulated design the independent errors justify the conditional moment, and the continuous Gaussian indicators supply identifying variation. For study data, justify both mean independence and completeness for each proposed W before examining treatment estimates.','small')
+confint(fit)
+fit$benchmark
+fit$diagnostics$folds''')
+table(['Result from this dataset','Value','What it means'],[
+ ('NSI estimate',num(fit,'estimate'),'Estimated ATE in benchmark Y1 units.'),
+ ('Standard error',num(fit,'se'),'Estimated sampling uncertainty.'),
+ ('95% confidence interval',f"[{num(fit,'lower')}, {num(fit,'upper')}]",'Interval under the stated inference conditions.'),
+ ('Benchmark-only estimate / SE',f"{num(fit,'benchmark')} / {num(fit,'benchmark_se')}",'Comparison using Y1 alone and the same folds.'),
+ ('True effect in this simulation','0.400','Known because we generated eta.')
+],[184,122,210])
+add('The estimate need not equal the simulated truth in one dataset. Here the auxiliaries reduce the estimated standard error relative to Y1 alone. The paper\'s efficiency result allows a gain, but does not guarantee it in every dataset.')
+h('Check the fitting status')
+add('The fold table reports whether each training fit succeeded, used a zero correction, or fell back to the benchmark. A fallback means that fold contributes the benchmark estimate. For this example all three folds report ok.')
+h('Standard R methods')
+code('''coef(fit)
+vcov(fit)
+summary(fit)$coefficients
+confint(fit, level = .95)''')
+sources(('Section 6.4, estimator and inference, printed pp. 20-21',21), ('Corollary 3, possible precision gain, printed p. 19',20))
 
-page(8,'Use either GMM first stage')
-add('Continue with dat and common from page 7. Both calls below estimate the same benchmark-scale ATE, using the known assignment probability stored in common.')
-h('Default: nonparametric bridge fitting')
-code('''gmm_nonparametric <- do.call(estlatent_gmm, common)
+page(9,'Step 8: compare nonparametric GMM')
+add('GMM is a package extension that pools a benchmark effect score with corrected effect scores from the auxiliaries. Each score estimates the same benchmark-scale ATE under its bridge restrictions. The package estimates one weight per completed score using their covariance.')
+code('''gmm_nonparametric <- estlatent_gmm(
+  outcomes = c("Y1", "Y2", "Y3"),
+  treatment = "Z", data = dat,
+  assignment_prob = .5,
+  n_folds = 3L, seed = 2026
+)
 summary(gmm_nonparametric)
 confint(gmm_nonparametric)''')
-add('The bridges are estimated from the observed moment equations, using categorical or continuous bases as appropriate. No latent factor model is imposed by this call.')
-h('Optional: a SEM measurement model')
+table(['Estimator','Estimate','Standard error','First stage'],[
+ ('NSI',num(fit,'estimate'),num(fit,'se'),'Nonparametric bridges'),
+ ('GMM',num(results['GMM_nonparametric'],'estimate'),num(results['GMM_nonparametric'],'se'),'Nonparametric bridges')
+],[91,85,107,233])
+add('The first stage uses the same observed bridge equations in both calls. Their second stages combine the corrected information differently, so their sample estimates and standard errors can differ.')
+h('What changes if the assignment probability is unknown?')
+add('For ATE estimation, assignment_prob defaults to "estimate". With no covariates, the package uses each training fold\'s treated fraction. With pretreatment covariates, it fits a treatment model using training rows. The current example supplies .5 because its randomization probability is known.')
+h('A useful diagnostic')
+code('''gmm_nonparametric$diagnostics$folds
+gmm_nonparametric$settings$measurement_types''')
+add('The selected measurement types and fold statuses are saved in the fit. Both estimators accept continuous and categorical auxiliary bridges. GMM also accepts a SEM measurement first stage, shown next.')
+sources(('Section 6.4, paper NSI comparison, printed p. 20',21), ('Appendix B.7, representer connection, SI printed p. 17',51))
+add('The package\'s scalar GMM pooling is an extension. Its efficient weighting is defined among the completed score columns and is distinct from the paper\'s joint NSI efficiency statement.','small')
+
+page(10,'Step 9: try the SEM measurement first stage')
+add('SEM means structural equation modeling. Here its measurement component is a one-factor confirmatory factor analysis of Y1, Y2 and Y3. It estimates indicator intercepts and loadings on training rows, then converts them into benchmark-scale bridges for GMM.')
+box('Measurement equations in our example',
+ 'Yj = αj + λjη + εj, with α1 = 0 and λ1 = 1',math=True)
+add('The lavaan symbol =~ defines which indicators measure η. The 1*Y1 term fixes the benchmark loading to one. This is first-stage measurement syntax.')
 code('''# Once, if needed: install.packages("lavaan")
-gmm_sem <- do.call(estlatent_gmm,
-  c(common, list(
-    measurement_models = "eta =~ 1*Y1 + Y2 + Y3"
-  )))
+gmm_sem <- estlatent_gmm(
+  outcomes = c("Y1", "Y2", "Y3"),
+  treatment = "Z", data = dat,
+  assignment_prob = .5,
+  measurement_models = "eta =~ 1*Y1 + Y2 + Y3",
+  n_folds = 3L, seed = 2026
+)
 summary(gmm_sem)
 gmm_sem$measurement_fits[[1]]$loadings
 gmm_sem$measurement_fits[[1]]$benchmark_intercepts''')
-add('This follows the CFA → bridges → GMM sequence on page 5. The name eta denotes the latent outcome. The first training fold estimates loadings near 2 and -1 for Y2 and Y3; the first loading is fixed at one.')
-h('What stays the same across these calls')
-add('The benchmark, instrument sets, folds, treatment target and known assignment probability remain the same. Both GMM fits correct for bridge estimation before combining their held-out scores. They need not give identical estimates or standard errors in one sample.')
-box('First stage versus second stage','measurement_models changes how the bridges are obtained. mod changes what the final GMM regression estimates. With mod omitted, the target remains the ATE, whether the first stage is nonparametric or SEM.')
-add('The following page adds a second-stage regression. It uses a separate simulated dataset containing X_1 and X_2, and deliberately omits assignment_prob because projection coefficients do not require propensity weighting.','small')
+box('Bridge implied by an affine measurement equation',
+ 'φj(y) = (y - αj)/λj',math=True)
+add('In the data-generating model, α2=1 and λ2=2, so a response y=7 maps to (7-1)/2=3 benchmark units. For Y3, α3=4 and λ3=-1, so y=1 maps to 3. The fitted loadings and intercepts vary by training fold.')
+table(['GMM first stage','Estimate','Standard error'],[
+ ('Nonparametric',num(results['GMM_nonparametric'],'estimate'),num(results['GMM_nonparametric'],'se')),
+ ('SEM',num(results['GMM_SEM'],'estimate'),num(results['GMM_SEM'],'se'))
+],[245,130,141])
+add('The SEM option needs an identified continuous single-factor measurement model and common calibration. If auto classifies a numeric auxiliary as categorical, specify continuous when the scale and SEM assumptions support that choice.')
+sources(('Section 4.1, bridge definition, printed p. 12',13), ('Section 5.1, linear bridge, printed p. 14',15))
+add('The CFA-to-GMM pipeline is a package extension. A fitted CFA alone does not establish the observed bridge restrictions for the chosen instruments.','small')
 
-page(9,'Specify the second-stage regression')
-add('In <font face="Mono">estlatent_gmm()</font>, <font face="Mono">mod = eta ~ Z + X_1 + X_2</font> fits an intercept and coefficients on treatment and the two covariates. Use <font face="Mono">~</font> in R, not an equals sign. The formula <font face="Mono">~ Z + X_1 + X_2</font> is equivalent.')
-box('What the coefficients describe','η = β0 + βZ Z + β1 X<sub>1</sub> + β2 X<sub>2</sub> + r, with E[D r] = 0<br/>D = (1, Z, X<sub>1</sub>, X<sub>2</sub>)′',math=True)
-add('The target is the linear projection of benchmark-scale η on D. If E[η | D] is linear in D, these coefficients also describe the conditional mean. The benchmark must satisfy E[D(Y1 - η)] = 0 to link the observed regression to this latent target.')
+page(11,'Step 10: specify a latent regression')
+add('The previous calls estimate one ATE. The package also accepts a GMM second-stage model for several coefficients. The R formula below asks for the linear projection of η on treatment and two pretreatment covariates.')
+box('Second-stage target',
+ 'η = β0 + βZ Z + β1 X1 + β2 X2 + r, with E[D r] = 0',math=True)
+add('The benchmark normalization links this latent projection to observed Y1 moments when E[D(Y1-η)]=0. The coefficient on Z has the interpretation given by the specified model and randomization design.')
 code('''set.seed(20261130)
-X_1 <- rnorm(n); X_2 <- rnorm(n); Z <- rbinom(n, 1, .5)
+n <- 1200L
+X_1 <- rnorm(n); X_2 <- rnorm(n)
+Z <- rbinom(n, 1, .5)
 eta <- .4*Z + .5*X_1 - .3*X_2 + rnorm(n)
 regdata <- data.frame(Z, X_1, X_2,
   Y1 = eta + rnorm(n), Y2 = 1 + 2*eta + rnorm(n),
@@ -316,113 +370,102 @@ regdata <- data.frame(Z, X_1, X_2,
 reg_fit <- estlatent_gmm(
   outcomes = c("Y1", "Y2", "Y3"), treatment = "Z",
   covariates = c("X_1", "X_2"), data = regdata,
-  instruments = list(Y2 = c("Z", "X_1", "X_2", "Y3"),
-                     Y3 = c("Z", "X_1", "X_2", "Y2")),
   mod = eta ~ Z + X_1 + X_2,
   measurement_models = "eta =~ 1*Y1 + Y2 + Y3",
   n_folds = 3L, seed = 2026
 )
 summary(reg_fit)
-coef(reg_fit); vcov(reg_fit); confint(reg_fit)''')
-add('Omit measurement_models to use nonparametric bridges with this same regression. Each instrument set must contain treatment and every declared covariate. Holding the data, instruments, folds and tuning fixed, changing only mod leaves the bridges and SEM loadings fixed. The bridge equations still require validity conditional on the covariates.')
-add('<b>Omit assignment_prob, propensity_control and regression_control when mod is supplied.</b> Those arguments configure the ATE workflow and are rejected in regression mode. The regression standard error uses the full corrected GMM moments and the estimated regression design, not a naive regression of fitted bridge values.')
-add(f"In this randomized additive example, the true treatment coefficient and the ATE both equal 0.4. The SEM-GMM fit gives {num(reg['Z'],'estimate')} (SE {num(reg['Z'],'se')}) for Z. With interactions or varying assignment probabilities, the formula determines how to interpret the treatment coefficient.",'small')
+confint(reg_fit, parm = "Z")''')
+add(f'The true Z coefficient in this additive simulation is 0.4. The sample fit reports {num(reg["Z"],"estimate")} with SE {num(reg["Z"],"se")}. Its remaining coefficients and covariance are available through coef(reg_fit) and vcov(reg_fit).')
+h('Read the two formulas separately')
+table(['Syntax','What it specifies'],[
+ ('measurement_models = "eta =~ ..."','First-stage relation between η and its indicators.'),
+ ('mod = eta ~ Z + X_1 + X_2','Second-stage regression coefficients to estimate.')
+],[235,281])
+add('Omit measurement_models for nonparametric bridges. With mod, assignment_prob is not used because the target is a regression projection. Changing mod by itself does not revise the measurement assumptions.')
+add('The package\'s regression GMM is an extension to the paper\'s ATE estimator.','small')
 
-page(10,'Read the estimate and its standard error')
-add('These are the actual results of <font face="Mono">summary(fit)</font> for the default NSI call on page 7.')
-table(['Output','Observed value','Interpretation'],[
- ('Estimate',num(fit,'estimate'),'Estimated ATE in benchmark Y1 units.'),
- ('Std. Error',num(fit,'se'),'Estimated sampling uncertainty of the completed estimator.'),
- ('95% interval',f"[{num(fit,'lower')}, {num(fit,'upper')}]",
-  'Pointwise confidence interval under the inference conditions.'),
- ('Benchmark estimate / SE',f"{num(fit,'benchmark')} / {num(fit,'benchmark_se')}",
-  'Comparison using Y1 and the same outer folds.'),
- ('True simulated effect','0.400','Known here because we generated the example.')
-],[131,105,280])
-add('The estimate need not equal 0.4 in one sample. The lower SE relative to the benchmark is an observed precision gain in this sample, not a guarantee for every measurement system.')
-h('Why the first stage matters for the SE')
-chain(['Training rows','Held-out rows','Final inference'],
- ['Fit bridges and score|corrections; CFA if used','Compute the full|corrected contribution','Pool or average scores;|compute their variance'])
-add('Bridge and score-correction functions are fitted without the observation being evaluated. This is <b>cross-fitting</b>. CFA loadings and intercepts also use training rows only. In ATE mode, GMM then estimates its scalar pooling weights from the covariance of the held-out score columns. Both estimators use full corrected contributions for uncertainty.')
-box('Paper Eq. (26), for independent observations',
- 'τ̂ = mean(mi)<br/>SE(τ̂) = √{ mean[(mi - τ̂)²] / n }',math=True)
-source('Section 6.4, Theorem 2 and Eqs. (23)-(26), pp. 20-21',22)
-add('Cross-fitting is a procedure, not proof that the assumptions hold. The theorem also requires suitable bridge bias and whole-score convergence. Clustered observations use a cluster-summed covariance and a t reference instead of the independent-row formula above.')
-h('Standard R methods')
-code('''summary(fit)$coefficients # numeric results
-confint(fit, level = .95) # confidence interval
-fit$diagnostics$folds     # fitting status or fallback''')
-add('The coefficient p-value tests a zero treatment effect. It is not a test that the measurement model or bridge restrictions are valid.','small')
-
-page(11,'What can a specification test tell you?')
-add('Three questions should be kept separate: whether treatment changes the latent outcome, whether the measurement assumptions are plausible, and whether selected observed bridge moments fit the data.')
-table(['Question','Where it is addressed'],[
- ('Is the ATE zero?','The estimate, SE and coefficient p-value from summary(fit).'),
- ('Are the measurement system and instruments valid?','Scientific arguments plus the paper\'s Assumption 1 and Proposition 3. Software cannot certify these.'),
- ('Can a prespecified bridge family satisfy the tested moments?','The separate nsi_spec_test() function.')
-],[220,296])
-h('Test a linear bridge family in the running example')
+page(12,'Step 11: test observable bridge restrictions')
+add('An effect estimate, a measurement model, and the observed bridge moments answer different questions. The package provides a separate specification test for a prespecified finite set of bridge equations.')
 code('''check <- nsi_spec_test(
-  c("Y1", "Y2", "Y3"), "Z",
-  instruments = W, data = dat,
+  outcomes = c("Y1", "Y2", "Y3"),
+  treatment = "Z", data = dat,
   bridge_basis = list(type = "poly", degree = 1L),
   instrument_basis = list(type = "poly", degree = 1L)
 )
 summary(check)
-check$joint''')
-add('The null is that coefficients exist in these prespecified bridge spans that satisfy the tested instrument moments. The test refits the bridge system for that purpose. It does not test the already tuned NSI estimate or the full CFA model.')
-box('Result for this dataset',
- f"Joint statistic = {num(spec,'statistic')}; degrees of freedom = {int(float(spec['df']))}; p-value = {num(spec,'p_value')}. The selected moments are not rejected at the 5% level.")
-add('Non-rejection does not prove the latent measurement model, completeness or instrument validity. Rejection can reflect a misspecified bridge span, invalid conditioning information, or failure of the test\'s regularity conditions. Exactly identified or numerically unsupported tests report “not_testable”.')
-add('All reported specification p-values are unadjusted. Select dictionaries before looking at results; treating an adaptively chosen dictionary as fixed would change the interpretation.')
-h('The SEM fit and bridge validity are also different')
-add('A CFA can fit a covariance structure without establishing the conditional-mean restrictions needed by the bridges. The package rejects declared residual correlations that conflict with selected measurement instruments, but the remaining assumptions still need justification.')
-add('The specification test is a package extension; see help("nsi_spec_test") for its precise null and regularity conditions.','small')
+check$joint
+check$by_bridge''')
+box('Executed example result',
+ f'Joint J statistic = {num(spec,"statistic")}; degrees of freedom = {int(float(spec["df"]))}; p-value = {num(spec,"p_value")}.')
+add('The tested moments are not rejected at the 5% level in this dataset. A small p-value would indicate poor compatibility with at least one tested restriction, the selected function span, or the test conditions. A large p-value does not establish that the latent measurement assumptions or completeness hold.')
+h('How this differs from summary(fit)')
+table(['Output','Question'],[
+ ('summary(fit) p-value','Is the estimated treatment effect zero under the inference conditions?'),
+ ('nsi_spec_test() p-value','Can the prespecified bridge family satisfy the observed moments?')
+],[214,302])
+add('The joint and per-bridge specification p-values are unadjusted. For confirmatory use, specify measurement types, instrument sets, bridge bases, and instrument bases before examining results. The test reports not_testable when its moments do not support a chi-square comparison.')
+add('nsi_spec_test() is a package extension. It tests a finite set of observable moments and does not validate every part of the paper\'s measurement model.','small')
 
-page(12,'Extensions and limits, after the basic workflow')
-h('Pre-treatment covariates, probabilities and clusters')
-table(['Option','What changes / what must be supplied'],[
- ('covariates = "X"','Adjust for pre-treatment X. Conditional bridges require every Wj to include all supplied X.'),
- ('calibration = "covariate_dependent"','Allow nonparametric φj(Yj, X), using a joint basis in the auxiliary and covariates. Not available with SEM.'),
- ('bridge_mode = "adjustment_only"','NSI can adjust precision while retaining the original bridge conditioning sets. Requires known probabilities and common calibration.'),
- ('assignment_prob = "estimate"','ATE mode only: fit probabilities inside training samples. Conditional bridges, overlap and extra nuisance-rate conditions remain necessary.'),
- ('cluster = "cluster_id"','Keep clusters intact in built-in folds; use cluster-summed covariance and t intervals. Requires sufficiently many independent clusters.')
-],[190,326])
-add('These are options for data containing the appropriate covariate and cluster columns; the simple dataset on page 7 does not contain them. Use known assignment probabilities when the experimental design supplies them.')
-sources(('Section 6.5, p. 22',23), ('Appendix C.4, SI pp. 21-22',55), ('Appendix C.5, SI pp. 23-24',57))
-h('Keep the roles of the two models separate')
-add('For NSI, covariates = \"X\" adjusts the marginal ATE. For GMM, mod = eta ~ Z + X requests the intercept and slopes. Each regression coefficient has its own sampling error. A GMM treatment coefficient and a covariate-adjusted NSI ATE can target different quantities.')
-add('SEM is limited to an identified continuous single-factor measurement model with common calibration. Fixed/equal loadings and compatible residual correlations are supported. Ordinal models, multiple factors and structural regressions inside the measurement string are outside this implementation; put the regression in mod.')
-h('What has been checked')
-add('Validation compares estimates and covariance matrices with independent IV/GMM calculations, including clusters and training-fold isolation. Earlier work reproduced 400 selected paper simulation fits. The new regression checks and a limited simulation are recorded separately in validation/gmm-regression. They do not reproduce a paper table or guarantee calibration in every design.')
-add(f'The examples in this guide were executed on LatentOutcomes {VERSION}. Full validation scope and all retained results are in the repository\'s REVIEW.md and validation directories. A plausible study design, valid bridge restrictions and appropriate rates are still needed for interpretation.','small')
+page(13,'A categorical example from the paper')
+add('The paper also studies five-category measurements. In its Section 7.1 simulation, the benchmark takes values 0, 0.25, 0.5, 0.75 and 1, while the auxiliary items take values 0 through 4. A bridge is a mapping from each auxiliary category to benchmark-scale values.')
+table(['Y2 category','0','1','2','3','4'],[
+ ('Paper bridge φ2(Y2)','3/70','19/70','35/70','51/70','67/70')
+],[119,79,79,79,79,81])
+add('For example, category 2 maps to 35/70=0.5. Category 0 maps to 3/70 rather than zero. These bridge values happen to be equally spaced here. Their spacing follows from the simulated measurement distribution, not a general rule for categorical responses.')
+sources(('Section 7.1, five-category simulation, printed pp. 22-23',24), ('Supplement D.1, bridge values, PDF p. 58',58))
+h('Try the package on that design')
+code('''five <- simulate_nsi(800, effect = .06, seed = 42)
+fit5 <- estlatent_nsi(
+  outcomes = c("Y1", "Y2", "Y3"),
+  treatment = "Z", data = five,
+  measurement_types = "auto", seed = 2026
+)
+fit5$settings$measurement_types
+summary(fit5)''')
+add('Both numeric auxiliaries have five distinct values, so auto chooses categorical bases. The same choice can be supplied as measurement_types = "categorical". The first outcome is used as supplied and does not receive a measurement type.')
+h('What auto means here')
+add('Auto is a package rule. Factor, text and logical auxiliaries become categorical. A numeric auxiliary becomes categorical when it has at most seven distinct observed values. Other numeric auxiliaries use continuous bases. This rule does not establish a measurement assumption or population identification.')
+add('The default without auto is continuous for every auxiliary. Review fit5$settings$measurement_types before interpreting the fit.','small')
 
-page(13,'Find the matching part of the paper')
-add('Read the paper alongside the package using this map. “SI” denotes the supplementary appendix\'s printed page numbers.')
-table(['What you want to understand','Paper location'],[
- ('Measurement system; what is η?','Section 2, Assumption 1 / Eq. (1), pp. 4-5'),
- ('Benchmark scale','Section 4.1, Assumption 2, p. 11'),
- ('Definition of a bridge','Section 4.1, Eq. (3) / Figure 2, p. 12'),
- ('Why instruments identify the bridge','Section 5.2, Proposition 3, p. 14'),
- ('Why the target equals the Y1 ATE','Section 6.1, Eqs. (4)-(6), p. 15'),
- ('NSI bridge and correction fitting','Section 6.4, Eqs. (19), (21)-(22), pp. 20-21'),
- ('Cross-fitting and standard errors','Section 6.4, Theorem 2 / Eq. (26), pp. 20-21'),
- ('Representer connection to GMM','Appendix B.7-B.8, Eqs. (53)-(56), SI pp. 17-19'),
- ('Covariates and estimated assignment','Section 6.5, p. 22; Appendix C.4-C.5, SI pp. 21-24')
-],[230,286])
-add('estlatent_nsi uses the joint program in Eq. (22) with nonparametric bridges. <b>Package extensions</b> include scalar ATE GMM, second-stage regression GMM and the CFA-to-bridge pipeline, plus cluster handling and the separate specification-test interface. The regression formula is not a claim that the paper imposes a linear latent outcome model.','small')
-h('Install the version used in this guide')
-code(f'''# Place the source archive in the current working directory.
-install.packages("LatentOutcomes_{VERSION}.tar.gz",
-                 repos = NULL, type = "source")
-library(LatentOutcomes)
-packageVersion("LatentOutcomes")
-help("estlatent_gmm")
-system.file("examples", "paper-guide.R", package = "LatentOutcomes")''')
-add('For installation from GitHub, follow the README and check the installed version against the footer. Install the optional lavaan package to run the SEM examples. Use help("estlatent_nsi") and help("measurement_models") for the two first-stage workflows.','small')
-h('Sources and scope')
-add(f'<link href="{PAPER}" color="#087F8C">Fu and Green (2026), arXiv:2604.08681v4</link>, manuscript dated October 21, 2026. The paper\'s main model and estimator are explained on pages 1-3, 6-7 and 10 of this guide. No new paper-table replication is claimed by the illustrative dataset.','small')
-add('<link href="https://lavaan.ugent.be/tutorial/cfa.html" color="#087F8C">Official lavaan CFA tutorial</link> explains the factor-definition syntax. The allowed SEM subset and the conversion to bridges are defined by LatentOutcomes, as described on page 5.','small')
+page(14,'Adapt the workflow to your study')
+table(['Input','When and how to use it'],[
+ ('measurement_types','Use explicit categorical or continuous choices, or auto as a starting point. A named vector such as c(Y2="auto",Y3="continuous") overrides selected auxiliaries.'),
+ ('instruments','Choose Wj for each auxiliary. Defaults include treatment and the other auxiliaries; conditional bridges also include declared covariates.'),
+ ('covariates','Supply pretreatment X when bridge validity and adjustment require it.'),
+ ('assignment_prob','ATE calls estimate it by default. Supply the known design probability when available.'),
+ ('cluster','Keep independent clusters together in cross-fitting and use cluster-based uncertainty.')
+],[148,368])
+h('When data use words or factors')
+add('For continuous treatment of an auxiliary, numeric values stay numeric and numeric labels keep their values. Logical values score 0/1. Other factors score 1, 2, ... in level order, and text scores by sorted label. Inspect fit$settings$measurement_coding. Explicit categorical handling uses category indicators.')
+h('When instruments have limited variation')
+add('A continuously distributed auxiliary needs suitable identifying variation in Wj. A binary auxiliary can have enough instrument cells, but scientific bridge assumptions and identification still need attention. The package checks available support and matrix rank, which are only observable diagnostics.')
+h('When observations are clustered')
+add('Use cluster = "cluster_id" when independent clusters contain several observations. The package keeps clusters together in built-in folds and bases inference on cluster sums. Reliable cluster inference requires sufficiently many independent clusters.')
+add('SEM requires continuous numeric indicators and one latent factor. With covariate-dependent calibration or categorical auxiliaries, use nonparametric bridges.','small')
+sources(('Section 6.5, covariate adjustment, printed p. 22',23), ('Supplement C.4-C.5, calibration and estimated assignment, SI printed pp. 21-24',55))
+
+page(15,'Where each idea appears in the paper')
+add('Use these references to move between the tutorial and the formal arguments. Printed page numbers refer to the manuscript and supplementary appendix. PDF links on the theory pages open the corresponding source pages.')
+table(['Question','Paper location'],[
+ ('What is the latent effect?','Section 2, printed p. 5'),
+ ('What does measurement invariance require?','Section 2, Assumption 1 and Eq. (1), printed pp. 4-5'),
+ ('Why does Y1 set the scale?','Section 4.1, Assumption 2, printed p. 11'),
+ ('What is a bridge?','Section 4.1, Eq. (3), printed p. 12'),
+ ('When can a bridge exist?','Section 5.1, printed pp. 13-14'),
+ ('How do observed moments identify it?','Section 5.2, Proposition 3, and Section 6.1, printed pp. 14-15'),
+ ('Why does the benchmark difference target τ?','Section 6.1, Eq. (5), printed p. 15'),
+ ('How does NSI use additional indicators?','Theorem 1 and Corollary 3, printed pp. 18-19; Eq. (19), p. 20'),
+ ('Where do cross-fitting and SEs enter?','Section 6.4, Eqs. (23)-(26), printed pp. 20-21'),
+ ('What are the five-category simulation values?','Section 7.1, printed pp. 22-23; Supplement D.1, SI printed p. 24')
+],[260,256])
+h('Package additions')
+add('LatentOutcomes adds GMM pooling of corrected ATE scores, SEM measurement syntax for GMM, second-stage regression GMM, an observed-moment specification test, and the automatic measurement-type rule. Their exact options are documented in help("estlatent_nsi"), help("estlatent_gmm"), and help("nsi_spec_test").')
+h('Continue with the installed examples')
+code('''vignette("getting-started", package = "LatentOutcomes")
+system.file("examples", "paper-guide.R",
+            package = "LatentOutcomes")''')
+add(f'This tutorial was built from executed examples in LatentOutcomes {VERSION}. The source package includes the generation script, tests, and simulation reports. See the README for GitHub installation and updates.','small')
 
 doc=SimpleDocTemplate(str(OUT),pagesize=(612,792),rightMargin=48,leftMargin=48,
  topMargin=46,bottomMargin=59,title='LatentOutcomes: from the paper to the R package',
