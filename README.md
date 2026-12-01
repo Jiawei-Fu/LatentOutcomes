@@ -1,6 +1,6 @@
 # LatentOutcomes
 
-`LatentOutcomes` is an R package for estimating treatment effects when a randomized experiment measures one latent outcome through several indicators. It combines information from the observed measurements using nonparametric bridges or an optional SEM measurement model for GMM. [Fu and Green (2026)](https://arxiv.org/abs/2604.08681) · [PDF tutorial from theory to examples](inst/guides/LatentOutcomes-package-guide.pdf)
+`LatentOutcomes` is an R package for estimating treatment effects when a randomized experiment measures one latent outcome through several indicators. It combines information from the observed measurements using nonparametric bridges or an optional SEM measurement model for GMM. [Fu and Green (2026)](https://arxiv.org/abs/2604.08681) · [Tutorial (PDF)](inst/guides/LatentOutcomes-package-guide.pdf)
 
 | What do you want to estimate? | Function | How it uses the measurements |
 | --- | --- | --- |
@@ -27,6 +27,10 @@ devtools::install_github("Jiawei-Fu/LatentOutcomes")
 ```
 
 The last command restarts R in RStudio. In another environment, use its session restart command. After restarting, run `library(LatentOutcomes)` again. To use structural equation modeling (SEM) for the GMM measurement model, also run `install.packages("lavaan")`.
+
+## Tutorial
+
+[Read the LatentOutcomes tutorial (PDF)](inst/guides/LatentOutcomes-package-guide.pdf) for the measurement model, the paper's treatment-effect estimands, worked NSI and GMM examples, covariate adjustment, and guidance for applying the methods to your own data. The tutorial is included with the package; after installation, find it in R with `system.file("guides", "LatentOutcomes-package-guide.pdf", package = "LatentOutcomes")`.
 
 ## Estimate an average treatment effect
 
@@ -116,7 +120,7 @@ check$joint
 check$by_bridge
 ```
 
-Here the joint test gives **J = 6.16**, with 10 degrees of freedom and **p = 0.801**. The data give little evidence against these particular restrictions. The joint and per-bridge p-values are unadjusted. For confirmatory tests, specify the measurement types and any continuous polynomial bridge bases in advance. The [PDF guide](inst/guides/LatentOutcomes-package-guide.pdf) explains how to interpret the test and a `not_testable` result.
+Here the joint test gives **J = 6.16**, with 10 degrees of freedom and **p = 0.801**. The data give little evidence against these particular restrictions. The joint and per-bridge p-values are unadjusted. For confirmatory tests, specify the measurement types and any continuous polynomial bridge bases in advance. The `?nsi_spec_test` help page explains how to interpret the test and a `not_testable` result.
 
 ## Examples, validation and citation
 

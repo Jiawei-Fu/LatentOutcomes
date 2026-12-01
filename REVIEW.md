@@ -1,5 +1,22 @@
 # Independent review and validation
 
+## Supplied tutorial replacement (December 2026)
+
+The supplied 14-page PDF replaced the previous generated guide at
+[`inst/guides/LatentOutcomes-package-guide.pdf`](inst/guides/LatentOutcomes-package-guide.pdf)
+and the standalone output copy. Both copies and the PDF embedded in the source
+archive have the supplied file's SHA-256 digest
+`29abf2de4959434b83378ee8ee105707ed50b30d8bb536e5d7630ab90ddb5107`.
+The README now links directly to this tutorial. Every page was rendered and
+visually inspected. An independent audit ran all six estimator examples against
+local 0.6.7 source; printed estimates, standard errors, confidence intervals,
+weights, and loadings matched the tutorial. The PDF's Git commit reference
+could not be checked against this workspace because it has no Git history.
+The final archive passed `R CMD check --as-cran` with zero errors, zero warnings,
+and the same three local NOTEs recorded below. Its SHA-256 digest is
+`3b0c104d08354f5abbaee585253fa40180d3f747e6b53f448b2d255f7df36b33`.
+The earlier 15-page tutorial checks below describe the previous guide.
+
 ## LatentOutcomes 0.6.7
 
 Automatic numeric measurement typing now uses a seven-distinct-value cutoff

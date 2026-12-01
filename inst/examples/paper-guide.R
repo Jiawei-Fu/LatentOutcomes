@@ -1,4 +1,4 @@
-# Reproduce the worked example in the paper-linked PDF guide.
+# Simulated examples of paper-linked NSI and the package's GMM extensions.
 # True simulated ATE: 0.4 benchmark units. SEM requires optional lavaan.
 library(LatentOutcomes)
 

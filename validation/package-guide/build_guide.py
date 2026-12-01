@@ -9,13 +9,14 @@ from reportlab.pdfbase.ttfonts import TTFont
 import argparse
 import os
 import re
+import tempfile
 from reportlab import rl_config
 rl_config.invariant = True
 
 PACKAGE = Path(__file__).resolve().parents[2]
-parser = argparse.ArgumentParser(description="Build the paper-linked LatentOutcomes PDF guide")
+parser = argparse.ArgumentParser(description="Build the previous, generated LatentOutcomes PDF guide")
 parser.add_argument("data_dir", type=Path, help="results from run-examples.R")
-parser.add_argument("--output", type=Path, default=PACKAGE / "inst/guides/LatentOutcomes-package-guide.pdf")
+parser.add_argument("--output", type=Path, default=Path(tempfile.gettempdir()) / "LatentOutcomes-legacy-guide.pdf")
 parser.add_argument("--font-dir", type=Path, action="append", default=[], help="directory with Arial or DejaVu TTF files (repeatable)")
 args = parser.parse_args()
 HERE, OUT = args.data_dir, args.output

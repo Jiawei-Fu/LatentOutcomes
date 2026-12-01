@@ -1,5 +1,7 @@
 # LatentOutcomes 0.6.7
 
+* Replaced the bundled PDF tutorial with the supplied 14-page tutorial and
+  linked it directly from the README.
 * `measurement_types = "auto"` now classifies numeric auxiliaries with at most
   seven distinct observed values as categorical, regardless of the number of
   rows. Factor, text and logical auxiliaries remain categorical under `"auto"`.
